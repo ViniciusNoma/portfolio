@@ -1,0 +1,173 @@
+import { describe, expect, it } from 'vitest'
+
+import type { ProjectExtra } from '@/content/projects'
+import {
+  parsePinnedRepositories,
+  pinnedRepositoriesQuery,
+  toProjectCards,
+} from '@/sections/projects/pinned-repositories'
+
+import fixture from '../../../support/github-pinned.json' with { type: 'json' }
+
+const repositories = () => parsePinnedRepositories(fixture)
+const byName = (name: string) => repositories().find((r) => r.name === name)!
+
+describe('pinnedRepositoriesQuery', () => {
+  it('asks for up to 6 pinned repositories and 5 topics each', () => {
+    expect(pinnedRepositoriesQuery).toContain(
+      'pinnedItems(first: 6, types: REPOSITORY)',
+    )
+    expect(pinnedRepositoriesQuery).toContain('repositoryTopics(first: 5)')
+  })
+})
+
+describe('parsePinnedRepositories', () => {
+  it('keeps the profile order', () => {
+    expect(repositories().map((r) => r.name)).toEqual([
+      'sample-go-api',
+      'sample-web-app',
+      'sample-without-description',
+      'sample-with-a-rather-long-repository-name-for-wrapping',
+      'sample-docs',
+    ])
+  })
+
+  it('maps a complete repository', () => {
+    expect(byName('sample-go-api')).toEqual({
+      name: 'sample-go-api',
+      description: 'Sample Go API used by the tests.',
+      url: 'https://github.com/ViniciusNoma/sample-go-api',
+      demoUrl: 'https://sample-go-api.example.com/',
+      stars: 3,
+      language: { name: 'Go', color: '#00ADD8' },
+      topics: ['go', 'rest-api', 's3', 'tdd', 'clean-architecture'],
+      imageUrl:
+        'https://repository-images.githubusercontent.com/1/sample-go-api',
+    })
+  })
+
+  it('hides zero stars, an empty homepage and the automatic image', () => {
+    expect(byName('sample-web-app')).toMatchObject({
+      stars: null,
+      demoUrl: null,
+      imageUrl: null,
+    })
+  })
+
+  it('accepts a repository without description, language or topics', () => {
+    expect(byName('sample-without-description')).toMatchObject({
+      description: null,
+      language: null,
+      topics: [],
+      demoUrl: null,
+    })
+  })
+
+  it('drops unsafe URLs, images from other hosts and invalid colours', () => {
+    expect(
+      byName('sample-with-a-rather-long-repository-name-for-wrapping'),
+    ).toMatchObject({
+      demoUrl: null,
+      imageUrl: null,
+      language: { name: 'Shell', color: null },
+    })
+  })
+
+  it('keeps at most 6 repositories', () => {
+    const nodes = fixture.data.user.pinnedItems.nodes
+    const many = {
+      data: { user: { pinnedItems: { nodes: [...nodes, ...nodes] } } },
+    }
+    expect(parsePinnedRepositories(many)).toHaveLength(6)
+  })
+
+  it('returns no repositories when none is pinned', () => {
+    expect(
+      parsePinnedRepositories({
+        data: { user: { pinnedItems: { nodes: [] } } },
+      }),
+    ).toEqual([])
+  })
+
+  it('throws on GraphQL errors, a missing user or an unexpected shape', () => {
+    expect(() =>
+      parsePinnedRepositories({
+        data: null,
+        errors: [{ message: 'Bad credentials' }],
+      }),
+    ).toThrow(/Bad credentials/)
+    expect(() => parsePinnedRepositories({ data: { user: null } })).toThrow(
+      /user not found/,
+    )
+    expect(() => parsePinnedRepositories({ message: 'Not Found' })).toThrow()
+    expect(() => parsePinnedRepositories('oops')).toThrow()
+  })
+})
+
+describe('toProjectCards', () => {
+  const extras: Record<string, ProjectExtra> = {
+    'sample-go-api': {
+      description: {
+        pt: 'Descrição em português.',
+        en: 'English description.',
+      },
+      problemSolution: {
+        problem: { pt: 'Problema.', en: 'Problem.' },
+        solution: { pt: 'Solução.', en: 'Solution.' },
+      },
+      highlight: { value: '400 ms', label: { pt: 'rótulo', en: 'label' } },
+    },
+    'sample-docs': {
+      description: { pt: 'Só descrição.', en: 'Description only.' },
+    },
+  }
+
+  it('uses the extra content in the requested language', () => {
+    const [pt] = toProjectCards(repositories(), extras, 'pt')
+    const [en] = toProjectCards(repositories(), extras, 'en')
+    expect(pt).toMatchObject({
+      description: 'Descrição em português.',
+      problemSolution: { problem: 'Problema.', solution: 'Solução.' },
+      highlight: { value: '400 ms', label: 'rótulo' },
+    })
+    expect(en).toMatchObject({
+      description: 'English description.',
+      problemSolution: { problem: 'Problem.', solution: 'Solution.' },
+      highlight: { value: '400 ms', label: 'label' },
+    })
+  })
+
+  it('leaves out the parts an entry does not have', () => {
+    const docs = toProjectCards(repositories(), extras, 'en').at(-1)
+    expect(docs).toMatchObject({
+      name: 'sample-docs',
+      description: 'Description only.',
+      problemSolution: null,
+      highlight: null,
+    })
+  })
+
+  it.each(['pt', 'en'] as const)(
+    '%s: a repository without an entry keeps its GitHub data',
+    (lang) => {
+      const [, webApp, noDescription] = toProjectCards(
+        repositories(),
+        extras,
+        lang,
+      )
+      expect(webApp).toEqual({
+        ...byName('sample-web-app'),
+        problemSolution: null,
+        highlight: null,
+      })
+      expect(noDescription!.description).toBeNull()
+    },
+  )
+
+  it('ignores inherited object keys as repository names', () => {
+    const repo = { ...byName('sample-web-app'), name: 'constructor' }
+    expect(toProjectCards([repo], {}, 'en')[0]!.description).toBe(
+      repo.description,
+    )
+  })
+})
