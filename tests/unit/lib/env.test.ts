@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseEnv } from './env'
+import { parseEnv } from '@/lib/env'
 
 describe('parseEnv', () => {
   it('treats empty values as unset', () => {

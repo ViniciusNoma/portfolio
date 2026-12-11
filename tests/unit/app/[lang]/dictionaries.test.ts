@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { getDictionary, hasLocale, locales } from './dictionaries'
+import { getDictionary, hasLocale, locales } from '@/app/[lang]/dictionaries'
 
 describe('dictionaries', () => {
   it('accepts only the supported locales', () => {

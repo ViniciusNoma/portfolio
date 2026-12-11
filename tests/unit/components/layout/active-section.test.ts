@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { pickActiveSection } from './active-section'
+import { pickActiveSection } from '@/components/layout/active-section'
 
 const sections = [
   { id: 'about', top: 500 },
