@@ -8,8 +8,7 @@ import {
   locales,
   type Locale,
 } from '@/app/[lang]/dictionaries'
-
-export const LOCALE_COOKIE = 'NEXT_LOCALE'
+import { LOCALE_COOKIE } from '@/lib/locale-cookie'
 
 /** Cookie `NEXT_LOCALE` → `Accept-Language` → default locale (`en`). */
 export function resolveLocale(
