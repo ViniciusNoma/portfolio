@@ -1,0 +1,82 @@
+{
+  "data": {
+    "user": {
+      "pinnedItems": {
+        "nodes": [
+          {
+            "name": "sample-go-api",
+            "description": "Sample Go API used by the tests.",
+            "url": "https://github.com/ViniciusNoma/sample-go-api",
+            "homepageUrl": "https://sample-go-api.example.com",
+            "stargazerCount": 3,
+            "usesCustomOpenGraphImage": true,
+            "openGraphImageUrl": "https://repository-images.githubusercontent.com/1/sample-go-api",
+            "primaryLanguage": { "name": "Go", "color": "#00ADD8" },
+            "repositoryTopics": {
+              "nodes": [
+                { "topic": { "name": "go" } },
+                { "topic": { "name": "rest-api" } },
+                { "topic": { "name": "s3" } },
+                { "topic": { "name": "tdd" } },
+                { "topic": { "name": "clean-architecture" } },
+                { "topic": { "name": "openapi" } },
+                { "topic": { "name": "testcontainers" } }
+              ]
+            }
+          },
+          {
+            "name": "sample-web-app",
+            "description": "Sample web app used by the tests.",
+            "url": "https://github.com/ViniciusNoma/sample-web-app",
+            "homepageUrl": "",
+            "stargazerCount": 0,
+            "usesCustomOpenGraphImage": false,
+            "openGraphImageUrl": "https://opengraph.githubassets.com/abc/ViniciusNoma/sample-web-app",
+            "primaryLanguage": { "name": "TypeScript", "color": "#3178c6" },
+            "repositoryTopics": {
+              "nodes": [
+                { "topic": { "name": "nextjs" } },
+                { "topic": { "name": "typescript" } }
+              ]
+            }
+          },
+          {
+            "name": "sample-without-description",
+            "description": null,
+            "url": "https://github.com/ViniciusNoma/sample-without-description",
+            "homepageUrl": null,
+            "stargazerCount": 1,
+            "usesCustomOpenGraphImage": false,
+            "openGraphImageUrl": "https://opengraph.githubassets.com/abc/ViniciusNoma/sample-without-description",
+            "primaryLanguage": null,
+            "repositoryTopics": { "nodes": [] }
+          },
+          {
+            "name": "sample-with-a-rather-long-repository-name-for-wrapping",
+            "description": "Sample repository with a long name and an unsafe homepage.",
+            "url": "https://github.com/ViniciusNoma/sample-with-a-rather-long-repository-name-for-wrapping",
+            "homepageUrl": "javascript:alert(1)",
+            "stargazerCount": 12,
+            "usesCustomOpenGraphImage": true,
+            "openGraphImageUrl": "https://example.com/not-a-github-image.png",
+            "primaryLanguage": { "name": "Shell", "color": "url(evil)" },
+            "repositoryTopics": {
+              "nodes": [{ "topic": { "name": "cli" } }]
+            }
+          },
+          {
+            "name": "sample-docs",
+            "description": "Sample documentation site used by the tests.",
+            "url": "https://github.com/ViniciusNoma/sample-docs",
+            "homepageUrl": "https://sample-docs.example.com/",
+            "stargazerCount": 0,
+            "usesCustomOpenGraphImage": false,
+            "openGraphImageUrl": "https://opengraph.githubassets.com/abc/ViniciusNoma/sample-docs",
+            "primaryLanguage": { "name": "MDX", "color": "#fcb32c" },
+            "repositoryTopics": { "nodes": [{ "topic": { "name": "docs" } }] }
+          }
+        ]
+      }
+    }
+  }
+}

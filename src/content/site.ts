@@ -3,8 +3,11 @@ import type { Locale } from '@/app/[lang]/dictionaries'
 /** Shows the "Open to opportunities" badge in the hero. */
 export const openToWork = true
 
+/** GitHub user whose pinned repositories the Projects section shows. */
+export const githubLogin = 'ViniciusNoma'
+
 export const links = {
-  github: 'https://github.com/ViniciusNoma',
+  github: `https://github.com/${githubLogin}`,
   linkedin: 'https://www.linkedin.com/in/vinicius-yukio-noma/',
   email: 'viniciusnoma.developer@gmail.com',
 } as const

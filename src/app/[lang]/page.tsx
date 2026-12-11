@@ -5,9 +5,14 @@ import { SkipLink } from '@/components/layout/skip-link'
 import { sectionIds } from '@/content/site'
 import { About } from '@/sections/about/about'
 import { Hero } from '@/sections/hero/hero'
+import { Projects } from '@/sections/projects/projects'
 import { Stacks } from '@/sections/stacks/stacks'
 
 import { getDictionary, hasLocale } from './dictionaries'
+
+// Pinned repositories refresh within an hour, without a deploy (issue #8). A literal:
+// Next.js reads segment config statically.
+export const revalidate = 3600
 
 export default async function Home({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params
@@ -22,9 +27,10 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <Hero dict={dict} />
         <About dict={dict} lang={lang} />
         <Stacks dict={dict} />
+        <Projects dict={dict} lang={lang} />
         {/* Section shells for the header anchors; each section's issue fills its content. */}
         {sectionIds
-          .filter((id) => id !== 'about' && id !== 'stacks')
+          .filter((id) => id === 'contact')
           .map((id) => (
             <section
               key={id}

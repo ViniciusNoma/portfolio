@@ -83,3 +83,11 @@ describe('stacks texts', () => {
     },
   )
 })
+
+describe('projects texts', () => {
+  it.each(locales)('%s: star counts have a {count} slot', async (locale) => {
+    const { projects } = await getDictionary(locale)
+    expect(projects.stars.one).toContain('{count}')
+    expect(projects.stars.other).toContain('{count}')
+  })
+})
