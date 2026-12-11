@@ -41,7 +41,7 @@ function focusField(
 }
 
 const inputClass =
-  'mt-1.5 block w-full rounded-md border border-border-input bg-bg px-3 py-2 text-text aria-invalid:border-error'
+  'mt-1.5 block w-full rounded-md border border-border-input bg-bg px-3 md:bg-surface py-2 text-text placeholder:text-text-muted aria-invalid:border-error'
 
 /**
  * The contact form. A new round (after "Send another message") remounts the inner form,
@@ -180,7 +180,7 @@ function FormRound({
         ref={successRef}
         tabIndex={-1}
         data-contact-success
-        className="rounded-lg border border-border bg-surface p-4 md:p-6"
+        className="rounded-lg border border-border bg-bg p-4 md:p-6"
       >
         <p role="status" className="font-medium text-success">
           {texts.success}
@@ -188,7 +188,7 @@ function FormRound({
         <button
           type="button"
           onClick={onSendAnother}
-          className="mt-4 inline-flex h-10 items-center rounded-md border border-border-input px-4 text-sm font-medium hover:bg-bg motion-safe:transition-colors motion-safe:duration-150"
+          className="mt-4 inline-flex h-10 items-center rounded-md border border-border-input px-4 text-sm font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150"
         >
           {texts.sendAnother}
         </button>
@@ -247,6 +247,7 @@ function FormRound({
     )
   }
 
+  // Below `md` the form sits straight on the card: the Turnstile widget needs 300 px.
   return (
     <form
       ref={formRef}
@@ -254,7 +255,7 @@ function FormRound({
       noValidate
       onSubmit={onSubmit}
       onFocus={() => setTurnstileWanted(true)}
-      className="relative space-y-5 rounded-lg border border-border bg-surface p-4 md:p-6"
+      className="relative space-y-5 md:rounded-lg md:border md:border-border md:bg-bg md:p-6"
     >
       {contactFields.map((name) => (
         <div key={name}>

@@ -312,29 +312,65 @@ test.describe('Contact layout', () => {
   // No smooth scrolling to #contact while boxes are measured.
   test.use({ reducedMotion: 'reduce' })
 
-  test('375px: one column, the form then the links', async ({ page }) => {
+  const title = (page: Page) => section(page).getByRole('heading', { level: 2 })
+
+  test('375px: one column, the title, the form, then the links', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 375, height: 800 })
     await openContact(page, 'pt')
+    const heading = await box(title(page))
     const formArea = await box(
       section(page).locator('[data-contact-form-area]'),
     )
     const links = await box(section(page).locator('[data-contact-links]'))
+    expect(formArea.x).toBe(heading.x)
     expect(links.x).toBe(formArea.x)
+    expect(formArea.y).toBeGreaterThan(heading.y + heading.height)
     expect(links.y).toBeGreaterThan(formArea.y + formArea.height)
   })
 
   for (const width of [768, 1280]) {
-    test(`${width}px: links and résumé left, form right`, async ({ page }) => {
+    test(`${width}px: title, links and résumé left, form right at the title's height`, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height: 800 })
       await openContact(page, 'en')
+      const heading = await box(title(page))
       const formArea = await box(
         section(page).locator('[data-contact-form-area]'),
       )
       const links = await box(section(page).locator('[data-contact-links]'))
-      expect(links.y).toBe(formArea.y)
+      expect(formArea.y).toBe(heading.y)
+      expect(links.x).toBe(heading.x)
+      expect(links.y).toBeGreaterThan(heading.y + heading.height)
       expect(formArea.x).toBeGreaterThan(links.x + links.width)
     })
   }
+
+  test('everything sits in one card with a border and a shadow', async ({
+    page,
+  }) => {
+    await openContact(page, 'en')
+    const card = section(page).locator('[data-contact-card]')
+    await expect(card).toHaveCSS('border-top-style', 'solid')
+    await expect(card).toHaveCSS('border-top-width', '1px')
+    expect(
+      await card.evaluate((element) => getComputedStyle(element).boxShadow),
+    ).not.toBe('none')
+    for (const part of [
+      title(page),
+      section(page).locator('[data-contact-form-area]'),
+      section(page).locator('[data-contact-links]'),
+    ]) {
+      const outer = await box(card)
+      const inner = await box(part)
+      expect(inner.x).toBeGreaterThanOrEqual(outer.x)
+      expect(inner.y).toBeGreaterThanOrEqual(outer.y)
+      expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width)
+      expect(inner.y + inner.height).toBeLessThanOrEqual(outer.y + outer.height)
+    }
+  })
 
   for (const width of [375, 768, 1280]) {
     test(`${width}px: nothing overflows, with the widget and errors`, async ({
@@ -345,6 +381,12 @@ test.describe('Contact layout', () => {
       await submit(page, 'pt')
       await form(page).getByLabel(dictionaries.pt.contact.form.name).focus()
       await expect(form(page).locator('[data-turnstile] input')).toHaveCount(1)
+      // The widget (300 px wide, like Turnstile's) fits inside the form.
+      const widget = await box(form(page).locator('[data-turnstile]'))
+      const formBox = await box(form(page))
+      expect(widget.x + widget.width).toBeLessThanOrEqual(
+        formBox.x + formBox.width,
+      )
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width)

@@ -24,7 +24,10 @@ export async function fakeTurnstile(page: Page, { fail = false } = {}) {
       input.type = 'hidden'
       input.name = 'cf-turnstile-response'
       input.value = ${JSON.stringify(token)}
-      container.replaceChildren(input)
+      // Turnstile's flexible widget is at least 300 px wide and 65 px high.
+      const frame = document.createElement('div')
+      frame.style.cssText = 'width: 300px; height: 65px'
+      container.replaceChildren(frame, input)
       container.dataset.sitekey = options.sitekey
       container.dataset.theme = options.theme
       container.dataset.language = options.language
