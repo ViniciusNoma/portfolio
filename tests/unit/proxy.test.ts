@@ -30,16 +30,23 @@ const matches = (url: string) =>
   unstable_doesMiddlewareMatch({ config, url, nextConfig: {} })
 
 describe('proxy matcher', () => {
-  it.each(['/', '/es', '/pt/anything', '/en/a/b', '/pt/page-not-found'])(
-    'runs on %s',
-    (path) => {
-      expect(matches(path)).toBe(true)
-    },
-  )
+  it.each([
+    '/',
+    '/es',
+    '/pt/anything',
+    '/en/a/b',
+    '/pt/page-not-found',
+    '/es/opengraph-image',
+    '/pt/opengraph-image/extra',
+  ])('runs on %s', (path) => {
+    expect(matches(path)).toBe(true)
+  })
 
   it.each([
     '/pt',
     '/en',
+    '/pt/opengraph-image',
+    '/en/opengraph-image',
     '/_next/static/chunks/app.js',
     '/_next/image',
     '/_vercel/insights/view',
