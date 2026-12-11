@@ -138,5 +138,20 @@
       "operationalUse": "uso operacional",
       "awsServices": "Lambda, API Gateway, S3, SQS"
     }
+  },
+  "projects": {
+    "empty": "Nenhum projeto fixado para mostrar no momento.",
+    "profileLink": "Ver meus repositórios no GitHub",
+    "seeAll": "Ver todos no GitHub",
+    "code": "Código",
+    "demo": "Demo",
+    "topics": "Tópicos",
+    "language": "Linguagem principal",
+    "problem": "Problema",
+    "solution": "Solução",
+    "stars": {
+      "one": "{count} estrela",
+      "other": "{count} estrelas"
+    }
   }
 }
