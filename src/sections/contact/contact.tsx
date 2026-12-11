@@ -12,8 +12,9 @@ const turnstileLanguage: Record<Locale, string> = { pt: 'pt-br', en: 'en' }
 
 const subheading =
   'text-sm font-semibold tracking-wide text-text-muted uppercase'
+// No `display` here: the button and its no-JS link each set their own.
 const outlineButton =
-  'inline-flex h-10 items-center rounded-md border border-border-input px-3 text-sm font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150'
+  'h-10 items-center rounded-md border border-border-input px-3 text-sm font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150'
 const profileLink =
   'inline-flex h-11 items-center gap-2 font-medium underline-offset-4 hover:text-accent hover:underline'
 
@@ -80,7 +81,7 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
               email={links.email}
               label={contact.copyEmail}
               copiedLabel={contact.copied}
-              className={`${outlineButton} noscript:hidden`}
+              className={`${outlineButton} inline-flex noscript:hidden`}
             />
             {/* Without JavaScript the clipboard is out of reach: open the mail app. */}
             <a

@@ -97,6 +97,10 @@ for (const lang of langs) {
       // Located by place: its name changes to "Copied".
       const button = section(page).locator('[data-contact-links] button')
       await expect(button).toHaveAccessibleName(dict.contact.copyEmail)
+      // With JavaScript, only the button: the mailto: fallback stays hidden.
+      await expect(
+        section(page).getByRole('link', { name: dict.contact.copyEmail }),
+      ).toBeHidden()
       await button.click()
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
         ownerEmail,

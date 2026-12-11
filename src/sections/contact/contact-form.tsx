@@ -285,7 +285,7 @@ function FormRound({
         />
       </div>
 
-      <div ref={widgetRef} data-turnstile className="min-h-[65px]" />
+      <div ref={widgetRef} data-turnstile className="empty:hidden" />
 
       {formError && (
         <p role="alert" data-contact-error className="text-sm text-error">
