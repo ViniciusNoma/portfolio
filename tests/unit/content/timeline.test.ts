@@ -6,18 +6,21 @@ describe('timeline content', () => {
   it('lists the jobs of issue #6, newest first', () => {
     expect(jobs).toEqual([
       {
+        id: 'zro',
         company: 'Z.ro Global Payments',
         role: 'Full Stack Software Engineer',
         start: '2025-07',
         end: null,
       },
       {
+        id: 'startse',
         company: 'StartSe',
         role: 'Full Stack Software Engineer',
         start: '2021-07',
         end: '2025-07',
       },
       {
+        id: 'unect',
         company: 'Unect Jr.',
         role: 'Full Stack Software Engineer',
         start: '2020-02',

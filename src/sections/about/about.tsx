@@ -6,7 +6,7 @@ import {
   type Locale,
 } from '@/app/[lang]/dictionaries'
 import profilePhoto from '@/assets/profile-photo.jpg'
-import { certifications, education, jobs } from '@/content/timeline'
+import { certifications, education, jobs, type Job } from '@/content/timeline'
 
 import { formatMonth } from './format-month'
 
@@ -15,7 +15,6 @@ const subheading =
 
 export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const { about } = dict
-  const locale = htmlLang[lang]
 
   return (
     <section
@@ -28,13 +27,13 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
       </h2>
 
       {/*
-        DOM order is the mobile order. On desktop the bio fills the left column across
-        all rows; the last row is 1fr so the right column stays packed at the top.
+        DOM order is the mobile order. On desktop the main column spans all rows on the
+        left; the last row is 1fr so the right column stays packed at the top.
       */}
-      <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-16 lg:gap-y-10">
+      <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:grid-rows-[auto_auto_1fr] lg:gap-x-16 lg:gap-y-10">
         <div
           data-about-profile
-          className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10 lg:col-start-2 lg:row-start-1 lg:flex-col lg:items-start lg:gap-6"
+          className="flex items-center gap-6 lg:col-start-2 lg:row-start-1 lg:flex-col lg:items-start"
         >
           <Image
             src={profilePhoto}
@@ -42,59 +41,35 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
             width={160}
             height={160}
             placeholder="blur"
-            className="size-24 shrink-0 rounded-full border border-border object-cover md:size-36 lg:size-40"
+            className="size-24 shrink-0 rounded-full border border-border object-cover md:size-32 lg:size-40"
           />
-          <ul
-            aria-label={about.highlightsLabel}
-            className="grid gap-5 md:flex-1 md:grid-cols-[repeat(3,auto)] md:gap-8 lg:grid-cols-1 lg:gap-5"
-          >
-            {about.highlights.map(({ value, label }) => (
-              <li key={value} className="flex flex-col">
-                <span className="text-2xl font-semibold whitespace-nowrap text-accent">
-                  {value}
-                </span>
-                <span className="text-sm text-text-muted">{label}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-3">
+            <p data-about-years className="flex flex-col">
+              <span className="text-3xl font-semibold text-accent">
+                {about.years.value}
+              </span>
+              <span className="text-sm text-text-muted">
+                {about.years.label}
+              </span>
+            </p>
+            <p className="text-sm text-text-muted">{about.location}</p>
+          </div>
         </div>
 
         <div
-          data-about-bio
-          className="max-w-[70ch] lg:col-start-1 lg:row-span-4 lg:row-start-1"
+          data-about-main
+          className="lg:col-start-1 lg:row-span-3 lg:row-start-1"
         >
-          {about.bio.map((paragraph) => (
-            <p key={paragraph} className="mb-5 leading-7">
-              {paragraph}
-            </p>
-          ))}
-          <p className="text-sm text-text-muted">{about.location}</p>
-        </div>
+          <div data-about-intro className="max-w-[70ch] space-y-5 leading-7">
+            {about.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
 
-        <div data-about-timeline className="lg:col-start-2">
-          <h3 className={subheading}>{about.experience}</h3>
-          <ol className="mt-4 space-y-5 border-l border-border pl-5">
+          <h3 className={`${subheading} mt-14`}>{about.experience}</h3>
+          <ol data-about-timeline className="mt-6 space-y-12">
             {jobs.map((job) => (
-              <li key={job.company}>
-                <p className="font-medium">{job.company}</p>
-                {/* The role stays in English on both pages, as in the hero. */}
-                <p lang="en" className="text-sm">
-                  {job.role}
-                </p>
-                <p className="text-sm text-text-muted">
-                  <time dateTime={job.start}>
-                    {formatMonth(job.start, locale)}
-                  </time>
-                  {' – '}
-                  {job.end ? (
-                    <time dateTime={job.end}>
-                      {formatMonth(job.end, locale)}
-                    </time>
-                  ) : (
-                    about.present
-                  )}
-                </p>
-              </li>
+              <JobEntry key={job.id} job={job} dict={dict} lang={lang} />
             ))}
           </ol>
         </div>
@@ -123,5 +98,78 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
         </div>
       </div>
     </section>
+  )
+}
+
+function JobEntry({
+  job,
+  dict,
+  lang,
+}: {
+  job: Job
+  dict: Dictionary
+  lang: Locale
+}) {
+  const { about } = dict
+  const texts = about.jobs[job.id]
+  const locale = htmlLang[lang]
+
+  return (
+    <li
+      data-about-job={job.id}
+      className="grid gap-2 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-6"
+    >
+      <p
+        data-about-period
+        className="text-xs font-semibold tracking-wide text-text-muted uppercase md:pt-1.5"
+      >
+        <time dateTime={job.start}>{formatMonth(job.start, locale)}</time>
+        {' – '}
+        {job.end ? (
+          <time dateTime={job.end}>{formatMonth(job.end, locale)}</time>
+        ) : (
+          about.present
+        )}
+      </p>
+      <div>
+        <h4 className="font-medium">
+          {/* The role stays in English on both pages, as in the hero. */}
+          <span lang="en">{job.role}</span> · {job.company}
+        </h4>
+        <div className="mt-3 max-w-[70ch] space-y-3 leading-7 text-text-muted">
+          {texts.summary.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        {'highlights' in texts && (
+          <ul
+            aria-label={about.highlightsLabel}
+            className="mt-5 flex flex-wrap gap-x-8 gap-y-4"
+          >
+            {texts.highlights.map(({ value, label }) => (
+              <li key={value} className="flex flex-col">
+                <span className="text-2xl font-semibold whitespace-nowrap text-accent">
+                  {value}
+                </span>
+                <span className="text-sm text-text-muted">{label}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <ul
+          aria-label={about.skillsLabel}
+          className="mt-5 flex flex-wrap gap-2"
+        >
+          {texts.skills.map((skill) => (
+            <li
+              key={skill}
+              className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-accent"
+            >
+              {skill}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
   )
 }

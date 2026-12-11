@@ -10,10 +10,23 @@ import {
 
 const dictionaries = { pt, en }
 
-const periods = {
-  pt: ['jul 2025 – atual', 'jul 2021 – jul 2025', 'fev 2020 – fev 2021'],
-  en: ['Jul 2025 – Present', 'Jul 2021 – Jul 2025', 'Feb 2020 – Feb 2021'],
-}
+const jobs = [
+  {
+    id: 'zro',
+    company: 'Z.ro Global Payments',
+    period: { pt: 'jul 2025 – atual', en: 'Jul 2025 – Present' },
+  },
+  {
+    id: 'startse',
+    company: 'StartSe',
+    period: { pt: 'jul 2021 – jul 2025', en: 'Jul 2021 – Jul 2025' },
+  },
+  {
+    id: 'unect',
+    company: 'Unect Jr.',
+    period: { pt: 'fev 2020 – fev 2021', en: 'Feb 2020 – Feb 2021' },
+  },
+] as const
 
 const about = (page: Page) => page.locator('section#about')
 
@@ -51,29 +64,43 @@ for (const lang of ['pt', 'en'] as const) {
   const dict = dictionaries[lang]
 
   test.describe(`${lang}: About`, () => {
-    test('shows the full LinkedIn text and the location', async ({ page }) => {
+    test('shows the intro and the location', async ({ page }) => {
       await page.goto(`/${lang}`)
       const section = about(page)
       await expect(
         section.getByRole('heading', { level: 2, name: dict.nav.about }),
       ).toBeVisible()
-      await expect(section.locator('[data-about-bio] p')).toHaveText([
-        ...dict.about.bio,
+      await expect(section.locator('[data-about-intro] p')).toHaveText(
+        dict.about.intro,
+      )
+      await expect(section.locator('[data-about-profile]')).toContainText(
         dict.about.location,
-      ])
+      )
     })
 
     test('highlights the three numbers', async ({ page }) => {
       await page.goto(`/${lang}`)
-      const items = about(page)
+      const section = about(page)
+      await expect(section.locator('[data-about-years]')).toHaveText(
+        `${dict.about.years.value}${dict.about.years.label}`,
+      )
+      // The StartSe results sit inside the StartSe entry.
+      const results = section
+        .locator('[data-about-job="startse"]')
         .getByRole('list', { name: dict.about.highlightsLabel })
         .getByRole('listitem')
-      await expect(items).toHaveText(
-        dict.about.highlights.map(({ value, label }) => `${value}${label}`),
+      await expect(results).toHaveText(
+        dict.about.jobs.startse.highlights.map(
+          ({ value, label }) => `${value}${label}`,
+        ),
       )
-      expect(dict.about.highlights.map(({ value }) => value)).toEqual(
-        aboutHighlights,
-      )
+      expect([
+        dict.about.years.value,
+        ...dict.about.jobs.startse.highlights.map(({ value }) => value),
+      ]).toEqual(aboutHighlights)
+      await expect(
+        section.getByRole('list', { name: dict.about.highlightsLabel }),
+      ).toHaveCount(1)
     })
 
     test('every number on the section comes from the experience notes', async ({
@@ -86,34 +113,48 @@ for (const lang of ['pt', 'en'] as const) {
       ).toEqual([])
     })
 
-    test('shows the timeline, education and certifications', async ({
+    test('each job shows its period, role, text and technologies', async ({
       page,
     }) => {
       await page.goto(`/${lang}`)
       const section = about(page)
-      const timeline = section.locator('[data-about-timeline]')
       await expect(
-        timeline.getByRole('heading', { name: dict.about.experience }),
+        section.getByRole('heading', { level: 3, name: dict.about.experience }),
       ).toBeVisible()
-      const jobs = timeline.getByRole('listitem')
-      await expect(jobs).toHaveCount(3)
-      const companies = ['Z.ro Global Payments', 'StartSe', 'Unect Jr.']
-      for (const [index, company] of companies.entries()) {
-        const job = jobs.nth(index)
-        await expect(job).toContainText(company)
-        await expect(job).toContainText(periods[lang][index]!)
+      await expect(section.locator('[data-about-job]')).toHaveCount(3)
+      for (const [index, job] of jobs.entries()) {
+        const entry = section.locator('[data-about-job]').nth(index)
+        const texts = dict.about.jobs[job.id]
+        await expect(entry).toHaveAttribute('data-about-job', job.id)
+        await expect(entry.locator('[data-about-period]')).toHaveText(
+          job.period[lang],
+        )
+        await expect(entry.getByRole('heading', { level: 4 })).toHaveText(
+          `Full Stack Software Engineer · ${job.company}`,
+        )
         // The role is in English in both languages.
-        const role = job.getByText('Full Stack Software Engineer', {
-          exact: true,
-        })
-        await expect(role).toHaveAttribute('lang', 'en')
+        await expect(
+          entry.getByText('Full Stack Software Engineer', { exact: true }),
+        ).toHaveAttribute('lang', 'en')
+        for (const paragraph of texts.summary) {
+          await expect(
+            entry.getByText(paragraph, { exact: true }),
+          ).toBeVisible()
+        }
+        await expect(
+          entry
+            .getByRole('list', { name: dict.about.skillsLabel })
+            .getByRole('listitem'),
+        ).toHaveText(texts.skills)
       }
-      await expect(jobs.first().locator('time')).toHaveAttribute(
-        'datetime',
-        '2025-07',
-      )
+      await expect(
+        section.locator('[data-about-job="zro"] time'),
+      ).toHaveAttribute('datetime', '2025-07')
+    })
 
-      const education = section.locator('[data-about-education]')
+    test('shows education and certifications', async ({ page }) => {
+      await page.goto(`/${lang}`)
+      const education = about(page).locator('[data-about-education]')
       await expect(
         education.getByRole('heading', { name: dict.about.education }),
       ).toBeVisible()
@@ -140,20 +181,23 @@ for (const lang of ['pt', 'en'] as const) {
 }
 
 test.describe('About layout', () => {
-  test('375px: one column, photo and numbers first', async ({ page }) => {
+  test('375px: one column, photo and years first', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 })
     await page.goto('/en')
     const section = about(page)
-    const photo = await box(section.getByRole('img'))
-    const numbers = await box(section.getByRole('list', { name: 'Highlights' }))
-    const bio = await box(section.locator('[data-about-bio]'))
+    const profile = await box(section.locator('[data-about-profile]'))
+    const intro = await box(section.locator('[data-about-intro]'))
     const timeline = await box(section.locator('[data-about-timeline]'))
     const education = await box(section.locator('[data-about-education]'))
-    expect(photo.y + photo.height).toBeLessThanOrEqual(numbers.y)
-    expect(numbers.y + numbers.height).toBeLessThanOrEqual(bio.y)
-    expect(bio.y + bio.height).toBeLessThanOrEqual(timeline.y)
+    expect(profile.y + profile.height).toBeLessThanOrEqual(intro.y)
+    expect(intro.y + intro.height).toBeLessThanOrEqual(timeline.y)
     expect(timeline.y + timeline.height).toBeLessThanOrEqual(education.y)
-    expect(photo.width).toBeLessThanOrEqual(96)
+    expect((await box(section.getByRole('img'))).width).toBeLessThanOrEqual(96)
+    // Each period sits above its job title.
+    const job = section.locator('[data-about-job="zro"]')
+    const period = await box(job.locator('[data-about-period]'))
+    const title = await box(job.getByRole('heading', { level: 4 }))
+    expect(period.y + period.height).toBeLessThanOrEqual(title.y)
     // Nothing overflows the viewport.
     const scrollWidth = await page.evaluate(
       () => document.documentElement.scrollWidth,
@@ -161,47 +205,46 @@ test.describe('About layout', () => {
     expect(scrollWidth).toBeLessThanOrEqual(375)
   })
 
-  test('768px: photo and numbers side by side, full-width text', async ({
+  test('768px: photo and years side by side, full-width text', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 768, height: 1024 })
     await page.goto('/en')
     const section = about(page)
     const photo = await box(section.getByRole('img'))
-    const numbers = await box(section.getByRole('list', { name: 'Highlights' }))
-    const bio = await box(section.locator('[data-about-bio]'))
-    expect(numbers.x).toBeGreaterThanOrEqual(photo.x + photo.width)
-    expect(numbers.y).toBeLessThan(photo.y + photo.height)
-    expect(bio.y).toBeGreaterThanOrEqual(photo.y + photo.height)
-    // The text starts at the photo's left edge and takes the content width.
-    expect(bio.x).toBe(photo.x)
-    expect(bio.width).toBeGreaterThan(600)
-    const items = section
-      .getByRole('list', { name: 'Highlights' })
-      .getByRole('listitem')
-    const [first, last] = [await box(items.first()), await box(items.last())]
-    expect(first.y).toBe(last.y)
+    const years = await box(section.locator('[data-about-years]'))
+    const intro = await box(section.locator('[data-about-intro]'))
+    expect(years.x).toBeGreaterThanOrEqual(photo.x + photo.width)
+    expect(years.y).toBeLessThan(photo.y + photo.height)
+    expect(intro.y).toBeGreaterThanOrEqual(photo.y + photo.height)
+    expect(intro.x).toBe(photo.x)
+    expect(intro.width).toBeGreaterThan(600)
+    // The period sits left of the job, on the same line as its title.
+    const job = section.locator('[data-about-job="zro"]')
+    const period = await box(job.locator('[data-about-period]'))
+    const title = await box(job.getByRole('heading', { level: 4 }))
+    expect(title.x).toBeGreaterThanOrEqual(period.x + period.width)
+    expect(Math.abs(title.y - period.y)).toBeLessThan(12)
   })
 
-  test('1280px: text left; photo, numbers, timeline and education right', async ({
+  test('1280px: text and experience left; photo and education right', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/en')
     const section = about(page)
-    const bio = await box(section.locator('[data-about-bio]'))
+    const main = await box(section.locator('[data-about-main]'))
     const profile = await box(section.locator('[data-about-profile]'))
-    const timeline = await box(section.locator('[data-about-timeline]'))
     const education = await box(section.locator('[data-about-education]'))
-    for (const right of [profile, timeline, education]) {
-      expect(right.x).toBeGreaterThanOrEqual(bio.x + bio.width)
+    for (const right of [profile, education]) {
+      expect(right.x).toBeGreaterThanOrEqual(main.x + main.width)
     }
-    expect(profile.y).toBe(bio.y)
-    expect(profile.y + profile.height).toBeLessThanOrEqual(timeline.y)
-    expect(timeline.y + timeline.height).toBeLessThanOrEqual(education.y)
+    expect(profile.y).toBe(main.y)
+    expect(profile.y + profile.height).toBeLessThanOrEqual(education.y)
     // Lines of at most ~70 characters.
-    const maxLine = await section
-      .locator('[data-about-bio] p')
+    const intro = section.locator('[data-about-intro]')
+    const maxLine = await intro
+      .locator('p')
       .first()
       .evaluate((paragraph) => {
         const probe = document.createElement('span')
@@ -212,7 +255,7 @@ test.describe('About layout', () => {
         probe.remove()
         return width
       })
-    expect(bio.width).toBeLessThanOrEqual(Math.ceil(maxLine))
+    expect((await box(intro)).width).toBeLessThanOrEqual(Math.ceil(maxLine))
   })
 })
 
@@ -222,8 +265,8 @@ test.describe('without JavaScript', () => {
   test('the About section and photo still show', async ({ page }) => {
     await page.goto('/pt')
     const section = about(page)
-    await expect(section.locator('[data-about-bio] p').first()).toHaveText(
-      pt.about.bio[0]!,
+    await expect(section.locator('[data-about-intro] p').first()).toHaveText(
+      pt.about.intro[0]!,
     )
     const photo = section.getByRole('img', { name: pt.about.photoAlt })
     await photo.scrollIntoViewIfNeeded()

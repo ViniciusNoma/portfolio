@@ -27,9 +27,11 @@ describe('about texts', () => {
     '%s: highlights only the three agreed numbers',
     async (locale) => {
       const { about } = await getDictionary(locale)
-      expect(about.highlights.map((item) => item.value)).toEqual(
-        aboutHighlights,
-      )
+      const highlighted = [
+        about.years.value,
+        ...about.jobs.startse.highlights.map((item) => item.value),
+      ]
+      expect(highlighted).toEqual(aboutHighlights)
     },
   )
 
@@ -44,6 +46,10 @@ describe('about texts', () => {
 
   it('has the same paragraphs in both languages', async () => {
     const [pt, en] = await Promise.all(locales.map(getDictionary))
-    expect(pt!.about.bio).toHaveLength(en!.about.bio.length)
+    const shape = ({ about }: Awaited<ReturnType<typeof getDictionary>>) => [
+      about.intro.length,
+      ...Object.values(about.jobs).map((job) => job.summary.length),
+    ]
+    expect(shape(pt!)).toEqual(shape(en!))
   })
 })
