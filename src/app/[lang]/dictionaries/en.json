@@ -160,6 +160,11 @@
       "email": "E-mail",
       "message": "Message",
       "website": "Website (leave empty)",
+      "placeholders": {
+        "name": "Your name",
+        "email": "you@email.com",
+        "message": "Tell me a bit about the role or project…"
+      },
       "submit": "Send",
       "sending": "Sending…",
       "success": "Message sent, I reply within 2 business days",

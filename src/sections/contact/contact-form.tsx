@@ -215,6 +215,7 @@ function FormRound({
       required: true,
       'aria-invalid': isInvalid(name) || undefined,
       'aria-describedby': isInvalid(name) ? errorId : undefined,
+      placeholder: texts.placeholders[name],
       onBlur: () => onBlur(name),
       className: inputClass,
     }

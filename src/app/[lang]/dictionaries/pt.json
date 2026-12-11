@@ -166,6 +166,11 @@
       "email": "E-mail",
       "message": "Mensagem",
       "website": "Site (deixe em branco)",
+      "placeholders": {
+        "name": "Seu nome",
+        "email": "voce@email.com",
+        "message": "Conte um pouco sobre a vaga ou o projeto…"
+      },
       "submit": "Enviar",
       "sending": "Enviando…",
       "success": "Mensagem enviada, respondo em até 2 dias úteis",

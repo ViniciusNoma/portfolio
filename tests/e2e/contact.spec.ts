@@ -120,7 +120,12 @@ for (const lang of langs) {
     test('starts empty with "Send" enabled', async ({ page }) => {
       await openContact(page, lang)
       for (const name of ['name', 'email', 'message'] as const) {
-        await expect(form(page).getByLabel(texts[name])).toHaveValue('')
+        const field = form(page).getByLabel(texts[name])
+        await expect(field).toHaveValue('')
+        await expect(field).toHaveAttribute(
+          'placeholder',
+          texts.placeholders[name],
+        )
       }
       await expect(
         form(page).getByRole('button', { name: texts.submit }),
