@@ -53,3 +53,33 @@ describe('about texts', () => {
     expect(shape(pt!)).toEqual(shape(en!))
   })
 })
+
+describe('stacks texts', () => {
+  it('has the same keys in both languages', async () => {
+    const [pt, en] = await Promise.all(locales.map(getDictionary))
+    const keys = (value: unknown): unknown =>
+      typeof value === 'object' && value !== null
+        ? Object.fromEntries(
+            Object.entries(value).map(([key, inner]) => [key, keys(inner)]),
+          )
+        : typeof value
+    expect(keys(en!.stacks)).toEqual(keys(pt!.stacks))
+  })
+
+  it.each(locales)(
+    '%s: names the eight categories of issue #7',
+    async (locale) => {
+      const { stacks } = await getDictionary(locale)
+      expect(Object.keys(stacks.categories)).toEqual([
+        'backend',
+        'frontend',
+        'messaging',
+        'databases',
+        'cloud',
+        'observability',
+        'testing',
+        'ai',
+      ])
+    },
+  )
+})

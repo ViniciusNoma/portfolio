@@ -113,5 +113,24 @@
     "degree": "Computer Engineering",
     "certifications": "Certifications",
     "jlpt": "Japanese, highest level"
+  },
+  "stacks": {
+    "legend": "Legend",
+    "daily": "Daily",
+    "usedBefore": "Used before",
+    "categories": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "messaging": "Messaging",
+      "databases": "Databases",
+      "cloud": "Cloud/DevOps",
+      "observability": "Observability",
+      "testing": "Testing",
+      "ai": "AI"
+    },
+    "details": {
+      "operationalUse": "operational use",
+      "awsServices": "Lambda, API Gateway, S3, SQS"
+    }
   }
 }
