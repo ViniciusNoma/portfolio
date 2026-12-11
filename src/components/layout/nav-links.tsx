@@ -6,6 +6,7 @@ import { readActiveSection } from './active-section'
 
 export interface NavLink {
   id: string
+  href: string
   label: string
 }
 
@@ -39,7 +40,7 @@ export function NavLinks({
       {links.map((link) => (
         <li key={link.id}>
           <a
-            href={`#${link.id}`}
+            href={link.href}
             aria-current={active === link.id ? 'true' : undefined}
             className="rounded-sm text-text-muted underline-offset-8 hover:text-text aria-[current=true]:text-accent aria-[current=true]:underline aria-[current=true]:decoration-2 motion-safe:transition-colors motion-safe:duration-150"
           >
