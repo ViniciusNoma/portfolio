@@ -8,7 +8,8 @@
   },
   "header": {
     "skipToContent": "Pular para o conteúdo",
-    "backToTop": "Vinicius Noma, voltar ao topo"
+    "backToTop": "Vinicius Noma, voltar ao topo",
+    "home": "Vinicius Noma, página inicial"
   },
   "nav": {
     "label": "Navegação principal",
@@ -185,5 +186,16 @@
         "rateLimited": "Você já enviou 3 mensagens na última hora. Tente mais tarde ou me escreva em {email}"
       }
     }
+  },
+  "footer": {
+    "socialLabel": "Perfis",
+    "github": "GitHub de Vinicius Noma",
+    "linkedin": "LinkedIn de Vinicius Noma",
+    "sourceCode": "Código deste site"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "Este endereço não existe neste site.",
+    "backHome": "Voltar para o início"
   }
 }

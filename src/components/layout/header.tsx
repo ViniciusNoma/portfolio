@@ -13,10 +13,23 @@ import { MobileMenu } from './mobile-menu'
 import { NavLinks, type NavLink } from './nav-links'
 import { ThemeToggle } from './theme-toggle'
 
-/** Fixed top bar. Below `md` everything but the name moves into the mobile menu. */
-export function Header({ dict, lang }: { dict: Dictionary; lang: Locale }) {
+/**
+ * Fixed top bar. Below `md` everything but the name moves into the mobile menu.
+ * On a page other than the home page (the 404), `homeHref` points the name and the
+ * section links to the home page of that language.
+ */
+export function Header({
+  dict,
+  lang,
+  homeHref,
+}: {
+  dict: Dictionary
+  lang: Locale
+  homeHref?: string
+}) {
   const navLinks: NavLink[] = sectionIds.map((id) => ({
     id,
+    href: `${homeHref ?? ''}#${id}`,
     label: dict.nav[id],
   }))
   const languages: LanguageOption[] = locales.map((locale) => ({
@@ -58,8 +71,8 @@ export function Header({ dict, lang }: { dict: Dictionary; lang: Locale }) {
     >
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 md:px-6">
         <a
-          href="#top"
-          aria-label={dict.header.backToTop}
+          href={homeHref ?? '#top'}
+          aria-label={homeHref ? dict.header.home : dict.header.backToTop}
           className="shrink-0 rounded-sm font-semibold whitespace-nowrap"
         >
           {dict.person.name}

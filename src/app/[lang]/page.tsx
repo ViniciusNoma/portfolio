@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 
+import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
 import { SkipLink } from '@/components/layout/skip-link'
 import { About } from '@/sections/about/about'
@@ -30,6 +31,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <Projects dict={dict} lang={lang} />
         <Contact dict={dict} lang={lang} />
       </main>
+      <Footer dict={dict} />
     </>
   )
 }
