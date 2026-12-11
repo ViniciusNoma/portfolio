@@ -43,8 +43,6 @@ export interface Certification {
   name: string
   /** Key of its description in the dictionary's `about` texts. */
   descriptionKey: 'jlpt'
-  /** Verification page (Credly, for example), when there is one. */
-  url?: string
 }
 
 /** Only certifications already earned: nothing "in progress". */
