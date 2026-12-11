@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { notFound } from 'next/navigation'
 
 import { ThemeScript } from '@/components/layout/theme-script'
+import { siteUrl } from '@/lib/site-url'
 
 import { getDictionary, hasLocale, htmlLang, locales } from './dictionaries'
 import '../globals.css'
@@ -26,7 +27,9 @@ export async function generateMetadata({
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   const dict = await getDictionary(lang)
-  return { title: dict.home.title }
+  // Relative URLs in the metadata of every page (canonical, `hreflang`, Open Graph)
+  // resolve against the site's origin.
+  return { metadataBase: siteUrl, title: dict.home.title }
 }
 
 export default async function RootLayout({

@@ -56,6 +56,8 @@ export default defineConfig({
       command: `pnpm build && pnpm start -p ${port}`,
       url: `${baseURL}/en`,
       env: {
+        // Absolute URLs in the metadata point to this server.
+        SITE_URL: baseURL,
         GITHUB_TOKEN: e2eGithubToken,
         GITHUB_GRAPHQL_URL: `${githubMock}/graphql`,
         ...contactEnv,

@@ -11,6 +11,10 @@ const optionalUrl = z.preprocess(
   (value) => (value === '' ? undefined : value),
   z.url().optional(),
 )
+const optionalHttpUrl = z.preprocess(
+  (value) => (value === '' ? undefined : value),
+  z.url({ protocol: /^https?$/ }).optional(),
+)
 const optionalEmail = z.preprocess(
   (value) => (value === '' ? undefined : value),
   z.email().optional(),
@@ -35,6 +39,10 @@ const schema = z.object({
   TURNSTILE_VERIFY_URL: optionalUrl,
   UPSTASH_REDIS_REST_URL: optionalUrl,
   UPSTASH_REDIS_REST_TOKEN: optional,
+  /** Public origin of the site (`https://<domain>`); see `lib/site-url.ts`. */
+  SITE_URL: optionalHttpUrl,
+  /** Set by Vercel: the production domain, without protocol. */
+  VERCEL_PROJECT_PRODUCTION_URL: optional,
 })
 
 export type Env = z.infer<typeof schema>

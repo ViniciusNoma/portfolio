@@ -63,8 +63,8 @@ export function proxy(request: NextRequest) {
 export const config = {
   // `/`, plus every path that is not a page, a Next.js or Vercel asset, or a file in
   // `public/` (a dot in the path; such a path without a file gets Next.js's plain 404).
-  // `/pt` and `/en` never run the proxy and stay static. A literal: Next.js reads it
-  // statically. A new route without a dot (e.g. `/pt/opengraph-image`) must be excluded
+  // `/pt`, `/en` and their Open Graph images never run the proxy and stay static. A
+  // literal: Next.js reads it statically. A new route without a dot must be excluded
   // here and in tests/unit/proxy.test.ts.
-  matcher: ['/', '/((?!_next/|_vercel/|(?:pt|en)$)[^.]+)'],
+  matcher: ['/', '/((?!_next/|_vercel/|(?:pt|en)(?:/opengraph-image)?$)[^.]+)'],
 }
