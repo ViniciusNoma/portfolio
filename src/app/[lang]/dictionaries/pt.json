@@ -46,5 +46,39 @@
     "github": "GitHub de Vinicius Noma",
     "linkedin": "LinkedIn de Vinicius Noma",
     "email": "Enviar e-mail para Vinicius Noma"
+  },
+  "about": {
+    "bio": [
+      "Engenheiro de software full stack com mais de 6 anos de experiência e foco em backend. Hoje construo microsserviços para uma plataforma de pagamentos cross-border (PayFac) presente em 6 países da América Latina.",
+      "Na Z.ro Global Payments, trabalho com Node.js, NestJS, TypeScript, NATS, PostgreSQL e Redis numa arquitetura orientada a eventos. Construí a base do serviço de transferência bancária, criei o motor de tarifas, implementei idempotência para webhooks e pagamentos, integrei a Monnet e a Paysafe e evoluí as integrações com a Dock e a NextPay. Também construí em Nuxt.js um checkout white label que o cliente incorpora no próprio site, hoje usado por cerca de 20 clientes.",
+      "Segurança é parte importante do meu trabalho. Na certificação PCI DSS da plataforma, mascarei dados de cartão e credenciais nos logs e criei uma verificação no CI que bloqueia credenciais expostas no código. Na tokenização de cartões, criptografei os dados do cartão no tráfego entre os serviços.",
+      "Na StartSe, atuei de ponta a ponta em produtos de educação: reduzi a emissão de certificados de conclusão de curso de mais de 20 s para 400 ms, coloquei IA em produção (um chatbot com RAG reduziu os tickets de suporte em 73%) e trabalhei com mensageria em Kafka e SQS.",
+      "No frontend, trabalho com React, Next.js e Nuxt, com foco em performance (SSR, SEO) e design systems.",
+      "Uso ferramentas de IA no dia a dia (Claude Code, Cursor, GitHub Copilot) para gerar e refatorar código, revisar PRs e investigar incidentes; toda mudança passa por revisão e testes antes de virar PR. No GitHub, mantenho um projeto pessoal em Go: uma API de upload para S3 com Clean Architecture, TDD e testes de contrato com Testcontainers.",
+      "Falo português (nativo), japonês (fluente, JLPT N1) e inglês (C1). Busco vagas remotas de engenharia full stack ou backend, especialmente em pagamentos e fintechs. Fique à vontade para entrar em contato."
+    ],
+    "location": "Maringá, PR, Brasil (GMT-3) · remoto desde 2023",
+    "photoAlt": "Foto de Vinicius Noma",
+    "highlightsLabel": "Números em destaque",
+    "highlights": [
+      {
+        "value": "6+",
+        "label": "anos de experiência"
+      },
+      {
+        "value": "20 s → 400 ms",
+        "label": "na emissão de certificados"
+      },
+      {
+        "value": "−73%",
+        "label": "nos tickets de suporte com IA"
+      }
+    ],
+    "experience": "Experiência",
+    "present": "atual",
+    "education": "Formação",
+    "degree": "Engenharia de Computação",
+    "certifications": "Certificações",
+    "jlpt": "Japonês, nível máximo"
   }
 }

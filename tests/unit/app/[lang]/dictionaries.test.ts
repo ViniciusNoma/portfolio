@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest'
 
 import { getDictionary, hasLocale, locales } from '@/app/[lang]/dictionaries'
 
+import {
+  aboutHighlights,
+  allowedAboutNumbers,
+  numbersIn,
+} from '../../../support/about-numbers'
+
 describe('dictionaries', () => {
   it('accepts only the supported locales', () => {
     expect(locales).toEqual(['pt', 'en'])
@@ -13,5 +19,31 @@ describe('dictionaries', () => {
   it.each(locales)('loads the %s dictionary', async (locale) => {
     const dict = await getDictionary(locale)
     expect(dict.home.title).toBeTruthy()
+  })
+})
+
+describe('about texts', () => {
+  it.each(locales)(
+    '%s: highlights only the three agreed numbers',
+    async (locale) => {
+      const { about } = await getDictionary(locale)
+      expect(about.highlights.map((item) => item.value)).toEqual(
+        aboutHighlights,
+      )
+    },
+  )
+
+  it.each(locales)(
+    '%s: every number comes from the experience notes',
+    async (locale) => {
+      const { about } = await getDictionary(locale)
+      const numbers = numbersIn(JSON.stringify(about))
+      expect(numbers.filter((n) => !allowedAboutNumbers.has(n))).toEqual([])
+    },
+  )
+
+  it('has the same paragraphs in both languages', async () => {
+    const [pt, en] = await Promise.all(locales.map(getDictionary))
+    expect(pt!.about.bio).toHaveLength(en!.about.bio.length)
   })
 })
