@@ -9,6 +9,8 @@ export const githubLogin = 'ViniciusNoma'
 export const links = {
   github: `https://github.com/${githubLogin}`,
   linkedin: 'https://www.linkedin.com/in/vinicius-yukio-noma/',
+  /** This site's source code (footer). */
+  repository: `https://github.com/${githubLogin}/portfolio`,
   email: 'viniciusnoma.developer@gmail.com',
 } as const
 
