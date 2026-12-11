@@ -1,5 +1,50 @@
 {
   "home": {
     "title": "Vinicius Noma's portfolio"
+  },
+  "person": {
+    "name": "Vinicius Noma",
+    "role": "Full Stack Software Engineer"
+  },
+  "header": {
+    "skipToContent": "Skip to content",
+    "backToTop": "Vinicius Noma, back to top"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "about": "About",
+    "stacks": "Stacks",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "language": {
+    "label": "Language",
+    "pt": "PT",
+    "en": "EN",
+    "ptName": "Português",
+    "enName": "English"
+  },
+  "theme": {
+    "toggle": "Dark theme"
+  },
+  "cv": {
+    "button": "Résumé",
+    "pt": "Português (PDF)",
+    "en": "English (PDF)"
+  },
+  "mobileMenu": {
+    "open": "Open menu",
+    "close": "Close menu",
+    "title": "Menu"
+  },
+  "hero": {
+    "tagline": "Backend-focused, payments and distributed systems",
+    "openToWork": "Open to opportunities",
+    "seeProjects": "See projects",
+    "getInTouch": "Get in touch",
+    "socialLabel": "Profiles and contact",
+    "github": "Vinicius Noma on GitHub",
+    "linkedin": "Vinicius Noma on LinkedIn",
+    "email": "Send an e-mail to Vinicius Noma"
   }
 }

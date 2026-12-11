@@ -1,5 +1,50 @@
 {
   "home": {
     "title": "Portfólio de Vinicius Noma"
+  },
+  "person": {
+    "name": "Vinicius Noma",
+    "role": "Full Stack Software Engineer"
+  },
+  "header": {
+    "skipToContent": "Pular para o conteúdo",
+    "backToTop": "Vinicius Noma, voltar ao topo"
+  },
+  "nav": {
+    "label": "Navegação principal",
+    "about": "Sobre",
+    "stacks": "Stacks",
+    "projects": "Projetos",
+    "contact": "Contato"
+  },
+  "language": {
+    "label": "Idioma",
+    "pt": "PT",
+    "en": "EN",
+    "ptName": "Português",
+    "enName": "English"
+  },
+  "theme": {
+    "toggle": "Tema escuro"
+  },
+  "cv": {
+    "button": "Currículo",
+    "pt": "Português (PDF)",
+    "en": "English (PDF)"
+  },
+  "mobileMenu": {
+    "open": "Abrir menu",
+    "close": "Fechar menu",
+    "title": "Menu"
+  },
+  "hero": {
+    "tagline": "Ênfase em backend, pagamentos e sistemas distribuídos",
+    "openToWork": "Aberto a oportunidades",
+    "seeProjects": "Ver projetos",
+    "getInTouch": "Fale comigo",
+    "socialLabel": "Perfis e contato",
+    "github": "GitHub de Vinicius Noma",
+    "linkedin": "LinkedIn de Vinicius Noma",
+    "email": "Enviar e-mail para Vinicius Noma"
   }
 }
