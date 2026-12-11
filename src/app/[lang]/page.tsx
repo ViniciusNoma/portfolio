@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation'
 
 import { Header } from '@/components/layout/header'
 import { SkipLink } from '@/components/layout/skip-link'
-import { sectionIds } from '@/content/site'
 import { About } from '@/sections/about/about'
+import { Contact } from '@/sections/contact/contact'
 import { Hero } from '@/sections/hero/hero'
 import { Projects } from '@/sections/projects/projects'
 import { Stacks } from '@/sections/stacks/stacks'
@@ -28,21 +28,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <About dict={dict} lang={lang} />
         <Stacks dict={dict} />
         <Projects dict={dict} lang={lang} />
-        {/* Section shells for the header anchors; each section's issue fills its content. */}
-        {sectionIds
-          .filter((id) => id === 'contact')
-          .map((id) => (
-            <section
-              key={id}
-              id={id}
-              aria-labelledby={`${id}-title`}
-              className="mx-auto min-h-[60dvh] max-w-5xl scroll-mt-16 border-t border-border px-4 py-16 md:px-6"
-            >
-              <h2 id={`${id}-title`} className="text-2xl font-semibold">
-                {dict.nav[id]}
-              </h2>
-            </section>
-          ))}
+        <Contact dict={dict} lang={lang} />
       </main>
     </>
   )

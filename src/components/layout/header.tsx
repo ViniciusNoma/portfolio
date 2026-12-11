@@ -5,9 +5,9 @@ import {
   type Locale,
 } from '@/app/[lang]/dictionaries'
 import { MenuIcon } from '@/components/ui/icons'
-import { cvPaths, sectionIds } from '@/content/site'
+import { sectionIds } from '@/content/site'
 
-import { CvLinks, CvMenu, type CvLink } from './cv-menu'
+import { CvLinks, CvMenu, cvLinksFor } from './cv-menu'
 import { LanguageSwitcher, type LanguageOption } from './language-switcher'
 import { MobileMenu } from './mobile-menu'
 import { NavLinks, type NavLink } from './nav-links'
@@ -25,15 +25,7 @@ export function Header({ dict, lang }: { dict: Dictionary; lang: Locale }) {
     name: dict.language[`${locale}Name`],
     htmlLang: htmlLang[locale],
   }))
-  // The page's language first.
-  const cvLinks: CvLink[] = [
-    lang,
-    ...locales.filter((locale) => locale !== lang),
-  ].map((locale) => ({
-    href: cvPaths[locale],
-    label: dict.cv[locale],
-    hrefLang: htmlLang[locale],
-  }))
+  const cvLinks = cvLinksFor(dict, lang)
 
   const languageSwitcher = (
     <LanguageSwitcher

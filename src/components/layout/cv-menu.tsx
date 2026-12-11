@@ -1,15 +1,33 @@
 import {
+  htmlLang,
+  locales,
+  type Dictionary,
+  type Locale,
+} from '@/app/[lang]/dictionaries'
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { ChevronDownIcon } from '@/components/ui/icons'
+import { cvPaths } from '@/content/site'
 
 export interface CvLink {
   href: string
   label: string
   hrefLang: string
+}
+
+/** The résumé PDFs, the page's language first (header and Contact section). */
+export function cvLinksFor(dict: Dictionary, lang: Locale): CvLink[] {
+  return [lang, ...locales.filter((locale) => locale !== lang)].map(
+    (locale) => ({
+      href: cvPaths[locale],
+      label: dict.cv[locale],
+      hrefLang: htmlLang[locale],
+    }),
+  )
 }
 
 const buttonClass =

@@ -91,3 +91,30 @@ describe('projects texts', () => {
     expect(projects.stars.other).toContain('{count}')
   })
 })
+
+describe('contact texts', () => {
+  it('has the same keys in both languages', async () => {
+    const [pt, en] = await Promise.all(locales.map(getDictionary))
+    const keys = (value: unknown): unknown =>
+      typeof value === 'object' && value !== null
+        ? Object.fromEntries(
+            Object.entries(value).map(([key, inner]) => [key, keys(inner)]),
+          )
+        : typeof value
+    expect(keys(en!.contact)).toEqual(keys(pt!.contact))
+  })
+
+  it.each(locales)(
+    '%s: messages that point to the e-mail have an {email} slot',
+    async (locale) => {
+      const { form } = (await getDictionary(locale)).contact
+      for (const text of [
+        form.noScript,
+        form.errors.sendFailed,
+        form.errors.rateLimited,
+      ]) {
+        expect(text).toContain('{email}')
+      }
+    },
+  )
+})

@@ -16,6 +16,21 @@ describe('parseEnv', () => {
     )
   })
 
+  it('accepts the contact sender and the mock endpoints', () => {
+    const contact = {
+      CONTACT_FROM_EMAIL: 'Site <site@example.dev>',
+      RESEND_BASE_URL: 'http://localhost:3102/resend',
+      TURNSTILE_VERIFY_URL: 'http://localhost:3102/siteverify',
+    }
+    expect(parseEnv(contact)).toEqual(contact)
+    expect(() => parseEnv({ RESEND_BASE_URL: 'nope' })).toThrow(
+      /RESEND_BASE_URL/,
+    )
+    expect(() => parseEnv({ TURNSTILE_VERIFY_URL: 'nope' })).toThrow(
+      /TURNSTILE_VERIFY_URL/,
+    )
+  })
+
   it('rejects malformed values', () => {
     expect(() => parseEnv({ UPSTASH_REDIS_REST_URL: 'not-a-url' })).toThrow(
       /UPSTASH_REDIS_REST_URL/,

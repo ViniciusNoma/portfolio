@@ -26,7 +26,13 @@ const schema = z.object({
   GITHUB_GRAPHQL_URL: optionalUrl,
   RESEND_API_KEY: optional,
   CONTACT_TO_EMAIL: optionalEmail,
+  /** `site@<domain>` once the domain is verified in Resend; see `contact/email.ts`. */
+  CONTACT_FROM_EMAIL: optional,
+  /** Defaults to Resend's API; the e2e tests point it to a local mock. */
+  RESEND_BASE_URL: optionalUrl,
   TURNSTILE_SECRET_KEY: optional,
+  /** Defaults to Cloudflare's `siteverify`; the e2e tests point it to a local mock. */
+  TURNSTILE_VERIFY_URL: optionalUrl,
   UPSTASH_REDIS_REST_URL: optionalUrl,
   UPSTASH_REDIS_REST_TOKEN: optional,
 })

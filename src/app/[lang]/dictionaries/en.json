@@ -147,5 +147,37 @@
       "one": "{count} star",
       "other": "{count} stars"
     }
+  },
+  "contact": {
+    "email": "E-mail",
+    "copyEmail": "Copy e-mail",
+    "copied": "Copied",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "form": {
+      "label": "Contact form",
+      "name": "Name",
+      "email": "E-mail",
+      "message": "Message",
+      "website": "Website (leave empty)",
+      "placeholders": {
+        "name": "Your name",
+        "email": "you@email.com",
+        "message": "Tell me a bit about the role or project…"
+      },
+      "submit": "Send",
+      "sending": "Sending…",
+      "success": "Message sent, I reply within 2 business days",
+      "sendAnother": "Send another message",
+      "noScript": "To use the form, turn on JavaScript, or write to {email}",
+      "errors": {
+        "name": "Enter your name, from 2 to 100 characters.",
+        "email": "Enter a valid e-mail address.",
+        "message": "Write a message of 10 to 5000 characters.",
+        "sendFailed": "Couldn't send right now. Write to {email}",
+        "verifyFailed": "Couldn't verify. Try again",
+        "rateLimited": "You've already sent 3 messages in the last hour. Try again later or write to {email}"
+      }
+    }
   }
 }
