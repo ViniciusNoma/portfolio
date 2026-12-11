@@ -3,7 +3,12 @@ import { CvLinks, cvLinksFor } from '@/components/layout/cv-menu'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
 import { links } from '@/content/site'
 
+import { ContactForm } from './contact-form'
 import { CopyEmailButton } from './copy-email-button'
+import { EmailMessage } from './email-message'
+
+/** Turnstile's language code for each page. */
+const turnstileLanguage: Record<Locale, string> = { pt: 'pt-br', en: 'en' }
 
 const subheading =
   'text-sm font-semibold tracking-wide text-text-muted uppercase'
@@ -14,6 +19,16 @@ const profileLink =
 
 export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const { contact } = dict
+  // Public by design; inlined at build time. Without it the form is hidden.
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  const fallback = (
+    <p
+      data-contact-fallback
+      className="rounded-lg border border-border bg-surface p-4 md:p-6"
+    >
+      <EmailMessage text={contact.form.noScript} email={links.email} />
+    </p>
+  )
 
   return (
     <section
@@ -30,6 +45,25 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
         the left column and the form the right one.
       */}
       <div className="mt-10 grid gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-x-12 lg:gap-x-16">
+        <div data-contact-form-area className="md:col-start-2 md:row-start-1">
+          {siteKey ? (
+            <>
+              {/* Turnstile needs JavaScript: without it, the e-mail shows instead. */}
+              <div className="noscript:hidden">
+                <ContactForm
+                  texts={contact.form}
+                  email={links.email}
+                  siteKey={siteKey}
+                  turnstileLanguage={turnstileLanguage[lang]}
+                />
+              </div>
+              <noscript>{fallback}</noscript>
+            </>
+          ) : (
+            fallback
+          )}
+        </div>
+
         <div data-contact-links className="md:col-start-1 md:row-start-1">
           <h3 className={subheading}>{contact.email}</h3>
           <p className="mt-3 flex items-center gap-2 font-medium">
