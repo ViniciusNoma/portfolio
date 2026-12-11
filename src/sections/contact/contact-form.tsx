@@ -91,10 +91,14 @@ function FormRound({
     if (focusOnMount) focusField(formRef.current, 'name')
   }, [focusOnMount])
 
+  // Turnstile loads on the first focus inside the form, so visitors who never use it
+  // never call Cloudflare (and the page loads no third-party script).
+  const [turnstileWanted, setTurnstileWanted] = useState(focusOnMount)
+
   // Turnstile widget, in the page's language and theme; re-rendered when the theme changes.
   useEffect(() => {
     const container = widgetRef.current
-    if (!container) return
+    if (!container || !turnstileWanted) return
     let cancelled = false
     const root = document.documentElement
     const render = async () => {
@@ -122,7 +126,7 @@ function FormRound({
       if (widgetId.current) window.turnstile?.remove(widgetId.current)
       widgetId.current = undefined
     }
-  }, [siteKey, turnstileLanguage])
+  }, [siteKey, turnstileLanguage, turnstileWanted])
 
   // After each answer: focus the success message or the first invalid field, and get a
   // fresh Turnstile token (a token is good for one check only).
@@ -249,6 +253,7 @@ function FormRound({
       aria-label={texts.label}
       noValidate
       onSubmit={onSubmit}
+      onFocus={() => setTurnstileWanted(true)}
       className="relative space-y-5 rounded-lg border border-border bg-surface p-4 md:p-6"
     >
       {contactFields.map((name) => (
