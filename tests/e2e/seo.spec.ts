@@ -116,3 +116,14 @@ test('the 404 page is not indexed and has no canonical URL', async ({
   expect(await meta(page, 'name', 'robots')).toContain('noindex')
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0)
 })
+
+for (const path of ['/pt', '/en', '/en/anything']) {
+  test(`${path} links the SVG favicon`, async ({ page, request }) => {
+    await page.goto(path)
+    const icon = page.locator('head link[rel="icon"]')
+    await expect(icon).toHaveAttribute('type', 'image/svg+xml')
+    const response = await request.get((await icon.getAttribute('href'))!)
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toBe('image/svg+xml')
+  })
+}
