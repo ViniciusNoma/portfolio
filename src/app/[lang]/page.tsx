@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { Footer } from '@/components/layout/footer'
@@ -10,10 +11,19 @@ import { Projects } from '@/sections/projects/projects'
 import { Stacks } from '@/sections/stacks/stacks'
 
 import { getDictionary, hasLocale } from './dictionaries'
+import { homeMetadata } from './seo'
 
 // Pinned repositories refresh within an hour, without a deploy (issue #8). A literal:
 // Next.js reads segment config statically.
 export const revalidate = 3600
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/[lang]'>): Promise<Metadata> {
+  const { lang } = await params
+  if (!hasLocale(lang)) notFound()
+  return homeMetadata(await getDictionary(lang), lang)
+}
 
 export default async function Home({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params
