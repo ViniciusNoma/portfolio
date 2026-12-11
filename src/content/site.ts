@@ -1,0 +1,20 @@
+import type { Locale } from '@/app/[lang]/dictionaries'
+
+/** Shows the "Open to opportunities" badge in the hero. */
+export const openToWork = true
+
+export const links = {
+  github: 'https://github.com/ViniciusNoma',
+  linkedin: 'https://www.linkedin.com/in/vinicius-yukio-noma/',
+  email: 'viniciusnoma.developer@gmail.com',
+} as const
+
+/** Résumé PDFs in `public/cv/` (the files arrive with issue #10). */
+export const cvPaths: Record<Locale, string> = {
+  pt: '/cv/vinicius-noma-fullstack-pt.pdf',
+  en: '/cv/vinicius-noma-fullstack-en.pdf',
+}
+
+/** Page sections, in order. The ids are the same in both languages (`/en#projects`). */
+export const sectionIds = ['about', 'stacks', 'projects', 'contact'] as const
+export type SectionId = (typeof sectionIds)[number]

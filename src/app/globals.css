@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Fallbacks for browsers with JavaScript turned off (spec: without JS, links still work). */
+@custom-variant noscript (@media (scripting: none));
 
 /* Palette "Graphite + teal": values and contrast ratios are in issue #1. */
 :root {
@@ -54,8 +56,21 @@
     @apply bg-bg font-sans text-text antialiased;
   }
 
+  /* Smooth anchor scrolling only when the user has not asked for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
