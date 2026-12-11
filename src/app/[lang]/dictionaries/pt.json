@@ -153,5 +153,32 @@
       "one": "{count} estrela",
       "other": "{count} estrelas"
     }
+  },
+  "contact": {
+    "email": "E-mail",
+    "copyEmail": "Copiar e-mail",
+    "copied": "Copiado",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "form": {
+      "label": "Formulário de contato",
+      "name": "Nome",
+      "email": "E-mail",
+      "message": "Mensagem",
+      "website": "Site (deixe em branco)",
+      "submit": "Enviar",
+      "sending": "Enviando…",
+      "success": "Mensagem enviada, respondo em até 2 dias úteis",
+      "sendAnother": "Enviar outra mensagem",
+      "noScript": "Para usar o formulário, ative o JavaScript, ou me escreva em {email}",
+      "errors": {
+        "name": "Informe seu nome, de 2 a 100 caracteres.",
+        "email": "Informe um e-mail válido.",
+        "message": "Escreva uma mensagem de 10 a 5000 caracteres.",
+        "sendFailed": "Não foi possível enviar agora. Me escreva em {email}",
+        "verifyFailed": "Não foi possível verificar. Tente de novo",
+        "rateLimited": "Você já enviou 3 mensagens na última hora. Tente mais tarde ou me escreva em {email}"
+      }
+    }
   }
 }
