@@ -118,3 +118,12 @@ describe('contact texts', () => {
     },
   )
 })
+
+describe('footer and not-found texts', () => {
+  it('has the same keys in both languages', async () => {
+    const [pt, en] = await Promise.all(locales.map(getDictionary))
+    for (const section of ['footer', 'notFound'] as const) {
+      expect(Object.keys(en![section])).toEqual(Object.keys(pt![section]))
+    }
+  })
+})

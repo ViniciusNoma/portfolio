@@ -179,5 +179,16 @@
         "rateLimited": "You've already sent 3 messages in the last hour. Try again later or write to {email}"
       }
     }
+  },
+  "footer": {
+    "socialLabel": "Profiles",
+    "github": "Vinicius Noma on GitHub",
+    "linkedin": "Vinicius Noma on LinkedIn",
+    "sourceCode": "Source code"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This address doesn't exist on this site.",
+    "backHome": "Back to the home page"
   }
 }
