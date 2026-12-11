@@ -1,13 +1,19 @@
 import { Fragment, type CSSProperties } from 'react'
 
 import type { Dictionary } from '@/app/[lang]/dictionaries'
-import { stacks, type Stack } from '@/content/stacks'
+import { stacks, type Stack, type StackLevel } from '@/content/stacks'
 
 import { groupStacks } from './group-stacks'
 import { icons } from './icons'
 
-const subheading =
-  'text-xs font-semibold tracking-wide text-text-muted uppercase'
+/**
+ * Daily and Used before differ by more than colour (WCAG 1.4.1): Used before comes after a
+ * divider, and each group is a list named after its level.
+ */
+const levelStyle: Record<StackLevel, string> = {
+  daily: 'text-text',
+  usedBefore: 'border-l border-border-input pl-4 text-text-muted',
+}
 
 export function Stacks({ dict }: { dict: Dictionary }) {
   return (
@@ -20,26 +26,42 @@ export function Stacks({ dict }: { dict: Dictionary }) {
         {dict.nav.stacks}
       </h2>
 
-      <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+      <ul
+        data-stacks-legend
+        aria-label={dict.stacks.legend}
+        className="mt-6 flex flex-wrap gap-y-2 text-sm"
+      >
+        {(['daily', 'usedBefore'] as const).map((level) => (
+          <li key={level} className={`pr-4 ${levelStyle[level]}`}>
+            {dict.stacks[level]}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-8">
         {groupStacks(stacks).map(({ category, groups }) => (
-          <div key={category} data-stacks-category={category}>
-            <h3 className="border-b border-border pb-2 font-semibold">
+          <div
+            key={category}
+            data-stacks-category={category}
+            className="grid gap-3 border-t border-border py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6"
+          >
+            <h3 className="font-semibold">
               {dict.stacks.categories[category]}
             </h3>
-            {groups.map(({ level, stacks }) => (
-              <div key={level} data-stacks-level={level} className="mt-5">
-                <h4 className={subheading}>{dict.stacks[level]}</h4>
+            <div className="flex flex-wrap gap-y-3">
+              {groups.map(({ level, stacks }) => (
                 <ul
-                  className={`mt-3 grid grid-cols-4 gap-x-2 gap-y-4 lg:grid-cols-2 ${
-                    level === 'daily' ? 'text-text' : 'text-text-muted'
-                  }`}
+                  key={level}
+                  data-stacks-level={level}
+                  aria-label={dict.stacks[level]}
+                  className={`flex flex-wrap gap-x-5 gap-y-3 pr-5 ${levelStyle[level]}`}
                 >
                   {stacks.map((stack) => (
                     <StackItem key={stack.name} stack={stack} dict={dict} />
                   ))}
                 </ul>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         ))}
       </div>
@@ -61,25 +83,23 @@ function StackItem({ stack, dict }: { stack: Stack; dict: Dictionary }) {
     <li
       data-stack={stack.name}
       style={style}
-      className="group flex flex-col items-center gap-2 text-center [--stack-color:var(--stack-light)] dark:[--stack-color:var(--stack-dark)]"
+      className="group flex items-center gap-2 text-sm [--stack-color:var(--stack-light)] dark:[--stack-color:var(--stack-dark)]"
     >
-      {icon ? (
+      {icon && (
         <svg
           aria-hidden
           viewBox={icon.viewBox}
           fill="currentColor"
-          className="size-8 group-hover:text-(--stack-color) motion-safe:transition-colors motion-safe:duration-150"
+          className="size-4 shrink-0 group-hover:text-(--stack-color) motion-safe:transition-colors motion-safe:duration-150"
         >
           <path d={icon.path} />
         </svg>
-      ) : (
-        // Keeps the name in line with the names under a logo.
-        <span aria-hidden className="size-8" />
       )}
-      <span className="text-xs leading-tight">
+      <span>
         <BreakableName name={stack.name} />
         {stack.detail && (
-          <span className="mt-0.5 block text-text-muted">
+          <span className="text-text-muted">
+            {' '}
             ({dict.stacks.details[stack.detail]})
           </span>
         )}
@@ -90,7 +110,7 @@ function StackItem({ stack, dict }: { stack: Stack; dict: Dictionary }) {
 
 /**
  * Lets a one-word camel-case name such as "OpenTelemetry" wrap between its parts on narrow
- * grids. Names with spaces wrap at the spaces.
+ * screens. Names with spaces wrap at the spaces.
  */
 function BreakableName({ name }: { name: string }) {
   if (name.includes(' ')) return name

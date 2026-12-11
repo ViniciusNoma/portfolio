@@ -39,7 +39,7 @@ for (const lang of ['pt', 'en'] as const) {
   const dict = dictionaries[lang]
 
   test.describe(`${lang}: Stacks`, () => {
-    test('shows the eight categories with Daily and Used before', async ({
+    test('shows a legend and one row per category, Daily before Used before', async ({
       page,
     }) => {
       await page.goto(`/${lang}`)
@@ -47,25 +47,35 @@ for (const lang of ['pt', 'en'] as const) {
       await expect(
         stacksSection.getByRole('heading', { level: 2, name: dict.nav.stacks }),
       ).toBeVisible()
+      await expect(
+        stacksSection
+          .getByRole('list', { name: dict.stacks.legend })
+          .getByRole('listitem'),
+      ).toHaveText([dict.stacks.daily, dict.stacks.usedBefore])
       await expect(stacksSection.getByRole('heading', { level: 3 })).toHaveText(
         stackCategories.map((c) => dict.stacks.categories[c]),
       )
+      // No subtitle per group: the levels are named lists.
+      await expect(
+        stacksSection.getByRole('heading', { level: 4 }),
+      ).toHaveCount(0)
 
       for (const category of stackCategories) {
         const block = stacksSection.locator(
           `[data-stacks-category="${category}"]`,
         )
+        await expect(block.locator('[data-stacks-level]')).toHaveCount(
+          levels.length,
+        )
         for (const level of levels) {
-          const group = block.locator(`[data-stacks-level="${level}"]`)
-          await expect(group.getByRole('heading', { level: 4 })).toHaveText(
-            dict.stacks[level],
-          )
+          const group = block.getByRole('list', { name: dict.stacks[level] })
+          await expect(group).toHaveAttribute('data-stacks-level', level)
           await expect(group.locator('[data-stack]')).toHaveText(
             stacks
               .filter((s) => s.category === category && s.level === level)
               .map((s) =>
                 s.detail
-                  ? `${s.name}(${dict.stacks.details[s.detail]})`
+                  ? `${s.name} (${dict.stacks.details[s.detail]})`
                   : s.name,
               ),
           )
@@ -178,57 +188,89 @@ test.describe('Stacks layout', () => {
       ),
     )
 
-  /** Number of categories on the first row. */
-  async function perRow(page: Page) {
-    const boxes = await categoryBoxes(page)
-    return boxes.filter((b) => Math.abs(b.y - boxes[0]!.y) < 1).length
+  /** Daily ends before Used before starts, with the divider between them. */
+  async function expectUsedBeforeAfterDaily(page: Page) {
+    for (const category of stackCategories) {
+      const block = section(page).locator(
+        `[data-stacks-category="${category}"]`,
+      )
+      const daily = block.locator('[data-stacks-level="daily"]')
+      const usedBefore = block.locator('[data-stacks-level="usedBefore"]')
+      const [d, u] = [await box(daily), await box(usedBefore)]
+      // Either on the same line to the right, or on the next lines.
+      expect(u.x >= d.x + d.width || u.y >= d.y + d.height, category).toBe(true)
+      expect(
+        await usedBefore.evaluate(
+          (list) => getComputedStyle(list).borderLeftWidth,
+        ),
+      ).toBe('1px')
+    }
   }
 
-  test('375px: categories stacked, logos in four columns', async ({ page }) => {
+  for (const width of [375, 768, 1280]) {
+    test(`${width}px: one full-width row per category, stacked`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/en')
+      const boxes = await categoryBoxes(page)
+      for (const [index, current] of boxes.entries()) {
+        expect(current.width).toBe(boxes[0]!.width)
+        if (index === 0) continue
+        const previous = boxes[index - 1]!
+        expect(current.x).toBe(previous.x)
+        expect(current.y).toBeGreaterThanOrEqual(previous.y + previous.height)
+      }
+      await expectUsedBeforeAfterDaily(page)
+    })
+  }
+
+  test('375px: the category name sits above its stacks', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 })
     await page.goto('/en')
-    const boxes = await categoryBoxes(page)
-    for (const [index, current] of boxes.entries()) {
-      if (index === 0) continue
-      const previous = boxes[index - 1]!
-      expect(current.x).toBe(previous.x)
-      expect(current.y).toBeGreaterThanOrEqual(previous.y + previous.height)
-    }
-    // Frontend has four Daily logos: one row of four.
-    const row = await Promise.all(
-      ['React', 'Next.js', 'Vue', 'Nuxt'].map((name) => box(item(page, name))),
-    )
-    for (const [index, current] of row.entries()) {
-      expect(current.y).toBe(row[0]!.y)
-      if (index > 0)
-        expect(current.x).toBeGreaterThanOrEqual(
-          row[index - 1]!.x + row[index - 1]!.width,
+    const block = section(page).locator('[data-stacks-category="backend"]')
+    const title = await box(block.getByRole('heading', { level: 3 }))
+    const daily = await box(block.locator('[data-stacks-level="daily"]'))
+    expect(daily.y).toBeGreaterThanOrEqual(title.y + title.height)
+  })
+
+  for (const width of [768, 1280]) {
+    test(`${width}px: the category name sits left of its stacks`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/en')
+      for (const category of stackCategories) {
+        const block = section(page).locator(
+          `[data-stacks-category="${category}"]`,
         )
-    }
-    // A fifth logo starts a new row.
-    const express = await box(item(page, 'Express'))
-    const graphql = await box(item(page, 'GraphQL'))
-    expect(graphql.y).toBe(express.y)
-    const node = await box(item(page, 'Node.js'))
-    expect(express.x).toBe(node.x)
-  })
+        const title = await box(block.getByRole('heading', { level: 3 }))
+        const daily = await box(block.locator('[data-stacks-level="daily"]'))
+        expect(daily.x).toBeGreaterThanOrEqual(title.x + title.width)
+        expect(Math.abs(daily.y - title.y)).toBeLessThan(8)
+      }
+    })
+  }
 
-  test('768px: two categories per row', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 1024 })
-    await page.goto('/en')
-    expect(await perRow(page)).toBe(2)
-  })
-
-  test('1280px: four categories per row, two rows', async ({ page }) => {
+  test('1280px: each category fits on one line', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/en')
-    expect(await perRow(page)).toBe(4)
-    const boxes = await categoryBoxes(page)
-    expect(new Set(boxes.map((b) => Math.round(b.y))).size).toBe(2)
+    // Cloud/DevOps has the most stacks and may take two lines; the others take one.
+    for (const category of stackCategories.filter((c) => c !== 'cloud')) {
+      const block = section(page).locator(
+        `[data-stacks-category="${category}"]`,
+      )
+      const tops = await block
+        .locator('[data-stack]')
+        .evaluateAll((items) =>
+          items.map((item) => Math.round(item.getBoundingClientRect().top)),
+        )
+      expect(new Set(tops).size, category).toBe(1)
+    }
   })
 
   for (const width of [375, 768, 1280]) {
-    test(`${width}px: no name overflows its cell or the page`, async ({
+    test(`${width}px: no name overflows its row or the page`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 800 })

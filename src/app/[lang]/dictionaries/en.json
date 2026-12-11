@@ -115,6 +115,7 @@
     "jlpt": "Japanese, highest level"
   },
   "stacks": {
+    "legend": "Legend",
     "daily": "Daily",
     "usedBefore": "Used before",
     "categories": {
