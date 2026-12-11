@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { Header } from '@/components/layout/header'
 import { SkipLink } from '@/components/layout/skip-link'
 import { sectionIds } from '@/content/site'
+import { Hero } from '@/sections/hero/hero'
 
 import { getDictionary, hasLocale } from './dictionaries'
 
@@ -16,9 +17,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <SkipLink label={dict.header.skipToContent} target="content" />
       <Header dict={dict} lang={lang} />
       <main id="content" className="scroll-mt-16 pt-16">
-        <h1 className="mx-auto max-w-5xl px-4 py-16 text-4xl font-semibold tracking-tight md:px-6">
-          {dict.home.title}
-        </h1>
+        <Hero dict={dict} />
         {/* Section shells for the header anchors; each section's issue fills its content. */}
         {sectionIds.map((id) => (
           <section

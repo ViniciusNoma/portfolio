@@ -18,7 +18,7 @@ test.describe('browser in Portuguese', () => {
     await expect(page).toHaveURL('/pt')
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Portfólio de Vinicius Noma',
+      'Vinicius Noma',
     )
   })
 
