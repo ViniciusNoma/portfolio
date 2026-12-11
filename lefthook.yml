@@ -1,0 +1,14 @@
+# Git hooks, installed by `pnpm install` (lefthook's postinstall).
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+
+# A script, not a command: lefthook skips pre-push commands when the pushed
+# commits change no files (e.g. a new branch at `main`), and the branch name
+# must be checked anyway.
+pre-push:
+  scripts:
+    'check-branch-name.mjs':
+      runner: node
+      use_stdin: true
