@@ -14,4 +14,4 @@ Personal portfolio of Vinicius Noma, Full Stack Software Engineer. One page in P
 
 ## License
 
-The code is released under the [MIT License](LICENSE). Texts, photos and résumé files are © Vinicius Noma, all rights reserved.
+The code is released under the [MIT License](LICENSE). Texts, photos and résumé files are © Vinicius Noma, all rights reserved. Technology logos are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
