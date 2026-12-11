@@ -22,6 +22,8 @@ const optionalEmail = z.preprocess(
  */
 const schema = z.object({
   GITHUB_TOKEN: optional,
+  /** Defaults to GitHub's API; the e2e tests point it to a local mock. */
+  GITHUB_GRAPHQL_URL: optionalUrl,
   RESEND_API_KEY: optional,
   CONTACT_TO_EMAIL: optionalEmail,
   TURNSTILE_SECRET_KEY: optional,
