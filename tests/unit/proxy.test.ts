@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { resolveLocale } from './proxy'
+import { resolveLocale } from '@/proxy'
 
 describe('resolveLocale', () => {
   it('prefers a valid NEXT_LOCALE cookie over Accept-Language', () => {

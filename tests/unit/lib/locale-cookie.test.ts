@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { LOCALE_COOKIE, localeCookie, localeHref } from './locale-cookie'
+import { LOCALE_COOKIE, localeCookie, localeHref } from '@/lib/locale-cookie'
 
 describe('localeCookie', () => {
   it('stores the locale in NEXT_LOCALE for one year, site-wide', () => {
