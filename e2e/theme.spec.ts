@@ -51,3 +51,51 @@ test.describe('light system theme', () => {
     expect(await initialDark()).toBe(true)
   })
 })
+
+test.describe('theme toggle', () => {
+  test.use({ colorScheme: 'light' })
+
+  test('switches the theme, stores it and reloads without a flash', async ({
+    page,
+  }) => {
+    const initialDark = await classBeforeAppScripts(page)
+    await page.goto('/en')
+    const toggle = page
+      .locator('[data-site-header]')
+      .getByRole('button', { name: 'Dark theme' })
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+
+    await toggle.click()
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(
+      'dark',
+    )
+
+    await page.reload()
+    expect(await initialDark()).toBe(true)
+
+    await toggle.click()
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(
+      'light',
+    )
+  })
+
+  test('with no stored choice, follows OS theme changes', async ({ page }) => {
+    await page.goto('/en')
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/)
+    await page.emulateMedia({ colorScheme: 'light' })
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+  })
+
+  test('a stored choice ignores OS theme changes', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('theme', 'light'))
+    await page.goto('/en')
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.waitForTimeout(200)
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/)
+  })
+})
