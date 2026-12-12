@@ -15,9 +15,12 @@ module.exports = {
       settings: {
         // Passes Vercel Deployment Protection. Lighthouse stores it in the
         // reports as "[REDACTED]"; the workflow checks that before upload.
+        // The cookie covers requests sent without these headers, such as the
+        // robots.txt fetch of the SEO audit.
         ...(bypassSecret && {
           extraHeaders: JSON.stringify({
             'x-vercel-protection-bypass': bypassSecret,
+            'x-vercel-set-bypass-cookie': 'true',
           }),
         }),
       },
