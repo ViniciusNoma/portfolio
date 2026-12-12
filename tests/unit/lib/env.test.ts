@@ -31,6 +31,32 @@ describe('parseEnv', () => {
     )
   })
 
+  it('reads the Upstash variables from the Vercel integration names', () => {
+    const upstash = {
+      UPSTASH_REDIS_REST_URL: 'https://upstash.example.dev',
+      UPSTASH_REDIS_REST_TOKEN: 'upstash-token',
+    }
+    expect(
+      parseEnv({
+        KV_REST_API_URL: 'https://upstash.example.dev',
+        KV_REST_API_TOKEN: 'upstash-token',
+      }),
+    ).toMatchObject(upstash)
+    expect(
+      parseEnv({
+        ...upstash,
+        KV_REST_API_URL: 'https://kv.example.dev',
+        KV_REST_API_TOKEN: 'kv-token',
+      }),
+    ).toMatchObject(upstash)
+    expect(
+      parseEnv({
+        UPSTASH_REDIS_REST_URL: '',
+        KV_REST_API_URL: 'https://kv.example.dev',
+      }),
+    ).toMatchObject({ UPSTASH_REDIS_REST_URL: 'https://kv.example.dev' })
+  })
+
   it('rejects malformed values', () => {
     expect(() => parseEnv({ UPSTASH_REDIS_REST_URL: 'not-a-url' })).toThrow(
       /UPSTASH_REDIS_REST_URL/,
