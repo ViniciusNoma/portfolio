@@ -8,17 +8,40 @@ import {
 import { e2eGithubToken, githubMockPort } from './tests/support/github-mock'
 
 const port = 3100
-const baseURL = `http://localhost:${port}`
+const localURL = `http://localhost:${port}`
 const githubMock = `http://localhost:${githubMockPort}`
 
-export default defineConfig({
+// With BASE_URL set, the axe spec runs against a deployed site (a Vercel
+// preview) instead of a local build with mocks.
+const deployedURL = process.env.BASE_URL
+const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET
+
+const deployed = defineConfig({
+  testDir: './tests/e2e',
+  testMatch: /a11y\.spec\.ts/,
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  use: {
+    baseURL: deployedURL,
+    // Passes Vercel Deployment Protection. No trace: it would record the header.
+    extraHTTPHeaders: bypassSecret
+      ? { 'x-vercel-protection-bypass': bypassSecret }
+      : undefined,
+    trace: 'off',
+  },
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+})
+
+const local = defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL,
+    baseURL: localURL,
     trace: 'on-first-retry',
   },
   projects: [
@@ -54,10 +77,10 @@ export default defineConfig({
     // Tests run against the production build, as on Vercel.
     {
       command: `pnpm build && pnpm start -p ${port}`,
-      url: `${baseURL}/en`,
+      url: `${localURL}/en`,
       env: {
         // Absolute URLs in the metadata point to this server.
-        SITE_URL: baseURL,
+        SITE_URL: localURL,
         GITHUB_TOKEN: e2eGithubToken,
         GITHUB_GRAPHQL_URL: `${githubMock}/graphql`,
         ...contactEnv,
@@ -67,3 +90,5 @@ export default defineConfig({
     },
   ],
 })
+
+export default deployedURL ? deployed : local
