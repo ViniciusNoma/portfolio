@@ -47,8 +47,21 @@ const schema = z.object({
 
 export type Env = z.infer<typeof schema>
 
+/**
+ * Other names accepted for a variable. The Upstash integration on Vercel names its
+ * variables `KV_REST_API_*`; the `UPSTASH_REDIS_REST_*` names win when both are set.
+ */
+const aliases = {
+  UPSTASH_REDIS_REST_URL: 'KV_REST_API_URL',
+  UPSTASH_REDIS_REST_TOKEN: 'KV_REST_API_TOKEN',
+} as const
+
 export function parseEnv(source: Record<string, string | undefined>): Env {
-  const result = schema.safeParse(source)
+  const resolved = { ...source }
+  for (const [name, alias] of Object.entries(aliases)) {
+    if (!resolved[name]) resolved[name] = source[alias]
+  }
+  const result = schema.safeParse(resolved)
   if (!result.success) {
     throw new Error(
       `Invalid environment variables:\n${z.prettifyError(result.error)}`,
