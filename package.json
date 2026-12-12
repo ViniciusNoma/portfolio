@@ -38,6 +38,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/negotiator": "^0.6.5",
