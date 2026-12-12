@@ -13,6 +13,9 @@ module.exports = {
       url: ['pt', 'en'].map((lang) => `${baseUrl}/${lang}`),
       numberOfRuns: 3,
       settings: {
+        // Vercel sends `x-robots-tag: noindex` on every preview deployment,
+        // never on production, so this audit can only fail here.
+        skipAudits: ['is-crawlable'],
         // Passes Vercel Deployment Protection. Lighthouse stores it in the
         // reports as "[REDACTED]"; the workflow checks that before upload.
         // The cookie covers requests sent without these headers, such as the
