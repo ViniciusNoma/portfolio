@@ -59,3 +59,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
     })
   }
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  for (const path of ['/pt/anything', '/en/anything', '/es']) {
+    test.describe(`${colorScheme} theme, 404 at ${path}`, () => {
+      test.use({ colorScheme })
+
+      for (const width of [375, 768, 1280]) {
+        test(`no axe violations at ${width}px`, async ({ page }) => {
+          await page.setViewportSize({ width, height: 800 })
+          const response = await page.goto(path)
+          expect(response?.status()).toBe(404)
+          await expectNoViolations(page)
+        })
+      }
+    })
+  }
+}

@@ -32,17 +32,39 @@ export function resolveLocale(
   }
 }
 
+/** Prerendered 404 page of each locale (`app/[lang]/page-not-found`). */
+export const notFoundPath = (locale: Locale) => `/${locale}/page-not-found`
+
+/**
+ * `/` → redirect to the visitor's locale. Any other path that reaches the proxy has no page
+ * (see `config.matcher`): rewrite it, with a 404 status, to the 404 page of its locale
+ * (`/pt/...`, `/en/...`) or, without one (`/es`), of the visitor's locale.
+ */
 export function proxy(request: NextRequest) {
-  const locale = resolveLocale(
-    request.cookies.get(LOCALE_COOKIE)?.value,
-    request.headers.get('accept-language'),
-  )
+  const { pathname } = request.nextUrl
+  const firstSegment = pathname.split('/')[1] ?? ''
+  const locale = hasLocale(firstSegment)
+    ? firstSegment
+    : resolveLocale(
+        request.cookies.get(LOCALE_COOKIE)?.value,
+        request.headers.get('accept-language'),
+      )
   const url = request.nextUrl.clone()
-  url.pathname = `/${locale}`
-  return NextResponse.redirect(url, 307)
+
+  if (pathname === '/') {
+    url.pathname = `/${locale}`
+    return NextResponse.redirect(url, 307)
+  }
+
+  url.pathname = notFoundPath(locale)
+  return NextResponse.rewrite(url, { status: 404 })
 }
 
 export const config = {
-  // One-page site: only `/` has no locale. Any other unprefixed path (e.g. `/es`) is a 404.
-  matcher: '/',
+  // `/`, plus every path that is not a page, a Next.js or Vercel asset, or a file in
+  // `public/` (a dot in the path; such a path without a file gets Next.js's plain 404).
+  // `/pt`, `/en` and their Open Graph images never run the proxy and stay static. A
+  // literal: Next.js reads it statically. A new route without a dot must be excluded
+  // here and in tests/unit/proxy.test.ts.
+  matcher: ['/', '/((?!_next/|_vercel/|(?:pt|en)(?:/opengraph-image)?$)[^.]+)'],
 }

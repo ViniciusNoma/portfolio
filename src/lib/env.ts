@@ -11,6 +11,10 @@ const optionalUrl = z.preprocess(
   (value) => (value === '' ? undefined : value),
   z.url().optional(),
 )
+const optionalHttpUrl = z.preprocess(
+  (value) => (value === '' ? undefined : value),
+  z.url({ protocol: /^https?$/ }).optional(),
+)
 const optionalEmail = z.preprocess(
   (value) => (value === '' ? undefined : value),
   z.email().optional(),
@@ -22,11 +26,23 @@ const optionalEmail = z.preprocess(
  */
 const schema = z.object({
   GITHUB_TOKEN: optional,
+  /** Defaults to GitHub's API; the e2e tests point it to a local mock. */
+  GITHUB_GRAPHQL_URL: optionalUrl,
   RESEND_API_KEY: optional,
   CONTACT_TO_EMAIL: optionalEmail,
+  /** `site@<domain>` once the domain is verified in Resend; see `contact/email.ts`. */
+  CONTACT_FROM_EMAIL: optional,
+  /** Defaults to Resend's API; the e2e tests point it to a local mock. */
+  RESEND_BASE_URL: optionalUrl,
   TURNSTILE_SECRET_KEY: optional,
+  /** Defaults to Cloudflare's `siteverify`; the e2e tests point it to a local mock. */
+  TURNSTILE_VERIFY_URL: optionalUrl,
   UPSTASH_REDIS_REST_URL: optionalUrl,
   UPSTASH_REDIS_REST_TOKEN: optional,
+  /** Public origin of the site (`https://<domain>`); see `lib/site-url.ts`. */
+  SITE_URL: optionalHttpUrl,
+  /** Set by Vercel: the production domain, without protocol. */
+  VERCEL_PROJECT_PRODUCTION_URL: optional,
 })
 
 export type Env = z.infer<typeof schema>

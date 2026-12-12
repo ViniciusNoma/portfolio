@@ -8,7 +8,8 @@
   },
   "header": {
     "skipToContent": "Pular para o conteúdo",
-    "backToTop": "Vinicius Noma, voltar ao topo"
+    "backToTop": "Vinicius Noma, voltar ao topo",
+    "home": "Vinicius Noma, página inicial"
   },
   "nav": {
     "label": "Navegação principal",
@@ -46,5 +47,155 @@
     "github": "GitHub de Vinicius Noma",
     "linkedin": "LinkedIn de Vinicius Noma",
     "email": "Enviar e-mail para Vinicius Noma"
+  },
+  "about": {
+    "intro": [
+      "Engenheiro de software full stack com mais de 6 anos de experiência e foco em backend. Hoje construo microsserviços para uma plataforma de pagamentos cross-border (PayFac) presente em 6 países da América Latina.",
+      "No frontend, trabalho com React, Next.js e Nuxt, com foco em performance (SSR, SEO) e design systems.",
+      "Uso ferramentas de IA no dia a dia (Claude Code, Cursor, GitHub Copilot) para gerar e refatorar código, revisar PRs e investigar incidentes; toda mudança passa por revisão e testes antes de virar PR. No GitHub, mantenho um projeto pessoal em Go: uma API de upload para S3 com Clean Architecture, TDD e testes de contrato com Testcontainers.",
+      "Falo português (nativo), japonês (fluente, JLPT N1) e inglês (C1). Busco vagas remotas de engenharia full stack ou backend, especialmente em pagamentos e fintechs. Fique à vontade para entrar em contato."
+    ],
+    "location": "Maringá, PR, Brasil (GMT-3) · remoto desde 2023",
+    "photoAlt": "Foto de Vinicius Noma",
+    "years": {
+      "value": "6+",
+      "label": "anos de experiência"
+    },
+    "experience": "Experiência",
+    "present": "atual",
+    "highlightsLabel": "Números em destaque",
+    "skillsLabel": "Tecnologias",
+    "jobs": {
+      "zro": {
+        "summary": [
+          "Na Z.ro Global Payments, trabalho com Node.js, NestJS, TypeScript, NATS, PostgreSQL e Redis numa arquitetura orientada a eventos. Construí a base do serviço de transferência bancária, criei o motor de tarifas, implementei idempotência para webhooks e pagamentos, integrei a Monnet e a Paysafe e evoluí as integrações com a Dock e a NextPay. Também construí em Nuxt.js um checkout white label que o cliente incorpora no próprio site, hoje usado por cerca de 20 clientes.",
+          "Segurança é parte importante do meu trabalho. Na certificação PCI DSS da plataforma, mascarei dados de cartão e credenciais nos logs e criei uma verificação no CI que bloqueia credenciais expostas no código. Na tokenização de cartões, criptografei os dados do cartão no tráfego entre os serviços."
+        ],
+        "skills": [
+          "NestJS",
+          "Sistemas de pagamento",
+          "NATS",
+          "PostgreSQL",
+          "PCI DSS"
+        ]
+      },
+      "startse": {
+        "summary": [
+          "Na StartSe, atuei de ponta a ponta em produtos de educação: reduzi a emissão de certificados de conclusão de curso de mais de 20 s para 400 ms, coloquei IA em produção (um chatbot com RAG reduziu os tickets de suporte em 73%) e trabalhei com mensageria em Kafka e SQS."
+        ],
+        "highlights": [
+          {
+            "value": "20 s → 400 ms",
+            "label": "na emissão de certificados"
+          },
+          {
+            "value": "−73%",
+            "label": "nos tickets de suporte com IA"
+          }
+        ],
+        "skills": [
+          "Node.js",
+          "Next.js",
+          "AWS Lambda",
+          "LLM/RAG",
+          "Apache Kafka"
+        ]
+      },
+      "unect": {
+        "summary": [
+          "Empresa júnior de TI da UTFPR.",
+          "Desenvolvi um sistema de credenciamento de torcedores para estádio: painel web em React.js, app mobile em React Native (Expo) e backend em Node.js/Express com MongoDB, com interface desenhada no Figma, testes unitários e CI/CD no GitHub.",
+          "Desenvolvi um museu online para um acervo de origem africana em WordPress (PHP), com um painel para os responsáveis gerenciarem as fotos, as legendas e a ordem das peças."
+        ],
+        "skills": [
+          "React.js",
+          "React Native",
+          "Node.js",
+          "MongoDB",
+          "WordPress"
+        ]
+      }
+    },
+    "education": "Formação",
+    "degree": "Engenharia de Computação",
+    "certifications": "Certificações",
+    "jlpt": "Japonês, nível máximo"
+  },
+  "stacks": {
+    "legend": "Legenda",
+    "daily": "Dia a dia",
+    "usedBefore": "Já usei",
+    "categories": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "messaging": "Mensageria",
+      "databases": "Banco de dados",
+      "cloud": "Cloud/DevOps",
+      "observability": "Observabilidade",
+      "testing": "Testes",
+      "ai": "IA"
+    },
+    "details": {
+      "operationalUse": "uso operacional",
+      "awsServices": "Lambda, API Gateway, S3, SQS"
+    }
+  },
+  "projects": {
+    "empty": "Nenhum projeto fixado para mostrar no momento.",
+    "profileLink": "Ver meus repositórios no GitHub",
+    "seeAll": "Ver todos no GitHub",
+    "code": "Código",
+    "demo": "Demo",
+    "topics": "Tópicos",
+    "language": "Linguagem principal",
+    "problem": "Problema",
+    "solution": "Solução",
+    "stars": {
+      "one": "{count} estrela",
+      "other": "{count} estrelas"
+    }
+  },
+  "contact": {
+    "email": "E-mail",
+    "copyEmail": "Copiar e-mail",
+    "copied": "Copiado",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "form": {
+      "label": "Formulário de contato",
+      "name": "Nome",
+      "email": "E-mail",
+      "message": "Mensagem",
+      "website": "Site (deixe em branco)",
+      "placeholders": {
+        "name": "Seu nome",
+        "email": "voce@email.com",
+        "message": "Conte um pouco sobre a vaga ou o projeto…"
+      },
+      "submit": "Enviar",
+      "sending": "Enviando…",
+      "success": "Mensagem enviada, respondo em até 2 dias úteis",
+      "sendAnother": "Enviar outra mensagem",
+      "noScript": "Para usar o formulário, ative o JavaScript, ou me escreva em {email}",
+      "errors": {
+        "name": "Informe seu nome, de 2 a 100 caracteres.",
+        "email": "Informe um e-mail válido.",
+        "message": "Escreva uma mensagem de 10 a 5000 caracteres.",
+        "sendFailed": "Não foi possível enviar agora. Me escreva em {email}",
+        "verifyFailed": "Não foi possível verificar. Tente de novo",
+        "rateLimited": "Você já enviou 3 mensagens na última hora. Tente mais tarde ou me escreva em {email}"
+      }
+    }
+  },
+  "footer": {
+    "socialLabel": "Perfis",
+    "github": "GitHub de Vinicius Noma",
+    "linkedin": "LinkedIn de Vinicius Noma",
+    "sourceCode": "Código deste site"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "Este endereço não existe neste site.",
+    "backHome": "Voltar para o início"
   }
 }
