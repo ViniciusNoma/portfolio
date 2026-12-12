@@ -53,6 +53,13 @@ export default async function RootLayout({
       <body className="min-h-dvh">
         {children}
         <Analytics />
+        {/* Temporary: blocks the main thread to prove the Lighthouse check fails. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'const end = Date.now() + 2000; while (Date.now() < end) {}',
+          }}
+        />
       </body>
     </html>
   )
