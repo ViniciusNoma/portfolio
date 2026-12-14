@@ -26,7 +26,7 @@ describe.each(locales)('LATAM payment rails diagram, %s', (lang) => {
     expect(svg).not.toMatch(/(fill|stroke)="(?!none)/)
     expect(svg).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|hsl\(/i)
     const classes = [...svg.matchAll(/class="([^"]*)"/g)].flatMap(([, list]) =>
-      list.split(' '),
+      (list ?? '').split(' '),
     )
     const colours = classes.filter((name) => /^(fill|stroke)-/.test(name))
     expect(colours.length).toBeGreaterThan(0)
