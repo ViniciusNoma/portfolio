@@ -16,13 +16,14 @@ describe('robots', () => {
 })
 
 describe('sitemap', () => {
-  it('lists both home pages with their hreflang alternates', () => {
+  it('lists both home pages first, with their hreflang alternates', () => {
     const languages = {
       'pt-BR': `${origin}/pt`,
       en: `${origin}/en`,
       'x-default': `${origin}/en`,
     }
-    expect(sitemap()).toEqual([
+    // The site's own cases follow them; see "with cases" below.
+    expect(sitemap().slice(0, 2)).toEqual([
       { url: `${origin}/pt`, alternates: { languages } },
       { url: `${origin}/en`, alternates: { languages } },
     ])
