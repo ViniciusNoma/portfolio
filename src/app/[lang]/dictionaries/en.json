@@ -13,6 +13,7 @@
   },
   "nav": {
     "label": "Main navigation",
+    "cases": "Cases",
     "about": "About",
     "stacks": "Stacks",
     "projects": "Projects",
@@ -47,6 +48,22 @@
     "github": "Vinicius Noma on GitHub",
     "linkedin": "Vinicius Noma on LinkedIn",
     "email": "Send an e-mail to Vinicius Noma"
+  },
+  "cases": {
+    "readCase": "Read the case",
+    "result": "Result",
+    "stack": "Stack and the role of each part",
+    "constraint": "The constraint",
+    "myPart": "My part",
+    "decision": "The decision",
+    "options": "Options considered",
+    "choice": "Choice",
+    "why": "Why",
+    "outcome": "What changed in production",
+    "diagram": "Diagram",
+    "pagination": "Other cases",
+    "back": "Back to the cases",
+    "next": "Next case"
   },
   "about": {
     "intro": [
