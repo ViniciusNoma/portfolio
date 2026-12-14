@@ -156,7 +156,8 @@ jobs:
 
       - run: pnpm exec playwright install --with-deps chromium
 
-      # With BASE_URL set, Playwright runs only tests/e2e/a11y.spec.ts.
+      # With BASE_URL set, Playwright runs only tests/e2e/a11y.spec.ts and
+      # tests/e2e/site-cases.spec.ts.
       - name: Run axe on the preview
         env:
           BASE_URL: ${{ needs.preview.outputs.url }}
