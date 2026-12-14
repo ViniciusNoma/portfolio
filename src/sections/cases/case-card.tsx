@@ -45,10 +45,11 @@ export function CaseCard({
       {/* The link sits at the bottom, so cards in a row line it up. */}
       <a
         href={casePath(lang, study.slug)}
+        // The visible text, then the case: "Read the case: <title>".
+        aria-label={`${dict.cases.readCase}: ${study.title[lang]}`}
         className="mt-auto inline-flex items-center gap-2 self-start rounded-sm pt-2 font-medium text-accent underline-offset-4 hover:underline"
       >
         {dict.cases.readCase}
-        <span className="sr-only">: {study.title[lang]}</span>
         <span aria-hidden="true">→</span>
       </a>
     </article>
