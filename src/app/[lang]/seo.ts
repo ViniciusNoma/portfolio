@@ -16,6 +16,9 @@ const ogLocale: Record<Locale, string> = { pt: 'pt_BR', en: 'en_US' }
 /** Path of each locale's home page; relative URLs resolve against `metadataBase`. */
 export const homePath = (lang: Locale) => `/${lang}`
 
+/** Path of a case study page (issue #33). */
+export const casePath = (lang: Locale, slug: string) => `/${lang}/cases/${slug}`
+
 /** `hreflang` alternates of the home page: one per locale, `x-default` → `/en`. */
 export const homeLanguages: Record<string, string> = {
   ...Object.fromEntries(

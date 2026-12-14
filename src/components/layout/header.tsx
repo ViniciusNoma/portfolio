@@ -5,7 +5,7 @@ import {
   type Locale,
 } from '@/app/[lang]/dictionaries'
 import { MenuIcon } from '@/components/ui/icons'
-import { sectionIds } from '@/content/site'
+import { visibleSectionIds } from '@/content/site'
 
 import { CvLinks, CvMenu, cvLinksFor } from './cv-menu'
 import { LanguageSwitcher, type LanguageOption } from './language-switcher'
@@ -27,7 +27,7 @@ export function Header({
   lang: Locale
   homeHref?: string
 }) {
-  const navLinks: NavLink[] = sectionIds.map((id) => ({
+  const navLinks: NavLink[] = visibleSectionIds.map((id) => ({
     id,
     href: `${homeHref ?? ''}#${id}`,
     label: dict.nav[id],
@@ -45,7 +45,7 @@ export function Header({
       label={dict.language.label}
       current={lang}
       options={languages}
-      sectionIds={sectionIds}
+      sectionIds={visibleSectionIds}
     />
   )
   const themeToggle = <ThemeToggle label={dict.theme.toggle} />
