@@ -1,4 +1,5 @@
 import type { Locale } from '@/app/[lang]/dictionaries'
+import { cases } from '@/content/cases'
 
 /** Shows the "Open to opportunities" badge in the hero. */
 export const openToWork = true
@@ -20,6 +21,20 @@ export const cvPaths: Record<Locale, string> = {
   en: '/cv/vinicius-noma-fullstack-en.pdf',
 }
 
-/** Page sections, in order. The ids are the same in both languages (`/en#projects`). */
-export const sectionIds = ['about', 'stacks', 'projects', 'contact'] as const
+/**
+ * Page sections, in order. The ids are the same in both languages (`/en#projects`). `cases`
+ * is hidden while `content/cases.ts` is empty: use `visibleSectionIds`.
+ */
+export const sectionIds = [
+  'cases',
+  'about',
+  'stacks',
+  'projects',
+  'contact',
+] as const
 export type SectionId = (typeof sectionIds)[number]
+
+/** The sections on the page: Cases only once there is a case. */
+export const visibleSectionIds: readonly SectionId[] = sectionIds.filter(
+  (id) => id !== 'cases' || cases.length > 0,
+)

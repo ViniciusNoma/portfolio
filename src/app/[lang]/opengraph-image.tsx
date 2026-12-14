@@ -2,16 +2,8 @@ import { ImageResponse } from 'next/og'
 import { notFound } from 'next/navigation'
 
 import { getDictionary, hasLocale, locales } from './dictionaries'
+import { ogColors as colors } from './og-colors'
 import person from './dictionaries/en.json'
-
-/** Dark palette (issue #1): `bg`, `text`, `text-muted`, `accent`, `border`. */
-const colors = {
-  bg: '#09090b',
-  text: '#fafafa',
-  textMuted: '#a1a1aa',
-  accent: '#2dd4bf',
-  border: '#27272a',
-}
 
 // Name and role are the same in both languages, and `alt` must be a constant.
 export const alt = `${person.person.name}, ${person.person.role}`

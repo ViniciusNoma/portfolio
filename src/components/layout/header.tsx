@@ -5,7 +5,7 @@ import {
   type Locale,
 } from '@/app/[lang]/dictionaries'
 import { MenuIcon } from '@/components/ui/icons'
-import { sectionIds } from '@/content/site'
+import { visibleSectionIds } from '@/content/site'
 
 import { CvLinks, CvMenu, cvLinksFor } from './cv-menu'
 import { LanguageSwitcher, type LanguageOption } from './language-switcher'
@@ -15,19 +15,22 @@ import { ThemeToggle } from './theme-toggle'
 
 /**
  * Fixed top bar. Below `md` everything but the name moves into the mobile menu.
- * On a page other than the home page (the 404), `homeHref` points the name and the
- * section links to the home page of that language.
+ * On a page other than the home page (the 404, a case), `homeHref` points the name and the
+ * section links to the home page of that language, and `path` (the page below the locale,
+ * such as `/cases/<slug>`) makes the language switcher open the same page.
  */
 export function Header({
   dict,
   lang,
   homeHref,
+  path,
 }: {
   dict: Dictionary
   lang: Locale
   homeHref?: string
+  path?: string
 }) {
-  const navLinks: NavLink[] = sectionIds.map((id) => ({
+  const navLinks: NavLink[] = visibleSectionIds.map((id) => ({
     id,
     href: `${homeHref ?? ''}#${id}`,
     label: dict.nav[id],
@@ -45,7 +48,8 @@ export function Header({
       label={dict.language.label}
       current={lang}
       options={languages}
-      sectionIds={sectionIds}
+      sectionIds={visibleSectionIds}
+      path={path}
     />
   )
   const themeToggle = <ThemeToggle label={dict.theme.toggle} />

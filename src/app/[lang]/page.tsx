@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
 import { SkipLink } from '@/components/layout/skip-link'
 import { About } from '@/sections/about/about'
+import { Cases } from '@/sections/cases/cases'
 import { Contact } from '@/sections/contact/contact'
 import { Hero } from '@/sections/hero/hero'
 import { Projects } from '@/sections/projects/projects'
@@ -36,6 +37,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <Header dict={dict} lang={lang} />
       <main id="content" className="scroll-mt-16 pt-16">
         <Hero dict={dict} />
+        <Cases dict={dict} lang={lang} />
         <About dict={dict} lang={lang} />
         <Stacks dict={dict} />
         <Projects dict={dict} lang={lang} />

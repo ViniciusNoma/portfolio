@@ -81,6 +81,8 @@ const local = defineConfig({
       env: {
         // Absolute URLs in the metadata point to this server.
         SITE_URL: localURL,
+        // Placeholder cases (tests/support/cases-fixture.tsx) until the real ones arrive.
+        E2E_CASES_FIXTURE: '1',
         GITHUB_TOKEN: e2eGithubToken,
         GITHUB_GRAPHQL_URL: `${githubMock}/graphql`,
         ...contactEnv,

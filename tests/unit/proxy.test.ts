@@ -1,8 +1,10 @@
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server'
 import { NextRequest } from 'next/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
-import { config, notFoundPath, proxy, resolveLocale } from '@/proxy'
+import { config, isCasePage, notFoundPath, proxy, resolveLocale } from '@/proxy'
+
+vi.mock('@/content/cases', () => import('../support/cases-fixture'))
 
 describe('resolveLocale', () => {
   it('prefers a valid NEXT_LOCALE cookie over Accept-Language', () => {
@@ -85,4 +87,40 @@ describe('proxy', () => {
       )
     },
   )
+})
+
+describe('case pages', () => {
+  it.each([
+    '/pt/cases/fixture-alpha',
+    '/en/cases/fixture-beta',
+    '/pt/cases/fixture-alpha/opengraph-image/og',
+  ])('%s is a known case page', (path) => {
+    expect(isCasePage(path)).toBe(true)
+  })
+
+  it.each([
+    '/pt/cases',
+    '/pt/cases/',
+    '/pt/cases/unknown',
+    '/es/cases/fixture-alpha',
+    '/pt/cases/fixture-alpha/extra',
+    '/pt/cases/unknown/opengraph-image/og',
+  ])('%s is not', (path) => {
+    expect(isCasePage(path)).toBe(false)
+  })
+
+  it('lets a known case through', () => {
+    const response = proxy(request('/pt/cases/fixture-alpha'))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('x-middleware-next')).toBe('1')
+    expect(response.headers.get('x-middleware-rewrite')).toBeNull()
+  })
+
+  it('rewrites an unknown slug to the 404 page of its locale', () => {
+    const response = proxy(request('/en/cases/unknown', 'pt-BR'))
+    expect(response.status).toBe(404)
+    expect(response.headers.get('x-middleware-rewrite')).toBe(
+      `http://localhost${notFoundPath('en')}`,
+    )
+  })
 })
