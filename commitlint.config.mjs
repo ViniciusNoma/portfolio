@@ -18,6 +18,7 @@ export const scopes = [
   'stacks',
   'projects',
   'contact',
+  'cases',
   'i18n',
   'theme',
   'cv',
