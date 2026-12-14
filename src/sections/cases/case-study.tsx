@@ -17,7 +17,7 @@ const sideTitle =
   'text-sm font-semibold tracking-wide text-text-muted uppercase'
 
 /**
- * A case study: title, company and period, result, the four sections and the stack. On
+ * A case study: title, company and period, result, the four sections, the limits if any and the stack. On
  * desktop the result and the stack sit in a side column and the text keeps ≤ ~70 characters
  * per line.
  */
@@ -106,6 +106,15 @@ export function CaseStudyArticle({
             </h2>
             <Paragraphs text={study.outcome} lang={lang} />
           </section>
+
+          {study.limits && (
+            <section aria-labelledby="case-limits" className="space-y-4">
+              <h2 id="case-limits" className={sectionTitle}>
+                {dict.cases.limits}
+              </h2>
+              <Paragraphs text={study.limits} lang={lang} />
+            </section>
+          )}
 
           {Diagram && study.diagram && (
             // The SVG is hidden from assistive technology; the caption says the same.

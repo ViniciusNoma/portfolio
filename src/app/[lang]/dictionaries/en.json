@@ -60,6 +60,7 @@
     "choice": "Choice",
     "why": "Why",
     "outcome": "What changed in production",
+    "limits": "Limits",
     "diagram": "Diagram",
     "pagination": "Other cases",
     "back": "Back to the cases",

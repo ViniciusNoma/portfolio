@@ -23,7 +23,8 @@ function expectComplete(study: CaseStudy) {
     study.decision.options,
     study.decision.why,
     study.outcome,
-  ]
+    study.limits,
+  ].filter((block) => block !== undefined)
 
   for (const locale of locales) {
     for (const text of texts) expect(text[locale].trim()).not.toBe('')
