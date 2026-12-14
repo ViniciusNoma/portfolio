@@ -13,7 +13,15 @@ export function rememberLocale(locale: string): void {
   document.cookie = localeCookie(locale)
 }
 
-/** URL of the same page in another locale, keeping the section (`/en#projects`). */
-export function localeHref(locale: string, sectionId: string | null): string {
-  return sectionId ? `/${locale}#${sectionId}` : `/${locale}`
+/**
+ * URL of the same page in another locale, keeping the section (`/en#projects`). `path` is
+ * the rest of the page's path after the locale (`/cases/<slug>`), empty on the home page.
+ */
+export function localeHref(
+  locale: string,
+  sectionId: string | null,
+  path = '',
+): string {
+  const page = `/${locale}${path}`
+  return sectionId ? `${page}#${sectionId}` : page
 }
