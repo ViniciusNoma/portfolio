@@ -1,6 +1,16 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
+import { cases as siteCases } from '@/content/cases'
+
+import { cases as fixtureCases } from '../support/cases-fixture'
+
+// On a deployed site (BASE_URL) these are the real cases; the local build renders the
+// fixture (E2E_CASES_FIXTURE in playwright.config.ts).
+const caseSlugs = (process.env.BASE_URL ? siteCases : fixtureCases).map(
+  (study) => study.slug,
+)
+
 async function expectNoViolations(page: Page) {
   // Contrast is checked on the final colours, not halfway through a fade-in.
   await page.evaluate(() =>
@@ -57,6 +67,25 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await expectNoViolations(page)
       })
     })
+  }
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  for (const lang of ['pt', 'en'] as const) {
+    for (const slug of caseSlugs) {
+      test.describe(`${colorScheme} theme, ${lang} case ${slug}`, () => {
+        test.use({ colorScheme })
+
+        for (const width of [375, 768, 1280]) {
+          test(`no axe violations at ${width}px`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 800 })
+            const response = await page.goto(`/${lang}/cases/${slug}`)
+            expect(response?.status()).toBe(200)
+            await expectNoViolations(page)
+          })
+        }
+      })
+    }
   }
 }
 

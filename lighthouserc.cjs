@@ -10,7 +10,12 @@ const minScore = { minScore: 0.95, aggregationMethod: 'median-run' }
 module.exports = {
   ci: {
     collect: {
-      url: ['pt', 'en'].map((lang) => `${baseUrl}/${lang}`),
+      // The home pages and every case page (slugs from src/content/cases.ts).
+      url: ['pt', 'en'].flatMap((lang) =>
+        ['', '/cases/latam-payment-rails'].map(
+          (path) => `${baseUrl}/${lang}${path}`,
+        ),
+      ),
       numberOfRuns: 3,
       settings: {
         // Vercel sends `x-robots-tag: noindex` on every preview deployment,
