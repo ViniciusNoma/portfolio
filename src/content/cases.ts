@@ -32,6 +32,8 @@ export type CaseStudy = {
   }
   /** What changed in production. */
   outcome: LocalizedParagraphs
+  /** What the solution did not cover, told plainly. */
+  limits?: LocalizedParagraphs
   /** Inline SVG with the palette tokens, and its equivalent text. */
   diagram?: { Svg: ComponentType<{ lang: Locale }>; description: Localized }
 }

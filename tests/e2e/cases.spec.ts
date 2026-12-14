@@ -156,6 +156,21 @@ test.describe('case page', () => {
     })
   }
 
+  test('the limits section shows only on a case that has one', async ({
+    page,
+  }) => {
+    for (const [lang, heading, text] of [
+      ['pt', 'Limites', 'Limite de teste do Beta.'],
+      ['en', 'Limits', 'Fixture limit of Beta.'],
+    ] as const) {
+      await page.goto(`/${lang}/cases/${beta.slug}`)
+      const limits = page.getByRole('region', { name: heading })
+      await expect(limits).toContainText(text)
+      await page.goto(`/${lang}/cases/${alpha.slug}`)
+      await expect(page.getByRole('heading', { name: heading })).toHaveCount(0)
+    }
+  })
+
   test('the next case link goes round to the first case', async ({ page }) => {
     await page.goto(`/en/cases/${alpha.slug}`)
     await page

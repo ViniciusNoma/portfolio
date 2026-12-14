@@ -138,5 +138,6 @@ export const cases: readonly CaseStudy[] = [
       'Resultado de teste do Beta em produção.',
       'Fixture outcome of Beta.',
     ),
+    limits: paragraphs('Limite de teste do Beta.', 'Fixture limit of Beta.'),
   },
 ]
