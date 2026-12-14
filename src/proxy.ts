@@ -8,6 +8,7 @@ import {
   locales,
   type Locale,
 } from '@/app/[lang]/dictionaries'
+import { cases } from '@/content/cases'
 import { LOCALE_COOKIE } from '@/lib/locale-cookie'
 
 /** Cookie `NEXT_LOCALE` → `Accept-Language` → default locale (`en`). */
@@ -35,13 +36,24 @@ export function resolveLocale(
 /** Prerendered 404 page of each locale (`app/[lang]/page-not-found`). */
 export const notFoundPath = (locale: Locale) => `/${locale}/page-not-found`
 
+/** `/<locale>/cases/<slug>` and the files below it, such as its Open Graph image. */
+const casePage = /^\/(?:pt|en)\/cases\/([^/]+)(?:\/opengraph-image\/[^/]+)?$/
+
+/** A page of a case in `content/cases.ts`, or one of its Open Graph images. */
+export function isCasePage(pathname: string): boolean {
+  const slug = casePage.exec(pathname)?.[1]
+  return slug !== undefined && cases.some((study) => study.slug === slug)
+}
+
 /**
- * `/` → redirect to the visitor's locale. Any other path that reaches the proxy has no page
+ * `/` → redirect to the visitor's locale. A case page passes through: the matcher cannot
+ * list the slugs, so the proxy tells a known case from an unknown one. Any other path that reaches the proxy has no page
  * (see `config.matcher`): rewrite it, with a 404 status, to the 404 page of its locale
  * (`/pt/...`, `/en/...`) or, without one (`/es`), of the visitor's locale.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+  if (isCasePage(pathname)) return NextResponse.next()
   const firstSegment = pathname.split('/')[1] ?? ''
   const locale = hasLocale(firstSegment)
     ? firstSegment
@@ -63,7 +75,8 @@ export function proxy(request: NextRequest) {
 export const config = {
   // `/`, plus every path that is not a page, a Next.js or Vercel asset, or a file in
   // `public/` (a dot in the path; such a path without a file gets Next.js's plain 404).
-  // `/pt`, `/en` and their Open Graph images never run the proxy and stay static. A
+  // `/pt`, `/en` and their Open Graph images never run the proxy and stay static; case
+  // pages run it and pass through (`isCasePage`). A
   // literal: Next.js reads it statically. A new route without a dot must be excluded
   // here and in tests/unit/proxy.test.ts.
   matcher: ['/', '/((?!_next/|_vercel/|(?:pt|en)(?:/opengraph-image)?$)[^.]+)'],
