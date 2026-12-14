@@ -17,8 +17,8 @@ const copy = {
     back: 'Voltar aos cases',
     next: 'Próximo case',
     sections: [
-      'A restrição',
-      'Minha parte',
+      'O desafio',
+      'Minha contribuição',
       'A decisão',
       'O que mudou em produção',
     ],
@@ -28,8 +28,8 @@ const copy = {
     back: 'Back to the cases',
     next: 'Next case',
     sections: [
-      'The constraint',
-      'My part',
+      'The challenge',
+      'My contribution',
       'The decision',
       'What changed in production',
     ],
@@ -155,6 +155,21 @@ test.describe('case page', () => {
       )
     })
   }
+
+  test('the limits section shows only on a case that has one', async ({
+    page,
+  }) => {
+    for (const [lang, heading, text] of [
+      ['pt', 'Limites', 'Limite de teste do Beta.'],
+      ['en', 'Limits', 'Fixture limit of Beta.'],
+    ] as const) {
+      await page.goto(`/${lang}/cases/${beta.slug}`)
+      const limits = page.getByRole('region', { name: heading })
+      await expect(limits).toContainText(text)
+      await page.goto(`/${lang}/cases/${alpha.slug}`)
+      await expect(page.getByRole('heading', { name: heading })).toHaveCount(0)
+    }
+  })
 
   test('the next case link goes round to the first case', async ({ page }) => {
     await page.goto(`/en/cases/${alpha.slug}`)

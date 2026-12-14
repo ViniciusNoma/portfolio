@@ -2,6 +2,10 @@ import type { ComponentType } from 'react'
 
 import type { Locale } from '@/app/[lang]/dictionaries'
 
+import {
+  LatamPaymentRailsDiagram,
+  latamPaymentRailsDescription,
+} from './diagrams/latam-payment-rails'
 import type { Localized } from './projects'
 
 /** Paragraphs of text in each language. */
@@ -32,6 +36,8 @@ export type CaseStudy = {
   }
   /** What changed in production. */
   outcome: LocalizedParagraphs
+  /** What the solution did not cover, told plainly. */
+  limits?: LocalizedParagraphs
   /** Inline SVG with the palette tokens, and its equivalent text. */
   diagram?: { Svg: ComponentType<{ lang: Locale }>; description: Localized }
 }
@@ -41,4 +47,127 @@ export type CaseStudy = {
  * fact and number comes from the owner's notes. While the list is empty, the Cases section
  * and its header link are hidden and there is no case page.
  */
-export const cases: readonly CaseStudy[] = []
+export const cases: readonly CaseStudy[] = [
+  {
+    slug: 'latam-payment-rails',
+    title: {
+      pt: 'Transferência bancária na América Latina: lançamento em etapas e fallback entre provedores',
+      en: 'Bank transfers in Latin America: a staged launch and fallback between providers',
+    },
+    company: { pt: 'Z.ro Global Payments', en: 'Z.ro Global Payments' },
+    period: { pt: '2025', en: '2025' },
+    summary: {
+      pt: 'Comecei e construí a base de um serviço de transferência bancária (pay-in e payout) para países da América Latina, com os provedores de pagamento atrás de uma interface única. Também propus lançar primeiro nos mercados com mais margem de erro.',
+      en: 'I started a bank transfer service (pay-in and payout) for Latin American countries and built its base, with the payment providers behind one interface. I also proposed launching first in the markets with more room for error.',
+    },
+    result: {
+      text: {
+        pt: 'Os erros do lançamento foram encontrados e corrigidos antes que algum cliente abrisse ticket.',
+        en: 'Launch issues were found and fixed before any client opened a ticket.',
+      },
+    },
+    stack: [
+      {
+        name: 'Node.js · NestJS',
+        role: {
+          pt: 'o serviço, em Clean Architecture',
+          en: 'the service, in Clean Architecture',
+        },
+      },
+      {
+        name: 'PostgreSQL',
+        role: {
+          pt: 'as transações de pay-in e payout, em tabelas particionadas',
+          en: 'pay-in and payout transactions, in partitioned tables',
+        },
+      },
+      {
+        name: 'Redis',
+        role: {
+          pt: 'cache das transações',
+          en: 'cache of the transactions',
+        },
+      },
+      {
+        name: 'NATS',
+        role: {
+          pt: 'eventos do fluxo de pagamento',
+          en: 'events of the payment flow',
+        },
+      },
+      {
+        name: 'Grafana',
+        role: {
+          pt: 'monitoramento e alertas do lançamento',
+          en: 'monitoring and alerts during the launch',
+        },
+      },
+    ],
+    constraint: {
+      pt: [
+        'A empresa é uma PayFac que opera em vários países da América Latina, com uma integração única para o merchant. Ela precisava de um serviço novo de transferência bancária, com pay-in e payout, em mais de um país e com mais de um provedor de pagamento atendendo os mesmos países.',
+        'A proposta inicial era lançar primeiro nos países com os maiores clientes. E a falha de um provedor não podia derrubar o pagamento.',
+      ],
+      en: [
+        'The company is a PayFac that operates in several Latin American countries, with a single integration for the merchant. It needed a new bank transfer service, for pay-in and payout, in more than one country and with more than one payment provider serving the same countries.',
+        'The first plan was to launch in the countries with the largest clients. And one provider failing could not take the payment down.',
+      ],
+    },
+    myPart: {
+      pt: [
+        'Comecei o serviço e construí a base: a estrutura em Clean Architecture, as entidades de pay-in e payout, a integração com o primeiro provedor, o roteamento entre provedores e o recebimento das notificações de status (webhooks) com as transições de estado.',
+        'Também tornei a criação idempotente: se o merchant repete a requisição com o mesmo id, recebe a transação que já existe.',
+        'No lançamento, testei o fluxo com o QA, adicionei logs em pontos estratégicos e resolvi dúvidas de contrato e de negócio direto com os provedores.',
+        'Outros devs do time fizeram partes do serviço, como o tratamento de erro do payout e a liquidação.',
+      ],
+      en: [
+        'I started the service and built its base: the Clean Architecture structure, the pay-in and payout entities, the integration with the first provider, the routing between providers and the status notifications (webhooks) with the state transitions.',
+        'I also made creation idempotent: if the merchant repeats a request with the same id, it gets the transaction that already exists.',
+        'For the launch, I tested the flow with QA, added logs at strategic points and settled contract and business questions directly with the providers.',
+        'Other developers on the team built parts of the service, such as payout error handling and settlement.',
+      ],
+    },
+    decision: {
+      options: {
+        pt: [
+          'Lançar primeiro nos países com os maiores clientes.',
+          'Lançar primeiro nos países com clientes menores e menos transações, onde dois provedores permitiam fallback, e expandir depois.',
+        ],
+        en: [
+          'Launch first in the countries with the largest clients.',
+          'Launch first in the countries with smaller clients and fewer transactions, where two providers allowed fallback, and expand later.',
+        ],
+      },
+      choice: {
+        pt: 'Lançar em etapas, começando pelos mercados com mais margem de erro, com os provedores atrás de uma interface única e fallback no pay-in. Propus essa opção e convenci o PM.',
+        en: 'A staged launch, starting with the markets with more room for error, with the providers behind one interface and fallback on pay-in. I proposed this option and convinced the PM.',
+      },
+      why: {
+        pt: [
+          'Clientes menores e menos transações davam margem para corrigir erros, com um impacto ainda positivo.',
+          'Com a interface única, adicionar ou trocar um provedor não mexe nas regras de negócio. O roteamento segue uma ordem de prioridade configurável, e o tipo de erro decide o fallback: uma recusa de negócio do provedor para na hora; um erro transitório (rede, 5xx, timeout) passa para o próximo provedor.',
+          'O país seguinte só foi ligado depois que os primeiros ficaram estáveis, com os mesmos provedores e o mesmo fluxo.',
+        ],
+        en: [
+          'Smaller clients and fewer transactions gave room to fix errors while still having impact.',
+          'With one interface, adding or swapping a provider does not touch the business rules. Routing follows a configurable priority order, and the kind of error decides the fallback: a business refusal from the provider stops at once; a transient error (network, 5xx, timeout) moves to the next provider.',
+          'The next country was switched on only after the first ones were stable, with the same providers and the same flow.',
+        ],
+      },
+    },
+    outcome: {
+      pt: [
+        'Os primeiros países entraram em produção com o monitoramento ligado, e os alertas caíram nas primeiras semanas. Mais da metade eram falsos positivos, e ajustei a verificação; os erros reais nas notificações de status eu corrigia em até um dia.',
+        'Os erros foram encontrados e corrigidos antes que algum cliente abrisse ticket, e a expansão seguinte usou o mesmo fluxo.',
+      ],
+      en: [
+        'The first countries went live with monitoring in place, and alerts fell within the first weeks. More than half were false positives, and I adjusted the check; real errors in status notifications I fixed within a day.',
+        'Issues were found and fixed before any client opened a ticket, and the next expansion used the same flow.',
+      ],
+    },
+    diagram: {
+      Svg: LatamPaymentRailsDiagram,
+      description: latamPaymentRailsDescription,
+    },
+  },
+]

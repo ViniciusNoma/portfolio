@@ -11,14 +11,14 @@ const port = 3100
 const localURL = `http://localhost:${port}`
 const githubMock = `http://localhost:${githubMockPort}`
 
-// With BASE_URL set, the axe spec runs against a deployed site (a Vercel
-// preview) instead of a local build with mocks.
+// With BASE_URL set, the axe spec and the real-cases spec run against a deployed
+// site (a Vercel preview) instead of a local build with mocks.
 const deployedURL = process.env.BASE_URL
 const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET
 
 const deployed = defineConfig({
   testDir: './tests/e2e',
-  testMatch: /a11y\.spec\.ts/,
+  testMatch: /(a11y|site-cases)\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

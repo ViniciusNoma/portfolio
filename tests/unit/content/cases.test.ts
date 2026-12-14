@@ -23,7 +23,8 @@ function expectComplete(study: CaseStudy) {
     study.decision.options,
     study.decision.why,
     study.outcome,
-  ]
+    study.limits,
+  ].filter((block) => block !== undefined)
 
   for (const locale of locales) {
     for (const text of texts) expect(text[locale].trim()).not.toBe('')
@@ -57,4 +58,8 @@ describe.each([
 
 it('the fixture has at least two cases, so "next case" is covered', () => {
   expect(fixtureCases.length).toBeGreaterThanOrEqual(2)
+})
+
+it('the LATAM payment rails case comes first (issue #40)', () => {
+  expect(cases[0]?.slug).toBe('latam-payment-rails')
 })
