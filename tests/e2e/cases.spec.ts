@@ -17,8 +17,8 @@ const copy = {
     back: 'Voltar aos cases',
     next: 'Próximo case',
     sections: [
-      'A restrição',
-      'Minha parte',
+      'O desafio',
+      'Minha contribuição',
       'A decisão',
       'O que mudou em produção',
     ],
@@ -28,8 +28,8 @@ const copy = {
     back: 'Back to the cases',
     next: 'Next case',
     sections: [
-      'The constraint',
-      'My part',
+      'The challenge',
+      'My contribution',
       'The decision',
       'What changed in production',
     ],
