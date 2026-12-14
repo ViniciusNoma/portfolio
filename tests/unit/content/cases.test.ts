@@ -59,3 +59,7 @@ describe.each([
 it('the fixture has at least two cases, so "next case" is covered', () => {
   expect(fixtureCases.length).toBeGreaterThanOrEqual(2)
 })
+
+it('the LATAM payment rails case comes first (issue #40)', () => {
+  expect(cases[0]?.slug).toBe('latam-payment-rails')
+})
