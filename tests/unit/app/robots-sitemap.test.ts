@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import robots from '@/app/robots'
 import sitemap from '@/app/sitemap'
@@ -26,5 +26,31 @@ describe('sitemap', () => {
       { url: `${origin}/pt`, alternates: { languages } },
       { url: `${origin}/en`, alternates: { languages } },
     ])
+  })
+
+  describe('with cases', () => {
+    afterEach(() => {
+      vi.doUnmock('@/content/cases')
+      vi.resetModules()
+    })
+
+    it('lists every case in both languages, after the home pages', async () => {
+      vi.resetModules()
+      vi.doMock('@/content/cases', () => import('../../support/cases-fixture'))
+      const { default: sitemapWithCases } = await import('@/app/sitemap')
+      const page = (lang: string, slug: string) =>
+        `${origin}/${lang}/cases/${slug}`
+      const languages = (slug: string) => ({
+        'pt-BR': page('pt', slug),
+        en: page('en', slug),
+        'x-default': page('en', slug),
+      })
+      expect(sitemapWithCases().slice(2)).toEqual(
+        ['fixture-alpha', 'fixture-beta'].flatMap((slug) => [
+          { url: page('pt', slug), alternates: { languages: languages(slug) } },
+          { url: page('en', slug), alternates: { languages: languages(slug) } },
+        ]),
+      )
+    })
   })
 })
