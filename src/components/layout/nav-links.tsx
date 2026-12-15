@@ -10,8 +10,6 @@ export interface NavLink {
   label: string
 }
 
-const thresholds = Array.from({ length: 21 }, (_, step) => step / 20)
-
 /** Section anchors; the one being read gets `aria-current="true"`. */
 export function NavLinks({
   links,
@@ -25,14 +23,16 @@ export function NavLinks({
   useEffect(() => {
     const ids = links.map((link) => link.id)
     const update = () => setActive(readActiveSection(ids))
-    // Any change in how much of a section shows means the reading line may have moved.
-    const observer = new IntersectionObserver(update, { threshold: thresholds })
-    for (const id of ids) {
-      const section = document.getElementById(id)
-      if (section) observer.observe(section)
-    }
+    // Not an IntersectionObserver: it only reports when the visible share of a section
+    // crosses a threshold, so it can miss the last pixels of a smooth scroll. Scroll events
+    // fire at most once per frame, and React skips the render when the section is the same.
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
     update()
-    return () => observer.disconnect()
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [links])
 
   return (

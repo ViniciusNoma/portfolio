@@ -305,6 +305,24 @@ test.describe('active section', () => {
     await expect(current).toHaveCount(0)
   })
 
+  // The end of a smooth scroll moves the page by a few pixels only: the highlight must
+  // follow it at any window height.
+  for (const height of [700, 900, 1080, 1300]) {
+    test(`clicking an anchor highlights it after the smooth scroll, ${height}px tall`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.setViewportSize({ width: 1280, height })
+      const nav = page.locator('[data-site-header]').getByRole('navigation')
+      for (const label of ['Cases', 'Projects', 'About', 'Contact']) {
+        await page.goto('/en')
+        const link = nav.getByRole('link', { name: label })
+        await link.click()
+        await expect(link).toHaveAttribute('aria-current', 'true')
+      }
+    })
+  }
+
   test('the sections, the nav and the mobile menu share one order', async ({
     page,
   }) => {
