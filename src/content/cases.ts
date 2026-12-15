@@ -57,8 +57,8 @@ export const cases: readonly CaseStudy[] = [
     company: { pt: 'Z.ro Global Payments', en: 'Z.ro Global Payments' },
     period: { pt: '2025', en: '2025' },
     summary: {
-      pt: 'Comecei e construí a base de um serviço de transferência bancária (pay-in e payout) para países da América Latina, com os provedores de pagamento atrás de uma interface única. Também propus lançar primeiro nos mercados com mais margem de erro.',
-      en: 'I started a bank transfer service (pay-in and payout) for Latin American countries and built its base, with the payment providers behind one interface. I also proposed launching first in the markets with more room for error.',
+      pt: 'Comecei e construí a base de um serviço de transferência bancária (pay-in e payout) para países da América Latina, com os provedores de pagamento atrás de uma interface única. Também propus um lançamento em etapas, começando pelos mercados de menor volume, para reduzir o risco para os clientes.',
+      en: 'I started a bank transfer service (pay-in and payout) for Latin American countries and built its base, with the payment providers behind one interface. I also proposed a staged launch, starting with the lower-volume markets, to reduce the risk for clients.',
     },
     result: {
       text: {
@@ -139,17 +139,17 @@ export const cases: readonly CaseStudy[] = [
         ],
       },
       choice: {
-        pt: 'Lançar em etapas, começando pelos mercados com mais margem de erro, com os provedores atrás de uma interface única e fallback no pay-in. Propus essa opção e convenci o PM.',
-        en: 'A staged launch, starting with the markets with more room for error, with the providers behind one interface and fallback on pay-in. I proposed this option and convinced the PM.',
+        pt: 'Lançar em etapas, começando pelos mercados de menor volume, com os provedores atrás de uma interface única e fallback no pay-in. Propus essa opção e convenci o PM.',
+        en: 'A staged launch, starting with the lower-volume markets, with the providers behind one interface and fallback on pay-in. I proposed this option and convinced the PM.',
       },
       why: {
         pt: [
-          'Clientes menores e menos transações davam margem para corrigir erros, com um impacto ainda positivo.',
+          'Com clientes menores e menos transações, qualquer problema teria impacto limitado, e o serviço seria validado em produção antes da expansão.',
           'Com a interface única, adicionar ou trocar um provedor não mexe nas regras de negócio. O roteamento segue uma ordem de prioridade configurável, e o tipo de erro decide o fallback: uma recusa de negócio do provedor para na hora; um erro transitório (rede, 5xx, timeout) passa para o próximo provedor.',
           'O país seguinte só foi ligado depois que os primeiros ficaram estáveis, com os mesmos provedores e o mesmo fluxo.',
         ],
         en: [
-          'Smaller clients and fewer transactions gave room to fix errors while still having impact.',
+          'With smaller clients and fewer transactions, any problem would have a limited impact, and the service would be validated in production before expanding.',
           'With one interface, adding or swapping a provider does not touch the business rules. Routing follows a configurable priority order, and the kind of error decides the fallback: a business refusal from the provider stops at once; a transient error (network, 5xx, timeout) moves to the next provider.',
           'The next country was switched on only after the first ones were stable, with the same providers and the same flow.',
         ],
