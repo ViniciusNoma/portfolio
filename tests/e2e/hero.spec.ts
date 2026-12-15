@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test'
 
 const copy = {
   pt: {
-    tagline: 'Ênfase em backend, pagamentos e sistemas distribuídos',
+    tagline: 'Backend e pagamentos',
+    intro:
+      'Construo sistemas de pagamento para a América Latina. Na Z.ro, construí a base de um serviço de transferência bancária para países da região e o checkout white label usado por cerca de 20 clientes.',
     badge: 'Aberto a oportunidades',
     projects: 'Ver projetos',
     contact: 'Fale comigo',
@@ -11,7 +13,9 @@ const copy = {
     email: 'Enviar e-mail para Vinicius Noma',
   },
   en: {
-    tagline: 'Backend-focused, payments and distributed systems',
+    tagline: 'Backend and payments',
+    intro:
+      'I build payment systems for Latin America. At Z.ro, I built the foundation of a bank transfer service for Latin American countries and the white-label checkout used by about 20 clients.',
     badge: 'Open to opportunities',
     projects: 'See projects',
     contact: 'Get in touch',
@@ -35,7 +39,8 @@ for (const lang of ['pt', 'en'] as const) {
     const role = hero.getByText('Full Stack Software Engineer', { exact: true })
     await expect(role).toBeVisible()
     await expect(role).toHaveAttribute('lang', 'en')
-    await expect(hero.getByText(text.tagline)).toBeVisible()
+    await expect(hero.getByText(text.tagline, { exact: true })).toBeVisible()
+    await expect(hero.getByText(text.intro)).toBeVisible()
     await expect(hero.getByText(text.badge)).toBeVisible()
 
     await expect(

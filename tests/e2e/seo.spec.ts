@@ -7,15 +7,13 @@ const pages = [
   {
     lang: 'pt',
     title: 'Portfólio de Vinicius Noma',
-    description:
-      'Full Stack Software Engineer. Ênfase em backend, pagamentos e sistemas distribuídos.',
+    description: 'Full Stack Software Engineer. Backend e pagamentos.',
     ogLocale: 'pt_BR',
   },
   {
     lang: 'en',
     title: "Vinicius Noma's portfolio",
-    description:
-      'Full Stack Software Engineer. Backend-focused, payments and distributed systems.',
+    description: 'Full Stack Software Engineer. Backend and payments.',
     ogLocale: 'en_US',
   },
 ] as const

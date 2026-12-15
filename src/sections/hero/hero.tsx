@@ -30,9 +30,10 @@ export function Hero({ dict }: { dict: Dictionary }) {
       <p lang="en" className="mt-3 text-xl font-medium text-accent md:text-2xl">
         {dict.person.role}
       </p>
-      <p className="mt-4 max-w-xl text-lg text-text-muted">
+      <p className="mt-1 text-xl font-medium md:text-2xl">
         {dict.hero.tagline}
       </p>
+      <p className="mt-4 max-w-xl text-lg text-text-muted">{dict.hero.intro}</p>
 
       <div className="mt-8 flex flex-wrap gap-3">
         <a

@@ -40,7 +40,8 @@
     "title": "Menu"
   },
   "hero": {
-    "tagline": "Ênfase em backend, pagamentos e sistemas distribuídos",
+    "tagline": "Backend e pagamentos",
+    "intro": "Construo sistemas de pagamento para a América Latina. Na Z.ro, construí a base de um serviço de transferência bancária para países da região e o checkout white label usado por cerca de 20 clientes.",
     "openToWork": "Aberto a oportunidades",
     "seeProjects": "Ver projetos",
     "getInTouch": "Fale comigo",

@@ -40,7 +40,8 @@
     "title": "Menu"
   },
   "hero": {
-    "tagline": "Backend-focused, payments and distributed systems",
+    "tagline": "Backend and payments",
+    "intro": "I build payment systems for Latin America. At Z.ro, I built the foundation of a bank transfer service for Latin American countries and the white-label checkout used by about 20 clients.",
     "openToWork": "Open to opportunities",
     "seeProjects": "See projects",
     "getInTouch": "Get in touch",
