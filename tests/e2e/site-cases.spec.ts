@@ -12,14 +12,12 @@ const diagramLabel = { pt: 'Diagrama', en: 'Diagram' } as const
 const heroButton = { pt: 'Ver cases técnicos', en: 'See case studies' } as const
 
 for (const lang of ['pt', 'en'] as const) {
-  test(`${lang}: the hero button opens the LATAM payment rails case`, async ({
+  test(`${lang}: the hero button goes to the Cases section`, async ({
     page,
   }) => {
     await page.goto(`/${lang}`)
     await page.getByRole('link', { name: heroButton[lang] }).click()
-    await expect(page).toHaveURL(
-      new RegExp(`/${lang}/cases/latam-payment-rails$`),
-    )
+    await expect(page).toHaveURL(new RegExp(`/${lang}#cases$`))
   })
 
   test(`${lang}: the LATAM payment rails case is the first card on the home page`, async ({

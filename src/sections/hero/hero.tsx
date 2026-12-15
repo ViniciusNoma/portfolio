@@ -1,12 +1,9 @@
-import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
-import { casePath } from '@/app/[lang]/seo'
+import type { Dictionary } from '@/app/[lang]/dictionaries'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
 import { cases } from '@/content/cases'
 import { links, openToWork } from '@/content/site'
 
-export function Hero({ dict, lang }: { dict: Dictionary; lang: Locale }) {
-  // The first case is the strongest evidence for payments and backend roles (issue #36).
-  const mainCase = cases[0]
+export function Hero({ dict }: { dict: Dictionary }) {
   const socials = [
     { href: links.github, label: dict.hero.github, Icon: GitHubIcon },
     { href: links.linkedin, label: dict.hero.linkedin, Icon: LinkedInIcon },
@@ -40,9 +37,10 @@ export function Hero({ dict, lang }: { dict: Dictionary; lang: Locale }) {
       <p className="mt-4 max-w-xl text-lg text-text-muted">{dict.hero.intro}</p>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        {mainCase && (
+        {/* With several cases, the visitor picks one: the strongest comes first in the list. */}
+        {cases.length > 0 && (
           <a
-            href={casePath(lang, mainCase.slug)}
+            href="#cases"
             className="inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-accent-fg underline-offset-4 hover:underline"
           >
             {dict.hero.seeCases}

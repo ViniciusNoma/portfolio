@@ -1,11 +1,5 @@
 import { expect, test } from '@playwright/test'
 
-// The e2e build renders these cases (E2E_CASES_FIXTURE); site-cases.spec.ts checks the
-// real one on a deployed site.
-import { cases } from '../support/cases-fixture'
-
-const firstCase = cases[0]!
-
 const copy = {
   pt: {
     tagline: 'Backend e pagamentos',
@@ -51,7 +45,7 @@ for (const lang of ['pt', 'en'] as const) {
 
     await expect(hero.getByRole('link', { name: text.cases })).toHaveAttribute(
       'href',
-      `/${lang}/cases/${firstCase.slug}`,
+      '#cases',
     )
     await expect(hero.locator('a[href="#projects"]')).toHaveCount(0)
     await expect(
@@ -74,18 +68,30 @@ for (const lang of ['pt', 'en'] as const) {
     )
   })
 
-  test(`${lang}: the main button opens the first case in one click`, async ({
-    page,
-  }) => {
-    await page.goto(`/${lang}`)
-    await page.getByRole('link', { name: copy[lang].cases }).click()
-    await expect(page).toHaveURL(`/${lang}/cases/${firstCase.slug}`)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      firstCase.title[lang],
-    )
-  })
+  for (const width of [375, 1280]) {
+    test(`${lang}: the main button scrolls to the Cases section at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(`/${lang}`)
+      await page.getByRole('link', { name: copy[lang].cases }).click()
+      await expect(page).toHaveURL(`/${lang}#cases`)
+      // At the top of the window, with its title clear of the fixed header.
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const rect = (selector: string) =>
+              document.querySelector(selector)!.getBoundingClientRect()
+            const header = rect('[data-site-header]').bottom
+            const title = rect('#cases-title').top
+            return title >= header && title < header + 200
+          }),
+        )
+        .toBe(true)
+    })
+  }
 
-  test(`${lang}: at 375px the hero has one case link and nothing overflows`, async ({
+  test(`${lang}: at 375px the hero does not repeat the cases and nothing overflows`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 800 })
@@ -93,8 +99,8 @@ for (const lang of ['pt', 'en'] as const) {
     const hero = page.locator('section', {
       has: page.getByRole('heading', { level: 1 }),
     })
-    // The Cases section right below lists them: the hero does not repeat it.
-    await expect(hero.locator('a[href*="/cases/"]')).toHaveCount(1)
+    // The Cases section right below lists them.
+    await expect(hero.locator('a[href*="/cases/"]')).toHaveCount(0)
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     )

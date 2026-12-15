@@ -18,34 +18,27 @@ afterEach(() => {
 async function renderHero(lang: 'pt' | 'en', cases?: readonly CaseStudy[]) {
   if (cases) vi.doMock('@/content/cases', () => ({ cases }))
   const { Hero } = await import('@/sections/hero/hero')
-  return renderToStaticMarkup(Hero({ dict: dictionaries[lang], lang }))
+  return renderToStaticMarkup(Hero({ dict: dictionaries[lang] }))
 }
-
-const caseLinks = (html: string) =>
-  [...html.matchAll(/href="(\/[^"]*\/cases\/[^"]*)"/g)].map((match) => match[1])
 
 describe('Hero', () => {
   for (const lang of ['pt', 'en'] as const) {
-    it(`${lang}: the main button opens the LATAM payment rails case`, async () => {
-      const html = await renderHero(lang)
+    it(`${lang}: the main button goes to the Cases section`, async () => {
+      const html = await renderHero(lang, fixture)
       expect(html).toMatch(
         new RegExp(
-          `<a href="/${lang}/cases/latam-payment-rails"[^>]*>${dictionaries[lang].hero.seeCases}</a>`,
+          `<a href="#cases"[^>]*>${dictionaries[lang].hero.seeCases}</a>`,
         ),
       )
+      // The section lists the cases: the hero does not repeat them.
+      expect(html).not.toContain('/cases/')
       expect(html).not.toContain('#projects')
     })
   }
 
-  it('links to the first case only, however many there are', async () => {
-    const html = await renderHero('en', fixture)
-    expect(fixture.length).toBeGreaterThan(1)
-    expect(caseLinks(html)).toEqual([`/en/cases/${fixture[0]!.slug}`])
-  })
-
   it('has no case button while there is no case', async () => {
     const html = await renderHero('en', [])
-    expect(caseLinks(html)).toEqual([])
+    expect(html).not.toContain('#cases')
     expect(html).toContain(en.hero.getInTouch)
   })
 })
