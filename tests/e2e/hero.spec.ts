@@ -13,7 +13,6 @@ const copy = {
       'Construo sistemas de pagamento para a América Latina. Na Z.ro, construí a base de um serviço de transferência bancária para países da região e o checkout white label usado por cerca de 20 clientes.',
     badge: 'Aberto a oportunidades',
     cases: 'Ver cases técnicos',
-    casesLabel: 'Cases técnicos',
     contact: 'Fale comigo',
     github: 'GitHub de Vinicius Noma',
     linkedin: 'LinkedIn de Vinicius Noma',
@@ -25,7 +24,6 @@ const copy = {
       'I build payment systems for Latin America. At Z.ro, I built the foundation of a bank transfer service for Latin American countries and the white-label checkout used by about 20 clients.',
     badge: 'Open to opportunities',
     cases: 'See case studies',
-    casesLabel: 'Case studies',
     contact: 'Get in touch',
     github: 'Vinicius Noma on GitHub',
     linkedin: 'Vinicius Noma on LinkedIn',
@@ -87,39 +85,16 @@ for (const lang of ['pt', 'en'] as const) {
     )
   })
 
-  test(`${lang}: on desktop every case is listed beside the text`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1280, height: 800 })
-    await page.goto(`/${lang}`)
-    const list = page.getByRole('list', { name: copy[lang].casesLabel })
-    const links = list.getByRole('link')
-    await expect(links).toHaveCount(cases.length)
-    for (const [index, study] of cases.entries()) {
-      await expect(links.nth(index)).toHaveAccessibleName(
-        `${study.title[lang]} ${study.result.text[lang]}`,
-      )
-      await expect(links.nth(index)).toHaveAttribute(
-        'href',
-        `/${lang}/cases/${study.slug}`,
-      )
-    }
-    const title = await page.getByRole('heading', { level: 1 }).boundingBox()
-    const box = await list.boundingBox()
-    expect(box!.x).toBeGreaterThanOrEqual(title!.x + title!.width)
-  })
-
-  test(`${lang}: at 375px one case shows and nothing overflows`, async ({
+  test(`${lang}: at 375px the hero has one case link and nothing overflows`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 800 })
     await page.goto(`/${lang}`)
-    const links = page
-      .getByRole('list', { name: copy[lang].casesLabel })
-      .getByRole('link')
-    await expect(links).toHaveCount(1)
-    await expect(links).toContainText(firstCase.title[lang])
-    await expect(links).toContainText(firstCase.result.text[lang])
+    const hero = page.locator('section', {
+      has: page.getByRole('heading', { level: 1 }),
+    })
+    // The Cases section right below lists them: the hero does not repeat it.
+    await expect(hero.locator('a[href*="/cases/"]')).toHaveCount(1)
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     )

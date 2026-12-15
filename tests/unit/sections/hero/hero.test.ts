@@ -37,23 +37,15 @@ describe('Hero', () => {
     })
   }
 
-  it.each([1, 4])(
-    'lists the %i case(s) that exist, in order',
-    async (count) => {
-      const cases = Array.from({ length: count }, (_, index) => ({
-        ...fixture[0]!,
-        slug: `case-${index}`,
-      }))
-      const [button, ...list] = caseLinks(await renderHero('en', cases))
-      expect(button).toBe('/en/cases/case-0')
-      expect(list).toEqual(cases.map(({ slug }) => `/en/cases/${slug}`))
-    },
-  )
+  it('links to the first case only, however many there are', async () => {
+    const html = await renderHero('en', fixture)
+    expect(fixture.length).toBeGreaterThan(1)
+    expect(caseLinks(html)).toEqual([`/en/cases/${fixture[0]!.slug}`])
+  })
 
-  it('has no case button or list while there is no case', async () => {
+  it('has no case button while there is no case', async () => {
     const html = await renderHero('en', [])
     expect(caseLinks(html)).toEqual([])
-    expect(html).not.toContain(en.hero.casesLabel)
     expect(html).toContain(en.hero.getInTouch)
   })
 })
