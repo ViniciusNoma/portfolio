@@ -2,7 +2,16 @@ import type { Locale } from '@/app/[lang]/dictionaries'
 
 import type { Localized } from '../projects'
 
-type Lines = Record<Locale, readonly string[]>
+import {
+  Arrow,
+  boxClass,
+  Diamond,
+  Head,
+  Label,
+  lineClass,
+  noteClass,
+  type Lines,
+} from './shapes'
 
 const labels = {
   start: { pt: ['Novo pay-in'], en: ['New pay-in'] },
@@ -45,83 +54,6 @@ const response = { y: 172, halfWidth: 80, halfHeight: 30 }
 const another = { y: 360, halfWidth: 52, halfHeight: 30 }
 const error = { y: 418, height: 36 }
 const height = error.y + error.height + 6
-
-const boxClass = 'fill-surface stroke-border-input'
-const lineClass = 'fill-none stroke-text-muted'
-const titleClass = 'fill-text text-[12px] font-semibold'
-const noteClass = 'fill-text-muted text-[11px]'
-
-/** An arrowhead whose tip is at (x, y), pointing down or left. */
-function Head({
-  x,
-  y,
-  to = 'down',
-}: {
-  x: number
-  y: number
-  to?: 'down' | 'left'
-}) {
-  const points =
-    to === 'down'
-      ? `${x - 4},${y - 7} ${x + 4},${y - 7} ${x},${y}`
-      : `${x + 7},${y - 4} ${x + 7},${y + 4} ${x},${y}`
-  return <polygon points={points} className="fill-text-muted" />
-}
-
-/** An arrow along `d` that ends pointing down at (x, y). */
-function Arrow({ d, x, y }: { d: string; x: number; y: number }) {
-  return (
-    <g>
-      <path d={d} className={lineClass} />
-      <Head x={x} y={y} />
-    </g>
-  )
-}
-
-/** Centred lines of text; the first is the title, the rest are notes. */
-function Label({
-  lines,
-  x,
-  y,
-  allTitles = false,
-}: {
-  lines: readonly string[]
-  x: number
-  y: number
-  allTitles?: boolean
-}) {
-  return lines.map((line, index) => (
-    <text
-      key={line}
-      x={x}
-      y={y + index * 15}
-      textAnchor="middle"
-      className={index === 0 || allTitles ? titleClass : noteClass}
-    >
-      {line}
-    </text>
-  ))
-}
-
-function Diamond({
-  cx,
-  cy,
-  halfWidth,
-  halfHeight,
-}: {
-  cx: number
-  cy: number
-  halfWidth: number
-  halfHeight: number
-}) {
-  return (
-    <polygon
-      points={`${cx},${cy - halfHeight} ${cx + halfWidth},${cy} ${cx},${cy + halfHeight} ${cx - halfWidth},${cy}`}
-      className="fill-surface stroke-accent"
-      strokeWidth={2}
-    />
-  )
-}
 
 /**
  * How the service picks a provider for a pay-in (issue #40): try the providers in priority
