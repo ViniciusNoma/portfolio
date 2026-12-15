@@ -1,8 +1,12 @@
-import type { Dictionary } from '@/app/[lang]/dictionaries'
+import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
+import { casePath } from '@/app/[lang]/seo'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
+import { cases } from '@/content/cases'
 import { links, openToWork } from '@/content/site'
 
-export function Hero({ dict }: { dict: Dictionary }) {
+export function Hero({ dict, lang }: { dict: Dictionary; lang: Locale }) {
+  // The first case is the strongest evidence for payments and backend roles (issue #36).
+  const mainCase = cases[0]
   const socials = [
     { href: links.github, label: dict.hero.github, Icon: GitHubIcon },
     { href: links.linkedin, label: dict.hero.linkedin, Icon: LinkedInIcon },
@@ -30,17 +34,20 @@ export function Hero({ dict }: { dict: Dictionary }) {
       <p lang="en" className="mt-3 text-xl font-medium text-accent md:text-2xl">
         {dict.person.role}
       </p>
-      <p className="mt-4 max-w-xl text-lg text-text-muted">
+      <p className="mt-1 text-xl font-medium md:text-2xl">
         {dict.hero.tagline}
       </p>
+      <p className="mt-4 max-w-xl text-lg text-text-muted">{dict.hero.intro}</p>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <a
-          href="#projects"
-          className="inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-accent-fg underline-offset-4 hover:underline"
-        >
-          {dict.hero.seeProjects}
-        </a>
+        {mainCase && (
+          <a
+            href={casePath(lang, mainCase.slug)}
+            className="inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-accent-fg underline-offset-4 hover:underline"
+          >
+            {dict.hero.seeCases}
+          </a>
+        )}
         <a
           href="#contact"
           className="inline-flex h-11 items-center rounded-md border border-border-input px-5 font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150"

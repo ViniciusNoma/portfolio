@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 const widths = [375, 768, 1280] as const
 
@@ -282,9 +282,10 @@ test.describe('active section', () => {
     await expect(current).toHaveCount(0)
 
     for (const [id, label] of [
+      ['cases', 'Cases'],
+      ['projects', 'Projects'],
       ['about', 'About'],
       ['stacks', 'Stacks'],
-      ['projects', 'Projects'],
     ] as const) {
       await page.evaluate((sectionId) => {
         const top =
@@ -302,6 +303,49 @@ test.describe('active section', () => {
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
     await expect(current).toHaveCount(0)
+  })
+
+  // The end of a smooth scroll moves the page by a few pixels only: the highlight must
+  // follow it at any window height.
+  for (const height of [700, 900, 1080, 1300]) {
+    test(`clicking an anchor highlights it after the smooth scroll, ${height}px tall`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.setViewportSize({ width: 1280, height })
+      const nav = page.locator('[data-site-header]').getByRole('navigation')
+      for (const label of ['Cases', 'Projects', 'About', 'Contact']) {
+        await page.goto('/en')
+        const link = nav.getByRole('link', { name: label })
+        await link.click()
+        await expect(link).toHaveAttribute('aria-current', 'true')
+      }
+    })
+  }
+
+  test('the sections, the nav and the mobile menu share one order', async ({
+    page,
+  }) => {
+    const order = ['cases', 'projects', 'about', 'stacks', 'contact']
+    const anchors = order.map((id) => `#${id}`)
+    const hrefs = (links: Locator) =>
+      links.evaluateAll((all) => all.map((link) => link.getAttribute('href')))
+
+    await page.goto('/en')
+    const sections = await page
+      .locator('main > section[id]')
+      .evaluateAll((all) => all.map((section) => section.id))
+    expect(sections).toEqual(order)
+    const header = page.locator('[data-site-header]')
+    expect(
+      await hrefs(header.getByRole('navigation').getByRole('link')),
+    ).toEqual(anchors)
+
+    await page.setViewportSize({ width: 375, height: 740 })
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('dialog').getByRole('navigation')
+    await expect(menu).toBeVisible()
+    expect(await hrefs(menu.getByRole('link'))).toEqual(anchors)
   })
 
   test('sections are not hidden behind the bar', async ({ page }) => {

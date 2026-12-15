@@ -27,9 +27,9 @@ export const cvPaths: Record<Locale, string> = {
  */
 export const sectionIds = [
   'cases',
+  'projects',
   'about',
   'stacks',
-  'projects',
   'contact',
 ] as const
 export type SectionId = (typeof sectionIds)[number]

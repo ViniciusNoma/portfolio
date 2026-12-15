@@ -36,11 +36,11 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
       <SkipLink label={dict.header.skipToContent} target="content" />
       <Header dict={dict} lang={lang} />
       <main id="content" className="scroll-mt-16 pt-16">
-        <Hero dict={dict} />
+        <Hero dict={dict} lang={lang} />
         <Cases dict={dict} lang={lang} />
+        <Projects dict={dict} lang={lang} />
         <About dict={dict} lang={lang} />
         <Stacks dict={dict} />
-        <Projects dict={dict} lang={lang} />
         <Contact dict={dict} lang={lang} />
       </main>
       <Footer dict={dict} />

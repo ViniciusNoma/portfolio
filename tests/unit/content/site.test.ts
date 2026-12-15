@@ -10,9 +10,9 @@ describe('visibleSectionIds', () => {
     vi.doMock('@/content/cases', () => ({ cases: [] }))
     const { visibleSectionIds } = await import('@/content/site')
     expect(visibleSectionIds).toEqual([
+      'projects',
       'about',
       'stacks',
-      'projects',
       'contact',
     ])
   })
@@ -22,9 +22,9 @@ describe('visibleSectionIds', () => {
     const { visibleSectionIds } = await import('@/content/site')
     expect(visibleSectionIds).toEqual([
       'cases',
+      'projects',
       'about',
       'stacks',
-      'projects',
       'contact',
     ])
   })
