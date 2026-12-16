@@ -154,11 +154,13 @@ export const cases: readonly CaseStudy[] = [
         pt: [
           'Com clientes menores e menos transações, qualquer problema teria impacto limitado, e o serviço seria validado em produção antes da expansão.',
           'Com a interface única, adicionar ou trocar um provedor não mexe nas regras de negócio. O roteamento segue uma ordem de prioridade configurável: se a chamada a um provedor falha, o serviço tenta o próximo.',
+          'Um timeout não garante que o primeiro provedor deixou de criar a ordem de pagamento. No pay-in, esse risco é baixo: o merchant só recebe o link do provedor que respondeu, e a outra ordem expira se não for paga.',
           'O país seguinte só foi ligado depois que os primeiros ficaram estáveis, com os mesmos provedores e o mesmo fluxo.',
         ],
         en: [
           'With smaller clients and fewer transactions, any problem would have a limited impact, and the service would be validated in production before expanding.',
           'With one interface, adding or swapping a provider does not touch the business rules. Routing follows a configurable priority order: if the call to one provider fails, the service tries the next one.',
+          'A timeout does not guarantee that the first provider did not create the payment order. On pay-in, that risk is low: the merchant only receives the link from the provider that responded, and the other order expires if it is not paid.',
           'The next country was switched on only after the first ones were stable, with the same providers and the same flow.',
         ],
       },
