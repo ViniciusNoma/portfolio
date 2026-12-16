@@ -169,6 +169,12 @@
     "language": "Linguagem principal",
     "problem": "Problema",
     "solution": "Solução",
+    "inspect": "Para inspecionar o projeto",
+    "links": {
+      "run": "Como rodar",
+      "openapi": "Contrato OpenAPI",
+      "contractTests": "Testes de contrato"
+    },
     "stars": {
       "one": "{count} estrela",
       "other": "{count} estrelas"

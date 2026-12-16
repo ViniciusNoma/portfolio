@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 import type { Locale } from '@/app/[lang]/dictionaries'
-import type { ProjectExtra } from '@/content/projects'
+import type { ProjectExtra, ProjectLink } from '@/content/projects'
 
 /** GitHub shows at most 6 pinned items; a card shows at most 5 topics. */
 export const maxPinned = 6
@@ -139,6 +139,8 @@ export type ProjectCard = Omit<PinnedRepository, 'description'> & {
   description: string | null
   problemSolution: { problem: string; solution: string } | null
   highlight: { value: string; label: string } | null
+  /** Empty when the entry has no links, so the card hides the list. */
+  links: readonly ProjectLink[]
 }
 
 /** Adds the local extra content of each repository, in the given language. */
@@ -161,6 +163,7 @@ export function toProjectCards(
       highlight: extra?.highlight
         ? { value: extra.highlight.value, label: extra.highlight.label[lang] }
         : null,
+      links: extra?.links ?? [],
     }
   })
 }

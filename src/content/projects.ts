@@ -1,6 +1,12 @@
-import type { Locale } from '@/app/[lang]/dictionaries'
+import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
 
 export type Localized = Record<Locale, string>
+
+/** A page of the repository worth opening first; the label is in the dictionaries. */
+export type ProjectLink = {
+  kind: keyof Dictionary['projects']['links']
+  url: string
+}
 
 /** What a pinned repository's card shows on top of its GitHub data. */
 export type ProjectExtra = {
@@ -9,6 +15,8 @@ export type ProjectExtra = {
   problemSolution?: { problem: Localized; solution: Localized }
   /** One measured number, such as `{ value: '400 ms', label: … }`. */
   highlight?: { value: string; label: Localized }
+  /** Where a reviewer can inspect the project, in display order. */
+  links?: readonly ProjectLink[]
 }
 
 /**

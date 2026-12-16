@@ -118,6 +118,32 @@ export function ProjectCard({
           </ul>
         )}
 
+        {card.links.length > 0 && (
+          <div data-project-links className="text-sm">
+            <p id={`${titleId}-links`} className="font-medium">
+              {dict.projects.inspect}
+            </p>
+            <ul
+              aria-labelledby={`${titleId}-links`}
+              className="mt-1 flex flex-wrap gap-x-5 gap-y-1"
+            >
+              {card.links.map((link) => (
+                <li key={link.kind}>
+                  <a
+                    href={link.url}
+                    {...external}
+                    className="inline-flex min-h-8 items-center gap-1.5 text-accent underline-offset-4 hover:underline"
+                  >
+                    {dict.projects.links[link.kind]}
+                    <span className="sr-only"> {card.name}</span>
+                    <ExternalLinkIcon className="size-3.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {/* The buttons sit at the bottom, so cards in a row line them up. */}
         <div className="mt-auto flex flex-wrap gap-3 pt-2">
           <a href={card.url} {...external} className={buttonClass}>
