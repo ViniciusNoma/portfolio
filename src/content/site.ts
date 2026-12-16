@@ -15,7 +15,7 @@ export const links = {
   email: 'viniciusnoma.developer@gmail.com',
 } as const
 
-/** Résumé PDFs in `public/cv/` (the files arrive with issue #10). */
+/** Résumé PDFs in `public/cv/`: to update one, replace the file and keep its name. */
 export const cvPaths: Record<Locale, string> = {
   pt: '/cv/vinicius-noma-fullstack-pt.pdf',
   en: '/cv/vinicius-noma-fullstack-en.pdf',
