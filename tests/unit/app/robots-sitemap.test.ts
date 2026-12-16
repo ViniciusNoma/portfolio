@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import robots from '@/app/robots'
 import sitemap from '@/app/sitemap'
+import { cases } from '@/content/cases'
 
 // No SITE_URL or Vercel variables in the test environment: the origin is localhost.
 const origin = `http://localhost:${process.env.PORT ?? 3000}`
@@ -27,6 +28,16 @@ describe('sitemap', () => {
       { url: `${origin}/pt`, alternates: { languages } },
       { url: `${origin}/en`, alternates: { languages } },
     ])
+  })
+
+  it('lists every site case in both languages', () => {
+    const urls = sitemap().map((entry) => entry.url)
+    expect(urls.slice(2)).toEqual(
+      cases.flatMap(({ slug }) => [
+        `${origin}/pt/cases/${slug}`,
+        `${origin}/en/cases/${slug}`,
+      ]),
+    )
   })
 
   describe('with cases', () => {
