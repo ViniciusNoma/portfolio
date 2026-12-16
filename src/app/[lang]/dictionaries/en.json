@@ -48,7 +48,8 @@
     "socialLabel": "Profiles and contact",
     "github": "Vinicius Noma on GitHub",
     "linkedin": "Vinicius Noma on LinkedIn",
-    "email": "Send an e-mail to Vinicius Noma"
+    "email": "Send an e-mail to Vinicius Noma",
+    "photoAlt": "Photo of Vinicius Noma"
   },
   "cases": {
     "readCase": "Read the case",
@@ -74,7 +75,6 @@
       "I'm open to full-time remote roles in backend or full stack engineering, especially in payments and fintech, as a contractor or through an employer of record (EOR)."
     ],
     "location": "Maringá, PR, Brazil (GMT-3) · remote since 2023",
-    "photoAlt": "Photo of Vinicius Noma",
     "years": {
       "value": "6+",
       "label": "years of experience"

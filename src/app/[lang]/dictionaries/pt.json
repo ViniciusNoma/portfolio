@@ -48,7 +48,8 @@
     "socialLabel": "Perfis e contato",
     "github": "GitHub de Vinicius Noma",
     "linkedin": "LinkedIn de Vinicius Noma",
-    "email": "Enviar e-mail para Vinicius Noma"
+    "email": "Enviar e-mail para Vinicius Noma",
+    "photoAlt": "Foto de Vinicius Noma"
   },
   "cases": {
     "readCase": "Ler o case",
@@ -74,7 +75,6 @@
       "Busco vagas remotas de engenharia backend ou full stack, especialmente em pagamentos e fintechs."
     ],
     "location": "Maringá, PR, Brasil (GMT-3) · remoto desde 2023",
-    "photoAlt": "Foto de Vinicius Noma",
     "years": {
       "value": "6+",
       "label": "anos de experiência"

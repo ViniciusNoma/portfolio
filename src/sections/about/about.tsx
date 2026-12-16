@@ -1,11 +1,8 @@
-import Image from 'next/image'
-
 import {
   htmlLang,
   type Dictionary,
   type Locale,
 } from '@/app/[lang]/dictionaries'
-import profilePhoto from '@/assets/profile-photo.jpg'
 import { certifications, education, jobs, type Job } from '@/content/timeline'
 
 import { formatMonth } from './format-month'
@@ -33,27 +30,15 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
       <div className="mt-8 grid gap-8 md:mt-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:grid-rows-[auto_auto_1fr] lg:gap-x-16 lg:gap-y-10">
         <div
           data-about-profile
-          className="flex items-center gap-6 lg:col-start-2 lg:row-start-1 lg:flex-col lg:items-start"
+          className="space-y-3 lg:col-start-2 lg:row-start-1"
         >
-          <Image
-            src={profilePhoto}
-            alt={about.photoAlt}
-            width={160}
-            height={160}
-            placeholder="blur"
-            className="size-24 shrink-0 rounded-full border border-border object-cover md:size-32 lg:size-40"
-          />
-          <div className="space-y-3">
-            <p data-about-years className="flex flex-col">
-              <span className="text-3xl font-semibold text-accent">
-                {about.years.value}
-              </span>
-              <span className="text-sm text-text-muted">
-                {about.years.label}
-              </span>
-            </p>
-            <p className="text-sm text-text-muted">{about.location}</p>
-          </div>
+          <p data-about-years className="flex flex-col">
+            <span className="text-3xl font-semibold text-accent">
+              {about.years.value}
+            </span>
+            <span className="text-sm text-text-muted">{about.years.label}</span>
+          </p>
+          <p className="text-sm text-text-muted">{about.location}</p>
         </div>
 
         <div
