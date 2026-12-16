@@ -16,16 +16,14 @@ const steps = {
   pt: [
     'próximo provedor',
     'webhook de status',
-    'sem fallback',
-    '5xx',
+    'chamada falha',
     'timeout',
     'status de erro',
   ],
   en: [
     'next provider',
     'status webhook',
-    'no fallback',
-    '5xx',
+    'call fails',
     'timeout',
     'error status',
   ],

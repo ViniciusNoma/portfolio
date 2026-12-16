@@ -153,12 +153,14 @@ export const cases: readonly CaseStudy[] = [
       why: {
         pt: [
           'Com clientes menores e menos transações, qualquer problema teria impacto limitado, e o serviço seria validado em produção antes da expansão.',
-          'Com a interface única, adicionar ou trocar um provedor não mexe nas regras de negócio. O roteamento segue uma ordem de prioridade configurável, e o tipo de erro decide o fallback: uma recusa de negócio do provedor para na hora; um erro transitório (rede, 5xx, timeout) passa para o próximo provedor.',
+          'Com a interface única, adicionar ou trocar um provedor não mexe nas regras de negócio. O roteamento segue uma ordem de prioridade configurável: se a chamada a um provedor falha, o serviço tenta o próximo.',
+          'Um timeout não garante que o primeiro provedor deixou de criar a ordem de pagamento. No pay-in, esse risco é baixo: o merchant só recebe o link do provedor que respondeu, e a outra ordem expira se não for paga.',
           'O país seguinte só foi ligado depois que os primeiros ficaram estáveis, com os mesmos provedores e o mesmo fluxo.',
         ],
         en: [
           'With smaller clients and fewer transactions, any problem would have a limited impact, and the service would be validated in production before expanding.',
-          'With one interface, adding or swapping a provider does not touch the business rules. Routing follows a configurable priority order, and the kind of error decides the fallback: a business refusal from the provider stops at once; a transient error (network, 5xx, timeout) moves to the next provider.',
+          'With one interface, adding or swapping a provider does not touch the business rules. Routing follows a configurable priority order: if the call to one provider fails, the service tries the next one.',
+          'A timeout does not guarantee that the first provider did not create the payment order. On pay-in, that risk is low: the merchant only receives the link from the provider that responded, and the other order expires if it is not paid.',
           'The next country was switched on only after the first ones were stable, with the same providers and the same flow.',
         ],
       },
@@ -492,10 +494,12 @@ export const cases: readonly CaseStudy[] = [
       why: {
         pt: [
           'Sem medir, a reescrita partiria de um palpite e poderia levar o mesmo gargalo para o código novo. Com o monitoramento, ela partiu do que os dados mostravam.',
+          'O New Relic mostrou que o tempo se perdia em várias chamadas à API antiga, que calculava cada dado na hora, e o EXPLAIN ANALYZE confirmou consultas lentas no banco. A origem era a regra de conclusão, que ficava no frontend: para decidir se o aluno podia emitir o certificado, a tela precisava buscar presença, notas e progresso separadamente. Levei a regra para um único endpoint, que lê esses dados já calculados.',
           'Com uma estratégia por tipo de curso, uma regra nova não mexe nas outras, e cada uma pode ser testada sozinha.',
         ],
         en: [
           'Without measuring, the rewrite would start from a guess and could carry the same bottleneck into the new code. With monitoring, it started from what the data showed.',
+          'New Relic showed that the time was lost in several calls to the legacy API, which computed each piece of data on the fly, and EXPLAIN ANALYZE confirmed slow database queries. The root cause was that the completion rules lived in the frontend: to decide whether a student could get the certificate, the page had to fetch attendance, grades and progress separately. I moved the rules to a single endpoint that reads this data precomputed.',
           'With one strategy per course type, a new rule does not touch the others, and each one can be tested on its own.',
         ],
       },
