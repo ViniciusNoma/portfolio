@@ -179,6 +179,7 @@
     "solution": "Solution",
     "inspect": "Inspect the project",
     "links": {
+      "decisions": "Engineering decisions",
       "run": "How to run",
       "openapi": "OpenAPI contract",
       "storageTests": "Storage tests (in-memory and S3)"
