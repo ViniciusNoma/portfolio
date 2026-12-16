@@ -16,36 +16,25 @@ const stack = (
 })
 
 describe('groupStacks', () => {
-  it('keeps the category order and puts Daily before Used before', () => {
-    const grouped = groupStacks(stacks)
-    expect(grouped.map((group) => group.category)).toEqual(stackCategories)
-    for (const { groups } of grouped) {
-      expect(groups.map((group) => group.level)).toEqual([
-        'daily',
-        'usedBefore',
-      ])
-    }
-  })
+  it.each(['daily', 'usedBefore'] as const)(
+    '%s: keeps the category order and only the stacks of that level',
+    (level) => {
+      const grouped = groupStacks(stacks, level)
+      expect(grouped.map((group) => group.category)).toEqual(stackCategories)
+      expect(grouped.flatMap((group) => group.stacks)).toEqual(
+        stacks.filter((stack) => stack.level === level),
+      )
+    },
+  )
 
-  it('leaves out a level with no stacks, so its subtitle is not rendered', () => {
-    const grouped = groupStacks([
-      stack('A', 'backend', 'daily'),
-      stack('B', 'frontend', 'usedBefore'),
+  it('leaves out a category with no stacks in the level, so it gets no empty row', () => {
+    const daily = stack('A', 'backend', 'daily')
+    const usedBefore = stack('B', 'frontend', 'usedBefore')
+    expect(groupStacks([daily, usedBefore], 'daily')).toEqual([
+      { category: 'backend', stacks: [daily] },
     ])
-    expect(grouped).toEqual([
-      {
-        category: 'backend',
-        groups: [{ level: 'daily', stacks: [stack('A', 'backend', 'daily')] }],
-      },
-      {
-        category: 'frontend',
-        groups: [
-          {
-            level: 'usedBefore',
-            stacks: [stack('B', 'frontend', 'usedBefore')],
-          },
-        ],
-      },
+    expect(groupStacks([daily, usedBefore], 'usedBefore')).toEqual([
+      { category: 'frontend', stacks: [usedBefore] },
     ])
   })
 })

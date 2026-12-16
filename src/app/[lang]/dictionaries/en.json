@@ -135,9 +135,9 @@
     "jlpt": "Japanese, highest level"
   },
   "stacks": {
-    "legend": "Legend",
     "daily": "Daily",
     "usedBefore": "Used before",
+    "usedBeforePreview": "{names} and {count} more",
     "categories": {
       "backend": "Backend",
       "frontend": "Frontend",

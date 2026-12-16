@@ -5,35 +5,26 @@ import {
   type StackLevel,
 } from '@/content/stacks'
 
-const levels: readonly StackLevel[] = ['daily', 'usedBefore']
-
-export interface StackGroup {
-  level: StackLevel
+export interface StackCategoryGroup {
+  category: StackCategory
   stacks: Stack[]
 }
 
-export interface StackCategoryGroups {
-  category: StackCategory
-  /** Only the levels that have stacks: an empty group gets no subtitle. */
-  groups: StackGroup[]
-}
-
-/** Splits the stacks by category, in grid order, and each category by level. */
+/**
+ * The stacks of one level, split by category in display order. A category with no stacks in
+ * that level is left out, so it gets no empty row.
+ */
 export function groupStacks(
   stacks: readonly Stack[],
+  level: StackLevel,
   categories: readonly StackCategory[] = stackCategories,
-): StackCategoryGroups[] {
+): StackCategoryGroup[] {
   return categories
     .map((category) => ({
       category,
-      groups: levels
-        .map((level) => ({
-          level,
-          stacks: stacks.filter(
-            (stack) => stack.category === category && stack.level === level,
-          ),
-        }))
-        .filter((group) => group.stacks.length > 0),
+      stacks: stacks.filter(
+        (stack) => stack.category === category && stack.level === level,
+      ),
     }))
-    .filter((category) => category.groups.length > 0)
+    .filter((group) => group.stacks.length > 0)
 }

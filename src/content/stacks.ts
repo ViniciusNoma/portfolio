@@ -39,6 +39,9 @@ export const stackCategories: readonly StackCategory[] = [
   'ai',
 ]
 
+/** The Used before stacks named on the closed line: the most relevant ones for backend roles. */
+export const usedBeforePreview: readonly string[] = ['AWS', 'Kafka', 'Go']
+
 /** The list confirmed in issue #7; every entry is in the experience notes. */
 export const stacks: readonly Stack[] = [
   {

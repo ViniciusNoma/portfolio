@@ -12,6 +12,23 @@ const section = (page: Page) => page.locator('section#stacks')
 const item = (page: Page, name: string) =>
   section(page).locator(`[data-stack="${name}"]`)
 
+const usedBefore = (page: Page) => section(page).locator('details')
+const summary = (page: Page) => usedBefore(page).locator('summary')
+/** The row of a category in one level. */
+const row = (page: Page, level: string, category: string) =>
+  section(page)
+    .locator(`[data-stacks-category="${category}"]`)
+    .filter({ has: page.locator(`[data-stacks-level="${level}"]`) })
+const categoriesOf = (level: string) =>
+  stackCategories.filter((category) =>
+    stacks.some((s) => s.category === category && s.level === level),
+  )
+
+async function openUsedBefore(page: Page) {
+  await summary(page).click()
+  await expect(usedBefore(page)).toHaveAttribute('open')
+}
+
 /** `rgb(r, g, b)` of a `#rrggbb` colour, as `getComputedStyle` returns it. */
 function rgb(hex: string) {
   const [r, g, b] = [1, 3, 5].map((start) =>
@@ -39,38 +56,55 @@ for (const lang of ['pt', 'en'] as const) {
   const dict = dictionaries[lang]
 
   test.describe(`${lang}: Stacks`, () => {
-    test('shows a legend and one row per category, Daily before Used before', async ({
-      page,
-    }) => {
+    test('shows Daily, with Used before closed below it', async ({ page }) => {
       await page.goto(`/${lang}`)
       const stacksSection = section(page)
       await expect(
         stacksSection.getByRole('heading', { level: 2, name: dict.nav.stacks }),
       ).toBeVisible()
+      await expect(usedBefore(page)).not.toHaveAttribute('open')
       await expect(
-        stacksSection
-          .getByRole('list', { name: dict.stacks.legend })
-          .getByRole('listitem'),
-      ).toHaveText([dict.stacks.daily, dict.stacks.usedBefore])
-      await expect(stacksSection.getByRole('heading', { level: 3 })).toHaveText(
-        stackCategories.map((c) => dict.stacks.categories[c]),
+        summary(page).getByText(dict.stacks.usedBefore, { exact: true }),
+      ).toBeVisible()
+      // The closed line names a few stacks; open, the rows already do.
+      const preview = summary(page).getByText(
+        { pt: 'AWS, Kafka, Go e mais 19', en: 'AWS, Kafka, Go and 19 more' }[
+          lang
+        ],
       )
-      // No subtitle per group: the levels are named lists.
-      await expect(
-        stacksSection.getByRole('heading', { level: 4 }),
-      ).toHaveCount(0)
+      await expect(preview).toBeVisible()
+      for (const stack of stacks) {
+        await expect(item(page, stack.name)).toBeVisible({
+          visible: stack.level === 'daily',
+        })
+      }
+      await openUsedBefore(page)
+      await expect(preview).toBeHidden()
+    })
 
-      for (const category of stackCategories) {
-        const block = stacksSection.locator(
-          `[data-stacks-category="${category}"]`,
-        )
-        await expect(block.locator('[data-stacks-level]')).toHaveCount(
-          levels.length,
-        )
-        for (const level of levels) {
-          const group = block.getByRole('list', { name: dict.stacks[level] })
-          await expect(group).toHaveAttribute('data-stacks-level', level)
-          await expect(group.locator('[data-stack]')).toHaveText(
+    test('lists the stacks of each level by category', async ({ page }) => {
+      await page.goto(`/${lang}`)
+      await openUsedBefore(page)
+      // Heading order: section, then level, then category.
+      await expect(
+        section(page)
+          .locator('h2, h3, h4')
+          .evaluateAll((headings) =>
+            headings.map((h) => `${h.tagName} ${h.textContent}`),
+          ),
+      ).resolves.toEqual([
+        `H2 ${dict.nav.stacks}`,
+        ...levels.flatMap((level) => [
+          `H3 ${dict.stacks[level]}`,
+          ...categoriesOf(level).map((c) => `H4 ${dict.stacks.categories[c]}`),
+        ]),
+      ])
+      for (const level of levels) {
+        for (const category of categoriesOf(level)) {
+          const list = row(page, level, category).getByRole('list', {
+            name: dict.stacks[level],
+          })
+          await expect(list.locator('[data-stack]')).toHaveText(
             stacks
               .filter((s) => s.category === category && s.level === level)
               .map((s) =>
@@ -85,18 +119,47 @@ for (const lang of ['pt', 'en'] as const) {
   })
 }
 
+test.describe('Used before with the keyboard', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    test.describe(`${theme} theme`, () => {
+      test.use({ colorScheme: theme })
+
+      test('opens and closes, with the focus ring on the summary', async ({
+        page,
+      }) => {
+        await page.goto('/en')
+        await summary(page).focus()
+        // A key press makes the focus a keyboard focus (:focus-visible).
+        await page.keyboard.press('Enter')
+        await expect(usedBefore(page)).toHaveAttribute('open')
+        await expect(item(page, 'Kafka')).toBeVisible()
+        await expect(summary(page)).toBeFocused()
+        await expect(summary(page)).toHaveCSS(
+          'outline',
+          `2px solid ${rgb(palette[theme].focus!)}`,
+        )
+        await expect(summary(page)).toHaveCSS('outline-offset', '2px')
+        await page.keyboard.press('Space')
+        await expect(usedBefore(page)).not.toHaveAttribute('open')
+        await expect(item(page, 'Kafka')).toBeHidden()
+      })
+    })
+  }
+})
+
 test.describe('logos', () => {
   test('are inline SVGs hidden from screen readers, with the name visible', async ({
     page,
   }) => {
     await page.goto('/en')
+    await openUsedBefore(page)
     for (const stack of stacks) {
       const entry = item(page, stack.name)
       await expect(entry).toBeVisible()
       await expect(entry).toContainText(stack.name)
       await expect(entry.locator('svg')).toHaveCount(stack.slug ? 1 : 0)
     }
-    const svgs = section(page).locator('svg')
+    const svgs = section(page).locator('[data-stack] svg')
     await expect(svgs).toHaveCount(stacks.filter((s) => s.slug).length)
     for (const svg of await svgs.all()) {
       await expect(svg).toHaveAttribute('aria-hidden', 'true')
@@ -131,6 +194,7 @@ for (const theme of ['light', 'dark'] as const) {
       page,
     }) => {
       await page.goto('/en')
+      await openUsedBefore(page)
       const tokens = palette[theme]
       for (const stack of stacks) {
         if (!stack.slug) continue
@@ -147,6 +211,7 @@ for (const theme of ['light', 'dark'] as const) {
     }) => {
       await page.setViewportSize({ width: 1280, height: 800 })
       await page.goto('/en')
+      await openUsedBefore(page)
       const background = await page.evaluate(
         () => getComputedStyle(document.body).backgroundColor,
       )
@@ -181,39 +246,18 @@ test.describe('touch devices', () => {
 })
 
 test.describe('Stacks layout', () => {
-  const categoryBoxes = (page: Page) =>
-    Promise.all(
-      stackCategories.map((c) =>
-        box(section(page).locator(`[data-stacks-category="${c}"]`)),
-      ),
-    )
-
-  /** Daily ends before Used before starts, with the divider between them. */
-  async function expectUsedBeforeAfterDaily(page: Page) {
-    for (const category of stackCategories) {
-      const block = section(page).locator(
-        `[data-stacks-category="${category}"]`,
-      )
-      const daily = block.locator('[data-stacks-level="daily"]')
-      const usedBefore = block.locator('[data-stacks-level="usedBefore"]')
-      const [d, u] = [await box(daily), await box(usedBefore)]
-      // Either on the same line to the right, or on the next lines.
-      expect(u.x >= d.x + d.width || u.y >= d.y + d.height, category).toBe(true)
-      expect(
-        await usedBefore.evaluate(
-          (list) => getComputedStyle(list).borderLeftWidth,
-        ),
-      ).toBe('1px')
-    }
-  }
-
   for (const width of [375, 768, 1280]) {
     test(`${width}px: one full-width row per category, stacked`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 800 })
       await page.goto('/en')
-      const boxes = await categoryBoxes(page)
+      await openUsedBefore(page)
+      const boxes = await Promise.all(
+        levels.flatMap((level) =>
+          categoriesOf(level).map((c) => box(row(page, level, c))),
+        ),
+      )
       for (const [index, current] of boxes.entries()) {
         expect(current.width).toBe(boxes[0]!.width)
         if (index === 0) continue
@@ -221,17 +265,30 @@ test.describe('Stacks layout', () => {
         expect(current.x).toBe(previous.x)
         expect(current.y).toBeGreaterThanOrEqual(previous.y + previous.height)
       }
-      await expectUsedBeforeAfterDaily(page)
     })
   }
+
+  test('1280px: closed, the section is shorter than before issue #38', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    for (const lang of ['pt', 'en']) {
+      await page.goto(`/${lang}`)
+      // It was 853 px with both levels in view.
+      expect((await box(section(page))).height).toBeLessThan(760)
+    }
+  })
 
   test('375px: the category name sits above its stacks', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 })
     await page.goto('/en')
-    const block = section(page).locator('[data-stacks-category="backend"]')
-    const title = await box(block.getByRole('heading', { level: 3 }))
-    const daily = await box(block.locator('[data-stacks-level="daily"]'))
-    expect(daily.y).toBeGreaterThanOrEqual(title.y + title.height)
+    await openUsedBefore(page)
+    for (const level of levels) {
+      const block = row(page, level, 'backend')
+      const title = await box(block.getByRole('heading', { level: 4 }))
+      const list = await box(block.getByRole('list'))
+      expect(list.y).toBeGreaterThanOrEqual(title.y + title.height)
+    }
   })
 
   for (const width of [768, 1280]) {
@@ -240,14 +297,15 @@ test.describe('Stacks layout', () => {
     }) => {
       await page.setViewportSize({ width, height: 800 })
       await page.goto('/en')
-      for (const category of stackCategories) {
-        const block = section(page).locator(
-          `[data-stacks-category="${category}"]`,
-        )
-        const title = await box(block.getByRole('heading', { level: 3 }))
-        const daily = await box(block.locator('[data-stacks-level="daily"]'))
-        expect(daily.x).toBeGreaterThanOrEqual(title.x + title.width)
-        expect(Math.abs(daily.y - title.y)).toBeLessThan(8)
+      await openUsedBefore(page)
+      for (const level of levels) {
+        for (const category of categoriesOf(level)) {
+          const block = row(page, level, category)
+          const title = await box(block.getByRole('heading', { level: 4 }))
+          const list = await box(block.getByRole('list'))
+          expect(list.x).toBeGreaterThanOrEqual(title.x + title.width)
+          expect(Math.abs(list.y - title.y)).toBeLessThan(8)
+        }
       }
     })
   }
@@ -255,17 +313,16 @@ test.describe('Stacks layout', () => {
   test('1280px: each category fits on one line', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/en')
-    // Cloud/DevOps has the most stacks and may take two lines; the others take one.
-    for (const category of stackCategories.filter((c) => c !== 'cloud')) {
-      const block = section(page).locator(
-        `[data-stacks-category="${category}"]`,
-      )
-      const tops = await block
-        .locator('[data-stack]')
-        .evaluateAll((items) =>
-          items.map((item) => Math.round(item.getBoundingClientRect().top)),
-        )
-      expect(new Set(tops).size, category).toBe(1)
+    await openUsedBefore(page)
+    for (const level of levels) {
+      for (const category of categoriesOf(level)) {
+        const tops = await row(page, level, category)
+          .locator('[data-stack]')
+          .evaluateAll((items) =>
+            items.map((item) => Math.round(item.getBoundingClientRect().top)),
+          )
+        expect(new Set(tops).size, `${level} ${category}`).toBe(1)
+      }
     }
   })
 
@@ -275,6 +332,7 @@ test.describe('Stacks layout', () => {
     }) => {
       await page.setViewportSize({ width, height: 800 })
       await page.goto('/pt')
+      await openUsedBefore(page)
       const overflowing = await section(page)
         .locator('[data-stack]')
         .evaluateAll((items) =>
@@ -293,11 +351,13 @@ test.describe('Stacks layout', () => {
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
-  test('the Stacks section still shows every stack', async ({ page }) => {
+  test('Daily is visible; Used before opens and closes', async ({ page }) => {
     await page.goto('/pt')
-    await expect(section(page).locator('[data-stack]')).toHaveCount(
-      stacks.length,
-    )
     await expect(item(page, 'NATS').locator('svg')).toBeVisible()
+    await expect(item(page, 'Kafka')).toBeHidden()
+    await summary(page).click()
+    await expect(item(page, 'Kafka').locator('svg')).toBeVisible()
+    await summary(page).click()
+    await expect(item(page, 'Kafka')).toBeHidden()
   })
 })

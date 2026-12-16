@@ -16,6 +16,7 @@ module.exports = {
           '',
           '/cases/latam-payment-rails',
           '/cases/webhook-idempotency',
+          '/cases/fiscal-compliance-v2-api',
           '/cases/certificate-issuing',
         ].map((path) => `${baseUrl}/${lang}${path}`),
       ),
