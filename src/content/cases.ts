@@ -153,12 +153,12 @@ export const cases: readonly CaseStudy[] = [
       why: {
         pt: [
           'Com clientes menores e menos transações, qualquer problema teria impacto limitado, e o serviço seria validado em produção antes da expansão.',
-          'Com a interface única, adicionar ou trocar um provedor não mexe nas regras de negócio. O roteamento segue uma ordem de prioridade configurável, e o tipo de erro decide o fallback: uma recusa de negócio do provedor para na hora; um erro transitório (rede, 5xx, timeout) passa para o próximo provedor.',
+          'Com a interface única, adicionar ou trocar um provedor não mexe nas regras de negócio. O roteamento segue uma ordem de prioridade configurável: se a chamada a um provedor falha, o serviço tenta o próximo.',
           'O país seguinte só foi ligado depois que os primeiros ficaram estáveis, com os mesmos provedores e o mesmo fluxo.',
         ],
         en: [
           'With smaller clients and fewer transactions, any problem would have a limited impact, and the service would be validated in production before expanding.',
-          'With one interface, adding or swapping a provider does not touch the business rules. Routing follows a configurable priority order, and the kind of error decides the fallback: a business refusal from the provider stops at once; a transient error (network, 5xx, timeout) moves to the next provider.',
+          'With one interface, adding or swapping a provider does not touch the business rules. Routing follows a configurable priority order: if the call to one provider fails, the service tries the next one.',
           'The next country was switched on only after the first ones were stable, with the same providers and the same flow.',
         ],
       },
