@@ -23,12 +23,14 @@ export function Stacks({ dict }: { dict: Dictionary }) {
         {dict.nav.stacks}
       </h2>
 
-      <h3 className="mt-6 mb-4 text-sm">{dict.stacks.daily}</h3>
+      <h3 className="mt-6 mb-4 text-lg font-semibold">{dict.stacks.daily}</h3>
       <StackRows level="daily" dict={dict} className="text-text" />
 
       <details className="group/used-before border-t border-border">
         <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md py-3 text-sm [&::-webkit-details-marker]:hidden">
-          <h3>{dict.stacks.usedBefore}</h3>
+          <h3 className="shrink-0 text-lg font-semibold">
+            {dict.stacks.usedBefore}
+          </h3>
           <ChevronDownIcon className="size-4 shrink-0 text-text-muted group-open/used-before:rotate-180 motion-safe:transition-transform motion-safe:duration-150" />
         </summary>
         <StackRows level="usedBefore" dict={dict} className="text-text-muted" />
@@ -53,7 +55,7 @@ function StackRows({
       data-stacks-category={category}
       className="grid gap-3 border-t border-border py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6 md:py-3"
     >
-      <h4 className="font-semibold">{dict.stacks.categories[category]}</h4>
+      <h4 className="font-medium">{dict.stacks.categories[category]}</h4>
       <ul
         data-stacks-level={level}
         aria-label={dict.stacks[level]}
