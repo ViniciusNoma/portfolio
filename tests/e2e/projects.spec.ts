@@ -160,9 +160,6 @@ for (const lang of ['pt', 'en'] as const) {
       await expect(go).not.toContainText('GitHub description')
       await expect(go).toContainText(extra.problemSolution!.problem[lang])
       await expect(go).toContainText(extra.problemSolution!.solution[lang])
-      await expect(go.locator('[data-project-highlight]')).toContainText(
-        extra.highlight!.label[lang],
-      )
 
       const links = go
         .getByRole('list', { name: dict.projects.inspect })

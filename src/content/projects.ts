@@ -36,16 +36,8 @@ export const projectExtras: Readonly<Record<string, ProjectExtra>> = {
         en: 'Large files should not go through the API, and an interrupted upload must not leave an incomplete file available to clients.',
       },
       solution: {
-        pt: 'O cliente envia as partes direto para o storage, com URLs pré-assinadas. Antes de liberar o arquivo, a API confere se todas as partes chegaram e valida o tamanho e o tipo do conteúdo. Se o cliente repetir a conclusão, recebe o mesmo arquivo.',
-        en: 'The client sends the parts straight to the storage through presigned URLs. Before releasing the file, the API checks that every part arrived and validates the size and content type. If the client retries the completion, it gets the same file.',
-      },
-    },
-    // README, "Testing strategy"; reproduced with `go test ./internal/domain -cover`.
-    highlight: {
-      value: '100%',
-      label: {
-        pt: 'de cobertura de testes na camada de domínio',
-        en: 'test coverage in the domain layer',
+        pt: 'O cliente envia as partes direto para o storage, com URLs pré-assinadas. Antes de liberar o arquivo, a API confere se todas as partes chegaram e valida o tamanho e o tipo do conteúdo. Se a API cair no meio do processo, uma rotina em segundo plano corrige o que ficou pendente.',
+        en: 'The client sends the parts straight to the storage through presigned URLs. Before releasing the file, the API checks that every part arrived and validates the size and content type. If the API crashes midway, a background job repairs what was left pending.',
       },
     },
     links: [
@@ -58,9 +50,10 @@ export const projectExtras: Readonly<Record<string, ProjectExtra>> = {
         kind: 'openapi',
         url: 'https://github.com/ViniciusNoma/go-s3-upload-api/blob/main/api/openapi.yaml',
       },
+      // One suite for the in-memory fake and the real S3.
       {
         kind: 'contractTests',
-        url: 'https://github.com/ViniciusNoma/go-s3-upload-api/blob/main/internal/adapter/httpapi/contract_test.go',
+        url: 'https://github.com/ViniciusNoma/go-s3-upload-api/blob/main/internal/storagetest/contract.go',
       },
     ],
   },
