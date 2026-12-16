@@ -4,7 +4,7 @@ const copy = {
   pt: {
     tagline: 'Backend e pagamentos',
     intro:
-      'Construo sistemas de pagamento para a América Latina. Na Z.ro, construí a base de um serviço de transferência bancária para países da região e o checkout white label usado por cerca de 20 clientes.',
+      'Tenho mais de 6 anos de experiência e trabalho com Node.js, NestJS e TypeScript em sistemas de pagamento para a América Latina. Na Z.ro, construí a base de um serviço de transferência bancária para países da região e o checkout white label usado por cerca de 20 clientes.',
     badge: 'Aberto a oportunidades',
     cases: 'Ver cases técnicos',
     contact: 'Fale comigo',
@@ -15,7 +15,7 @@ const copy = {
   en: {
     tagline: 'Backend and payments',
     intro:
-      'I build payment systems for Latin America. At Z.ro, I built the foundation of a bank transfer service for Latin American countries and the white-label checkout used by about 20 clients.',
+      'I have 6+ years of experience and work with Node.js, NestJS, and TypeScript on payment systems for Latin America. At Z.ro, I built the foundation of a bank transfer service for countries in the region and the white-label checkout used by about 20 clients.',
     badge: 'Open to opportunities',
     cases: 'See case studies',
     contact: 'Get in touch',
