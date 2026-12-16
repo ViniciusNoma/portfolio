@@ -155,6 +155,20 @@ for (const lang of ['pt', 'en'] as const) {
       ).toHaveAttribute('datetime', '2025-07')
     })
 
+    test('lists the languages and their levels', async ({ page }) => {
+      await page.goto(`/${lang}`)
+      const languages = about(page).locator('[data-about-languages]')
+      await expect(
+        languages.getByRole('heading', {
+          level: 3,
+          name: dict.about.languages,
+        }),
+      ).toBeVisible()
+      await expect(languages.getByRole('listitem')).toHaveText(
+        dict.about.languageLevels.map(({ name, level }) => `${name} ${level}`),
+      )
+    })
+
     test('shows education and certifications', async ({ page }) => {
       await page.goto(`/${lang}`)
       const education = about(page).locator('[data-about-education]')

@@ -134,6 +134,21 @@
         "skills": ["React", "React Native", "Node.js", "MongoDB", "WordPress"]
       }
     },
+    "languages": "Idiomas",
+    "languageLevels": [
+      {
+        "name": "Português",
+        "level": "nativo"
+      },
+      {
+        "name": "Inglês",
+        "level": "avançado (C1)"
+      },
+      {
+        "name": "Japonês",
+        "level": "fluente (JLPT N1)"
+      }
+    ],
     "education": "Formação",
     "degree": "Engenharia de Computação",
     "certifications": "Certificações",

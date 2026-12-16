@@ -74,7 +74,21 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           </ol>
         </div>
 
-        <div data-about-education className="space-y-8 lg:col-start-2">
+        <div
+          data-about-education
+          className="grid gap-8 sm:grid-cols-3 lg:col-start-2 lg:grid-cols-1"
+        >
+          <div data-about-languages>
+            <h3 className={subheading}>{about.languages}</h3>
+            <ul className="mt-4 space-y-1">
+              {about.languageLevels.map(({ name, level }) => (
+                <li key={name}>
+                  <span className="font-medium">{name}</span>{' '}
+                  <span className="text-sm text-text-muted">{level}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div>
             <h3 className={subheading}>{about.education}</h3>
             <p className="mt-4 font-medium">{about.degree}</p>
