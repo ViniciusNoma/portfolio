@@ -65,15 +65,22 @@
             }
           },
           {
-            "name": "sample-docs",
-            "description": "Sample documentation site used by the tests.",
-            "url": "https://github.com/ViniciusNoma/sample-docs",
-            "homepageUrl": "https://sample-docs.example.com/",
+            "name": "go-s3-upload-api",
+            "description": "GitHub description, replaced by the entry in projects.ts.",
+            "url": "https://github.com/ViniciusNoma/go-s3-upload-api",
+            "homepageUrl": null,
             "stargazerCount": 0,
             "usesCustomOpenGraphImage": false,
-            "openGraphImageUrl": "https://opengraph.githubassets.com/abc/ViniciusNoma/sample-docs",
-            "primaryLanguage": { "name": "MDX", "color": "#fcb32c" },
-            "repositoryTopics": { "nodes": [{ "topic": { "name": "docs" } }] }
+            "openGraphImageUrl": "https://opengraph.githubassets.com/abc/ViniciusNoma/go-s3-upload-api",
+            "primaryLanguage": { "name": "Go", "color": "#00ADD8" },
+            "repositoryTopics": {
+              "nodes": [
+                { "topic": { "name": "aws-s3" } },
+                { "topic": { "name": "clean-architecture" } },
+                { "topic": { "name": "docker" } },
+                { "topic": { "name": "go" } }
+              ]
+            }
           }
         ]
       }

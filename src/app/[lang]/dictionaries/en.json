@@ -163,6 +163,12 @@
     "language": "Main language",
     "problem": "Problem",
     "solution": "Solution",
+    "inspect": "Inspect the project",
+    "links": {
+      "run": "How to run",
+      "openapi": "OpenAPI contract",
+      "storageTests": "Storage tests (in-memory and S3)"
+    },
     "stars": {
       "one": "{count} star",
       "other": "{count} stars"

@@ -28,7 +28,7 @@ describe('parsePinnedRepositories', () => {
       'sample-web-app',
       'sample-without-description',
       'sample-with-a-rather-long-repository-name-for-wrapping',
-      'sample-docs',
+      'go-s3-upload-api',
     ])
   })
 
@@ -116,8 +116,12 @@ describe('toProjectCards', () => {
         solution: { pt: 'Solução.', en: 'Solution.' },
       },
       highlight: { value: '400 ms', label: { pt: 'rótulo', en: 'label' } },
+      links: [
+        { kind: 'openapi', url: 'https://example.com/openapi.yaml' },
+        { kind: 'run', url: 'https://example.com/readme' },
+      ],
     },
-    'sample-docs': {
+    'go-s3-upload-api': {
       description: { pt: 'Só descrição.', en: 'Description only.' },
     },
   }
@@ -137,13 +141,22 @@ describe('toProjectCards', () => {
     })
   })
 
+  it.each(['pt', 'en'] as const)('%s: keeps the links in order', (lang) => {
+    const [card] = toProjectCards(repositories(), extras, lang)
+    expect(card!.links).toEqual([
+      { kind: 'openapi', url: 'https://example.com/openapi.yaml' },
+      { kind: 'run', url: 'https://example.com/readme' },
+    ])
+  })
+
   it('leaves out the parts an entry does not have', () => {
     const docs = toProjectCards(repositories(), extras, 'en').at(-1)
     expect(docs).toMatchObject({
-      name: 'sample-docs',
+      name: 'go-s3-upload-api',
       description: 'Description only.',
       problemSolution: null,
       highlight: null,
+      links: [],
     })
   })
 
@@ -159,6 +172,7 @@ describe('toProjectCards', () => {
         ...byName('sample-web-app'),
         problemSolution: null,
         highlight: null,
+        links: [],
       })
       expect(noDescription!.description).toBeNull()
     },

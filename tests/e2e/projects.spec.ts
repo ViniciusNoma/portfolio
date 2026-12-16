@@ -5,6 +5,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 
 import en from '../../src/app/[lang]/dictionaries/en.json' with { type: 'json' }
 import pt from '../../src/app/[lang]/dictionaries/pt.json' with { type: 'json' }
+import { projectExtras } from '../../src/content/projects'
 import { e2eGithubToken } from '../support/github-mock'
 import fixture from '../support/github-pinned.json' with { type: 'json' }
 
@@ -148,12 +149,51 @@ for (const lang of ['pt', 'en'] as const) {
       expect((await box(link)).y).toBeGreaterThan(last.y + last.height)
     })
 
+    test('the Go API card shows its own text and inspection links', async ({
+      page,
+    }) => {
+      const name = 'go-s3-upload-api'
+      const extra = projectExtras[name]!
+      await page.goto(`/${lang}`)
+      const go = card(page, name)
+      await expect(go).toContainText(extra.description[lang])
+      await expect(go).not.toContainText('GitHub description')
+      await expect(go).toContainText(extra.problemSolution!.problem[lang])
+      await expect(go).toContainText(extra.problemSolution!.solution[lang])
+
+      const links = go
+        .getByRole('list', { name: dict.projects.inspect })
+        .getByRole('link')
+      await expect(links).toHaveCount(extra.links!.length)
+      for (const [index, { kind, url }] of extra.links!.entries()) {
+        const link = links.nth(index)
+        // The name makes sense in a list of links, away from the card.
+        await expect(link).toHaveAccessibleName(
+          `${dict.projects.links[kind]} ${name}`,
+        )
+        await expect(link).toHaveAttribute('href', url)
+        await expect(link).toHaveAttribute('target', '_blank')
+      }
+
+      // Keyboard: Tab goes through the links in order, each with a visible outline.
+      await links.first().focus()
+      for (let index = 0; index < extra.links!.length; index++) {
+        if (index > 0) await page.keyboard.press('Tab')
+        await expect(links.nth(index)).toBeFocused()
+        await expect(links.nth(index)).toHaveCSS('outline-style', 'solid')
+        await expect(links.nth(index)).toHaveCSS('outline-width', '2px')
+      }
+      await expect(
+        card(page, 'sample-go-api').locator('[data-project-links]'),
+      ).toHaveCount(0)
+    })
+
     test('without an entry in projects.ts, cards use the GitHub description', async ({
       page,
     }) => {
       await page.goto(`/${lang}`)
       for (const repo of repos) {
-        if (!repo.description) continue
+        if (!repo.description || repo.name in projectExtras) continue
         await expect(card(page, repo.name)).toContainText(repo.description)
       }
     })
