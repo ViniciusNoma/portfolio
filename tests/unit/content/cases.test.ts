@@ -65,5 +65,6 @@ it('the site cases are in the order of the home page', () => {
   expect(cases.map((study) => study.slug)).toEqual([
     'latam-payment-rails',
     'webhook-idempotency',
+    'certificate-issuing',
   ])
 })
