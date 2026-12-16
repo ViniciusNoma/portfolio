@@ -69,10 +69,9 @@
   },
   "about": {
     "intro": [
-      "Backend-focused full stack engineer with 6+ years of experience. I currently build microservices for a cross-border payments platform (PayFac) that operates in 6 Latin American countries.",
-      "On the frontend, I work with React, Next.js, and Nuxt, focusing on performance (SSR, SEO) and design systems.",
-      "I use AI tools every day (Claude Code, Cursor, GitHub Copilot) to write and refactor code, review pull requests, and investigate incidents, and I review and test every change before it goes into a PR. On GitHub, I maintain a Go side project: a file upload API for S3 built with Clean Architecture, TDD, and contract tests using Testcontainers.",
-      "Based in Brazil (GMT-3) and working remotely since 2023. I speak English (C1), Portuguese (native), and Japanese (fluent, JLPT N1). I'm open to full-time remote roles in full stack or backend engineering, especially in payments and fintech, as a contractor or through an employer of record (EOR). Feel free to reach out."
+      "Backend-focused full stack engineer with 6+ years of experience. I currently build microservices for a cross-border payments platform (PayFac) that operates in 6 Latin American countries. On the frontend, I work with React, Next.js, and Nuxt, focusing on performance and design systems.",
+      "I use AI tools every day (Claude Code, Cursor, and GitHub Copilot), and I review and test every change before it goes into a PR.",
+      "I'm open to full-time remote roles in backend or full stack engineering, especially in payments and fintech, as a contractor or through an employer of record (EOR)."
     ],
     "location": "Maringá, PR, Brazil (GMT-3) · remote since 2023",
     "photoAlt": "Photo of Vinicius Noma",

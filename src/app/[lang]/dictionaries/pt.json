@@ -69,10 +69,9 @@
   },
   "about": {
     "intro": [
-      "Engenheiro de software full stack com mais de 6 anos de experiência e foco em backend. Hoje construo microsserviços para uma plataforma de pagamentos cross-border (PayFac) presente em 6 países da América Latina.",
-      "No frontend, trabalho com React, Next.js e Nuxt, com foco em performance (SSR, SEO) e design systems.",
-      "Uso ferramentas de IA no dia a dia (Claude Code, Cursor, GitHub Copilot) para gerar e refatorar código, revisar PRs e investigar incidentes; toda mudança passa por revisão e testes antes de virar PR. No GitHub, mantenho um projeto pessoal em Go: uma API de upload para S3 com Clean Architecture, TDD e testes de contrato com Testcontainers.",
-      "Falo português (nativo), japonês (fluente, JLPT N1) e inglês (C1). Busco vagas remotas de engenharia full stack ou backend, especialmente em pagamentos e fintechs. Fique à vontade para entrar em contato."
+      "Engenheiro de software full stack com mais de 6 anos de experiência e foco em backend. Hoje construo microsserviços para uma plataforma de pagamentos cross-border (PayFac) presente em 6 países da América Latina. No frontend, trabalho com React, Next.js e Nuxt, com foco em performance e design systems.",
+      "Uso ferramentas de IA no dia a dia (Claude Code, Cursor e GitHub Copilot), e toda mudança passa por revisão e testes antes de virar PR.",
+      "Busco vagas remotas de engenharia backend ou full stack, especialmente em pagamentos e fintechs."
     ],
     "location": "Maringá, PR, Brasil (GMT-3) · remoto desde 2023",
     "photoAlt": "Foto de Vinicius Noma",
