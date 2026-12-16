@@ -2,8 +2,14 @@ import { Fragment, type CSSProperties } from 'react'
 
 import type { Dictionary } from '@/app/[lang]/dictionaries'
 import { ChevronDownIcon } from '@/components/ui/icons'
-import { stacks, type Stack, type StackLevel } from '@/content/stacks'
+import {
+  stacks,
+  usedBeforePreview,
+  type Stack,
+  type StackLevel,
+} from '@/content/stacks'
 
+import { formatPreview } from './format-preview'
 import { groupStacks } from './group-stacks'
 import { icons } from './icons'
 
@@ -31,6 +37,14 @@ export function Stacks({ dict }: { dict: Dictionary }) {
           <h3 className="shrink-0 text-lg font-semibold">
             {dict.stacks.usedBefore}
           </h3>
+          {/* Open, the rows below say the same. */}
+          <span className="text-text-muted group-open/used-before:hidden">
+            {formatPreview(
+              usedBeforePreview,
+              stacks.filter((stack) => stack.level === 'usedBefore').length,
+              dict.stacks.usedBeforePreview,
+            )}
+          </span>
           <ChevronDownIcon className="size-4 shrink-0 text-text-muted group-open/used-before:rotate-180 motion-safe:transition-transform motion-safe:duration-150" />
         </summary>
         <StackRows level="usedBefore" dict={dict} className="text-text-muted" />

@@ -137,6 +137,7 @@
   "stacks": {
     "daily": "Daily",
     "usedBefore": "Used before",
+    "usedBeforePreview": "{names} and {count} more",
     "categories": {
       "backend": "Backend",
       "frontend": "Frontend",

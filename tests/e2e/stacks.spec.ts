@@ -63,12 +63,23 @@ for (const lang of ['pt', 'en'] as const) {
         stacksSection.getByRole('heading', { level: 2, name: dict.nav.stacks }),
       ).toBeVisible()
       await expect(usedBefore(page)).not.toHaveAttribute('open')
-      await expect(summary(page)).toHaveText(dict.stacks.usedBefore)
+      await expect(
+        summary(page).getByText(dict.stacks.usedBefore, { exact: true }),
+      ).toBeVisible()
+      // The closed line names a few stacks; open, the rows already do.
+      const preview = summary(page).getByText(
+        { pt: 'AWS, Kafka, Go e mais 19', en: 'AWS, Kafka, Go and 19 more' }[
+          lang
+        ],
+      )
+      await expect(preview).toBeVisible()
       for (const stack of stacks) {
         await expect(item(page, stack.name)).toBeVisible({
           visible: stack.level === 'daily',
         })
       }
+      await openUsedBefore(page)
+      await expect(preview).toBeHidden()
     })
 
     test('lists the stacks of each level by category', async ({ page }) => {

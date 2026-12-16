@@ -143,6 +143,7 @@
   "stacks": {
     "daily": "Dia a dia",
     "usedBefore": "Já usei",
+    "usedBeforePreview": "{names} e mais {count}",
     "categories": {
       "backend": "Backend",
       "frontend": "Frontend",
