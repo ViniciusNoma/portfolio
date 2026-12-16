@@ -1,20 +1,23 @@
 import { Fragment, type CSSProperties } from 'react'
 
 import type { Dictionary } from '@/app/[lang]/dictionaries'
-import { stacks, type Stack, type StackLevel } from '@/content/stacks'
+import { ChevronDownIcon } from '@/components/ui/icons'
+import {
+  stacks,
+  usedBeforePreview,
+  type Stack,
+  type StackLevel,
+} from '@/content/stacks'
 
+import { formatPreview } from './format-preview'
 import { groupStacks } from './group-stacks'
 import { icons } from './icons'
 
 /**
- * Daily and Used before differ by more than colour (WCAG 1.4.1): Used before comes after a
- * divider, and each group is a list named after its level.
+ * Daily is always visible; Used before costs one line until opened. The disclosure is a native
+ * `<details>`, so it works without JavaScript. The levels differ by more than colour
+ * (WCAG 1.4.1): each one has its own heading, and its lists are named after it.
  */
-const levelStyle: Record<StackLevel, string> = {
-  daily: 'text-text',
-  usedBefore: 'border-l border-border-input pl-4 text-text-muted',
-}
-
 export function Stacks({ dict }: { dict: Dictionary }) {
   return (
     <section
@@ -26,47 +29,58 @@ export function Stacks({ dict }: { dict: Dictionary }) {
         {dict.nav.stacks}
       </h2>
 
-      <ul
-        data-stacks-legend
-        aria-label={dict.stacks.legend}
-        className="mt-6 flex flex-wrap gap-y-2 text-sm"
-      >
-        {(['daily', 'usedBefore'] as const).map((level) => (
-          <li key={level} className={`pr-4 ${levelStyle[level]}`}>
-            {dict.stacks[level]}
-          </li>
-        ))}
-      </ul>
+      <h3 className="mt-6 mb-4 text-lg font-semibold">{dict.stacks.daily}</h3>
+      <StackRows level="daily" dict={dict} className="text-text" />
 
-      <div className="mt-8">
-        {groupStacks(stacks).map(({ category, groups }) => (
-          <div
-            key={category}
-            data-stacks-category={category}
-            className="grid gap-3 border-t border-border py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6"
-          >
-            <h3 className="font-semibold">
-              {dict.stacks.categories[category]}
-            </h3>
-            <div className="flex flex-wrap gap-y-3">
-              {groups.map(({ level, stacks }) => (
-                <ul
-                  key={level}
-                  data-stacks-level={level}
-                  aria-label={dict.stacks[level]}
-                  className={`flex flex-wrap gap-x-5 gap-y-3 pr-5 ${levelStyle[level]}`}
-                >
-                  {stacks.map((stack) => (
-                    <StackItem key={stack.name} stack={stack} dict={dict} />
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <details className="group/used-before border-t border-border">
+        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md py-3 text-sm [&::-webkit-details-marker]:hidden">
+          <h3 className="shrink-0 text-lg font-semibold">
+            {dict.stacks.usedBefore}
+          </h3>
+          {/* Open, the rows below say the same. */}
+          <span className="text-text-muted group-open/used-before:hidden">
+            {formatPreview(
+              usedBeforePreview,
+              stacks.filter((stack) => stack.level === 'usedBefore').length,
+              dict.stacks.usedBeforePreview,
+            )}
+          </span>
+          <ChevronDownIcon className="size-4 shrink-0 text-text-muted group-open/used-before:rotate-180 motion-safe:transition-transform motion-safe:duration-150" />
+        </summary>
+        <StackRows level="usedBefore" dict={dict} className="text-text-muted" />
+      </details>
     </section>
   )
+}
+
+/** One row per category that has stacks in this level. */
+function StackRows({
+  level,
+  dict,
+  className,
+}: {
+  level: StackLevel
+  dict: Dictionary
+  className: string
+}) {
+  return groupStacks(stacks, level).map(({ category, stacks }) => (
+    <div
+      key={category}
+      data-stacks-category={category}
+      className="grid gap-3 border-t border-border py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6 md:py-3"
+    >
+      <h4 className="font-medium">{dict.stacks.categories[category]}</h4>
+      <ul
+        data-stacks-level={level}
+        aria-label={dict.stacks[level]}
+        className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${className}`}
+      >
+        {stacks.map((stack) => (
+          <StackItem key={stack.name} stack={stack} dict={dict} />
+        ))}
+      </ul>
+    </div>
+  ))
 }
 
 function StackItem({ stack, dict }: { stack: Stack; dict: Dictionary }) {
