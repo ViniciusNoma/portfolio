@@ -51,7 +51,7 @@ function StackRows({
     <div
       key={category}
       data-stacks-category={category}
-      className="grid gap-3 border-t border-border py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6"
+      className="grid gap-3 border-t border-border py-5 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-6 md:py-3"
     >
       <h4 className="font-semibold">{dict.stacks.categories[category]}</h4>
       <ul
