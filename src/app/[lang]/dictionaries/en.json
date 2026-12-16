@@ -86,15 +86,21 @@
     "skillsLabel": "Technologies",
     "jobs": {
       "zro": {
-        "summary": [
-          "At Z.ro Global Payments, I work with Node.js, NestJS, TypeScript, NATS, PostgreSQL, and Redis in an event-driven architecture. I built the foundation of the bank transfer service, created the fee engine, implemented idempotency for webhooks and payments, integrated Monnet and Paysafe, and extended the Dock and NextPay integrations. I also built a white-label embeddable checkout in Nuxt.js, now used by around 20 clients.",
-          "Security is a big part of my work. For the platform's PCI DSS certification, I masked card data and credentials in logs and added a CI check that blocks hardcoded credentials. For card tokenization, I encrypted card data in transit between services."
+        "bullets": [
+          "Built the foundation of the bank transfer service in Node.js, NestJS, and TypeScript, in an event-driven architecture with NATS, PostgreSQL, and Redis.",
+          "Integrated new payment providers, extended existing integrations, and created the fee engine.",
+          "Implemented idempotency for webhooks and payments to prevent duplicate processing.",
+          "Built a white-label embeddable checkout in Nuxt, now used by around 20 clients on their own websites.",
+          "For the PCI DSS certification, masked card data and credentials in logs and added a CI check that blocks hardcoded credentials. For card tokenization, encrypted card data in transit between services.",
+          "Onboard new developers, review pull requests daily, and mentor teammates."
         ],
         "skills": ["NestJS", "Payment Systems", "NATS", "PostgreSQL", "PCI DSS"]
       },
       "startse": {
-        "summary": [
-          "At StartSe, I worked end to end on education products: I cut course completion certificate generation from over 20 s to 400 ms, shipped AI to production (a RAG support chatbot reduced tickets by 73%), and worked with Kafka and SQS messaging."
+        "bullets": [
+          "Rebuilt course completion certificate generation on a serverless AWS architecture.",
+          "Shipped AI to production: a RAG chatbot that answers support questions.",
+          "Worked with Kafka and SQS messaging."
         ],
         "highlights": [
           {
@@ -115,18 +121,12 @@
         ]
       },
       "unect": {
-        "summary": [
-          "Student-run software consultancy (junior enterprise) at UTFPR.",
-          "Built a fan registration system for stadium access: a React.js web dashboard, a React Native (Expo) mobile app, and a Node.js/Express backend with MongoDB, with the UI designed in Figma, unit tests, and CI/CD on GitHub.",
-          "Built an online museum for an African heritage collection in WordPress (PHP), with an admin panel for curators to manage photos, captions, and display order."
+        "description": "Student-run software consultancy (junior enterprise) at UTFPR.",
+        "bullets": [
+          "Built a fan registration system for stadium access: a React web dashboard, a React Native (Expo) mobile app, and a Node.js/Express backend with MongoDB.",
+          "Built an online museum for an African heritage collection in WordPress (PHP), with an admin panel for curators to manage the pieces."
         ],
-        "skills": [
-          "React.js",
-          "React Native",
-          "Node.js",
-          "MongoDB",
-          "WordPress"
-        ]
+        "skills": ["React", "React Native", "Node.js", "MongoDB", "WordPress"]
       }
     },
     "education": "Education",

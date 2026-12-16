@@ -113,7 +113,7 @@ for (const lang of ['pt', 'en'] as const) {
       ).toEqual([])
     })
 
-    test('each job shows its period, role, text and technologies', async ({
+    test('each job shows its period, role, bullets and technologies', async ({
       page,
     }) => {
       await page.goto(`/${lang}`)
@@ -136,9 +136,12 @@ for (const lang of ['pt', 'en'] as const) {
         await expect(
           entry.getByText('Full Stack Software Engineer', { exact: true }),
         ).toHaveAttribute('lang', 'en')
-        for (const paragraph of texts.summary) {
+        await expect(entry.locator('[data-about-bullets] > li')).toHaveText(
+          texts.bullets,
+        )
+        if ('description' in texts) {
           await expect(
-            entry.getByText(paragraph, { exact: true }),
+            entry.getByText(texts.description, { exact: true }),
           ).toBeVisible()
         }
         await expect(

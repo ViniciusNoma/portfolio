@@ -86,9 +86,13 @@
     "skillsLabel": "Tecnologias",
     "jobs": {
       "zro": {
-        "summary": [
-          "Na Z.ro Global Payments, trabalho com Node.js, NestJS, TypeScript, NATS, PostgreSQL e Redis numa arquitetura orientada a eventos. Construí a base do serviço de transferência bancária, criei o motor de tarifas, implementei idempotência para webhooks e pagamentos, integrei a Monnet e a Paysafe e evoluí as integrações com a Dock e a NextPay. Também construí em Nuxt.js um checkout white label que o cliente incorpora no próprio site, hoje usado por cerca de 20 clientes.",
-          "Segurança é parte importante do meu trabalho. Na certificação PCI DSS da plataforma, mascarei dados de cartão e credenciais nos logs e criei uma verificação no CI que bloqueia credenciais expostas no código. Na tokenização de cartões, criptografei os dados do cartão no tráfego entre os serviços."
+        "bullets": [
+          "Construí a base do serviço de transferência bancária em Node.js, NestJS e TypeScript, numa arquitetura orientada a eventos com NATS, PostgreSQL e Redis.",
+          "Integrei novos provedores de pagamento, evoluí integrações existentes e criei o motor de tarifas.",
+          "Implementei idempotência em webhooks e pagamentos para evitar processamento duplicado.",
+          "Construí em Nuxt um checkout white label que o cliente incorpora no próprio site, hoje usado por cerca de 20 clientes.",
+          "Na certificação PCI DSS, mascarei dados de cartão e credenciais nos logs e criei uma verificação no CI que bloqueia credenciais expostas no código. Na tokenização de cartões, criptografei os dados no tráfego entre os serviços.",
+          "Conduzo o onboarding de novos desenvolvedores, faço code review diário e dou mentoria técnica ao time."
         ],
         "skills": [
           "NestJS",
@@ -99,8 +103,10 @@
         ]
       },
       "startse": {
-        "summary": [
-          "Na StartSe, atuei de ponta a ponta em produtos de educação: reduzi a emissão de certificados de conclusão de curso de mais de 20 s para 400 ms, coloquei IA em produção (um chatbot com RAG reduziu os tickets de suporte em 73%) e trabalhei com mensageria em Kafka e SQS."
+        "bullets": [
+          "Reestruturei a emissão de certificados de conclusão de curso numa arquitetura serverless na AWS.",
+          "Coloquei IA em produção: um chatbot com RAG que responde às dúvidas do suporte.",
+          "Trabalhei com mensageria em Kafka e SQS."
         ],
         "highlights": [
           {
@@ -121,18 +127,12 @@
         ]
       },
       "unect": {
-        "summary": [
-          "Empresa júnior de TI da UTFPR.",
-          "Desenvolvi um sistema de credenciamento de torcedores para estádio: painel web em React.js, app mobile em React Native (Expo) e backend em Node.js/Express com MongoDB, com interface desenhada no Figma, testes unitários e CI/CD no GitHub.",
-          "Desenvolvi um museu online para um acervo de origem africana em WordPress (PHP), com um painel para os responsáveis gerenciarem as fotos, as legendas e a ordem das peças."
+        "description": "Empresa júnior de TI da UTFPR.",
+        "bullets": [
+          "Desenvolvi um sistema de credenciamento de torcedores para estádio: painel web em React, app mobile em React Native (Expo) e backend em Node.js/Express com MongoDB.",
+          "Desenvolvi um museu online para um acervo de origem africana em WordPress (PHP), com um painel para os responsáveis gerenciarem as peças."
         ],
-        "skills": [
-          "React.js",
-          "React Native",
-          "Node.js",
-          "MongoDB",
-          "WordPress"
-        ]
+        "skills": ["React", "React Native", "Node.js", "MongoDB", "WordPress"]
       }
     },
     "education": "Formação",

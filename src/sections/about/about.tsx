@@ -136,11 +136,17 @@ function JobEntry({
           {/* The role stays in English on both pages, as in the hero. */}
           <span lang="en">{job.role}</span> · {job.company}
         </h4>
-        <div className="mt-3 max-w-[70ch] space-y-3 leading-7 text-text-muted">
-          {texts.summary.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+        {'description' in texts && (
+          <p className="mt-1 text-sm text-text-muted">{texts.description}</p>
+        )}
+        <ul
+          data-about-bullets
+          className="mt-3 max-w-[70ch] list-disc space-y-1.5 pl-5 leading-6 text-text-muted marker:text-accent"
+        >
+          {texts.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
           ))}
-        </div>
+        </ul>
         {'highlights' in texts && (
           <ul
             aria-label={about.highlightsLabel}
