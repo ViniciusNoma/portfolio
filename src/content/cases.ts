@@ -494,10 +494,12 @@ export const cases: readonly CaseStudy[] = [
       why: {
         pt: [
           'Sem medir, a reescrita partiria de um palpite e poderia levar o mesmo gargalo para o código novo. Com o monitoramento, ela partiu do que os dados mostravam.',
+          'O New Relic mostrou que o tempo se perdia em várias chamadas à API antiga, que calculava cada dado na hora, e o EXPLAIN ANALYZE confirmou consultas lentas no banco. A origem era a regra de conclusão, que ficava no frontend: para decidir se o aluno podia emitir o certificado, a tela precisava buscar presença, notas e progresso separadamente. Levei a regra para um único endpoint, que lê esses dados já calculados.',
           'Com uma estratégia por tipo de curso, uma regra nova não mexe nas outras, e cada uma pode ser testada sozinha.',
         ],
         en: [
           'Without measuring, the rewrite would start from a guess and could carry the same bottleneck into the new code. With monitoring, it started from what the data showed.',
+          'New Relic showed that the time was lost in several calls to the legacy API, which computed each piece of data on the fly, and EXPLAIN ANALYZE confirmed slow database queries. The root cause was that the completion rules lived in the frontend: to decide whether a student could get the certificate, the page had to fetch attendance, grades and progress separately. I moved the rules to a single endpoint that reads this data precomputed.',
           'With one strategy per course type, a new rule does not touch the others, and each one can be tested on its own.',
         ],
       },
