@@ -4,7 +4,7 @@
  */
 export const allowedAboutNumbers = new Set([
   '1', // JLPT N1, English C1
-  '3', // S3, GMT-3
+  '3', // GMT-3
   '6', // 6+ years of experience; PayFac in 6 Latin American countries
   '20', // certificates from 20 s; ~20 checkout clients
   '73', // −73% support tickets

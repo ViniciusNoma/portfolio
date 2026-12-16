@@ -113,7 +113,7 @@ for (const lang of ['pt', 'en'] as const) {
       ).toEqual([])
     })
 
-    test('each job shows its period, role, text and technologies', async ({
+    test('each job shows its period, role, bullets and technologies', async ({
       page,
     }) => {
       await page.goto(`/${lang}`)
@@ -136,9 +136,12 @@ for (const lang of ['pt', 'en'] as const) {
         await expect(
           entry.getByText('Full Stack Software Engineer', { exact: true }),
         ).toHaveAttribute('lang', 'en')
-        for (const paragraph of texts.summary) {
+        await expect(entry.locator('[data-about-bullets] > li')).toHaveText(
+          texts.bullets,
+        )
+        if ('description' in texts) {
           await expect(
-            entry.getByText(paragraph, { exact: true }),
+            entry.getByText(texts.description, { exact: true }),
           ).toBeVisible()
         }
         await expect(
@@ -150,6 +153,20 @@ for (const lang of ['pt', 'en'] as const) {
       await expect(
         section.locator('[data-about-job="zro"] time'),
       ).toHaveAttribute('datetime', '2025-07')
+    })
+
+    test('lists the languages and their levels', async ({ page }) => {
+      await page.goto(`/${lang}`)
+      const languages = about(page).locator('[data-about-languages]')
+      await expect(
+        languages.getByRole('heading', {
+          level: 3,
+          name: dict.about.languages,
+        }),
+      ).toBeVisible()
+      await expect(languages.getByRole('listitem')).toHaveText(
+        dict.about.languageLevels.map(({ name, level }) => `${name} ${level}`),
+      )
     })
 
     test('shows education and certifications', async ({ page }) => {

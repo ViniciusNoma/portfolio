@@ -69,10 +69,9 @@
   },
   "about": {
     "intro": [
-      "Backend-focused full stack engineer with 6+ years of experience. I currently build microservices for a cross-border payments platform (PayFac) that operates in 6 Latin American countries.",
-      "On the frontend, I work with React, Next.js, and Nuxt, focusing on performance (SSR, SEO) and design systems.",
-      "I use AI tools every day (Claude Code, Cursor, GitHub Copilot) to write and refactor code, review pull requests, and investigate incidents, and I review and test every change before it goes into a PR. On GitHub, I maintain a Go side project: a file upload API for S3 built with Clean Architecture, TDD, and contract tests using Testcontainers.",
-      "Based in Brazil (GMT-3) and working remotely since 2023. I speak English (C1), Portuguese (native), and Japanese (fluent, JLPT N1). I'm open to full-time remote roles in full stack or backend engineering, especially in payments and fintech, as a contractor or through an employer of record (EOR). Feel free to reach out."
+      "Backend-focused full stack engineer with 6+ years of experience. I currently build microservices for a cross-border payments platform (PayFac) that operates in 6 Latin American countries. On the frontend, I work with React, Next.js, and Nuxt, focusing on performance and design systems.",
+      "I use AI tools every day (Claude Code, Cursor, and GitHub Copilot), and I review and test every change before it goes into a PR.",
+      "I'm open to full-time remote roles in backend or full stack engineering, especially in payments and fintech, as a contractor or through an employer of record (EOR)."
     ],
     "location": "Maringá, PR, Brazil (GMT-3) · remote since 2023",
     "photoAlt": "Photo of Vinicius Noma",
@@ -86,15 +85,21 @@
     "skillsLabel": "Technologies",
     "jobs": {
       "zro": {
-        "summary": [
-          "At Z.ro Global Payments, I work with Node.js, NestJS, TypeScript, NATS, PostgreSQL, and Redis in an event-driven architecture. I built the foundation of the bank transfer service, created the fee engine, implemented idempotency for webhooks and payments, integrated Monnet and Paysafe, and extended the Dock and NextPay integrations. I also built a white-label embeddable checkout in Nuxt.js, now used by around 20 clients.",
-          "Security is a big part of my work. For the platform's PCI DSS certification, I masked card data and credentials in logs and added a CI check that blocks hardcoded credentials. For card tokenization, I encrypted card data in transit between services."
+        "bullets": [
+          "Built the foundation of the event-driven bank transfer service in Node.js, NestJS, and TypeScript, with NATS, PostgreSQL, and Redis.",
+          "Integrated new payment providers, extended existing integrations, and created the fee engine.",
+          "Implemented idempotency for webhooks and payments.",
+          "Built a white-label checkout in Nuxt that around 20 clients use on their own websites.",
+          "For the PCI DSS certification, masked card data and credentials in logs and added a CI check that blocks hardcoded credentials. For card tokenization, encrypted the data between services.",
+          "Onboard new developers, review pull requests daily, and mentor teammates."
         ],
         "skills": ["NestJS", "Payment Systems", "NATS", "PostgreSQL", "PCI DSS"]
       },
       "startse": {
-        "summary": [
-          "At StartSe, I worked end to end on education products: I cut course completion certificate generation from over 20 s to 400 ms, shipped AI to production (a RAG support chatbot reduced tickets by 73%), and worked with Kafka and SQS messaging."
+        "bullets": [
+          "Rebuilt course completion certificate generation on a serverless AWS architecture.",
+          "Shipped AI to production: a RAG chatbot that answers support questions.",
+          "Worked with Kafka and SQS messaging."
         ],
         "highlights": [
           {
@@ -115,20 +120,29 @@
         ]
       },
       "unect": {
-        "summary": [
-          "Student-run software consultancy (junior enterprise) at UTFPR.",
-          "Built a fan registration system for stadium access: a React.js web dashboard, a React Native (Expo) mobile app, and a Node.js/Express backend with MongoDB, with the UI designed in Figma, unit tests, and CI/CD on GitHub.",
-          "Built an online museum for an African heritage collection in WordPress (PHP), with an admin panel for curators to manage photos, captions, and display order."
+        "description": "Student-run software consultancy (junior enterprise) at UTFPR.",
+        "bullets": [
+          "Built a fan registration system for stadium access, with a web dashboard, a mobile app, and a backend.",
+          "Built an online museum for an African heritage collection, with an admin panel to manage the pieces."
         ],
-        "skills": [
-          "React.js",
-          "React Native",
-          "Node.js",
-          "MongoDB",
-          "WordPress"
-        ]
+        "skills": ["React", "React Native", "Node.js", "MongoDB", "WordPress"]
       }
     },
+    "languages": "Languages",
+    "languageLevels": [
+      {
+        "name": "English",
+        "level": "advanced (C1)"
+      },
+      {
+        "name": "Portuguese",
+        "level": "native"
+      },
+      {
+        "name": "Japanese",
+        "level": "fluent (JLPT N1)"
+      }
+    ],
     "education": "Education",
     "degree": "Computer Engineering",
     "certifications": "Certifications",

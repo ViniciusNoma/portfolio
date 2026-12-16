@@ -44,11 +44,12 @@ describe('about texts', () => {
     },
   )
 
-  it('has the same paragraphs in both languages', async () => {
+  it('has the same paragraphs, languages and bullets in both languages', async () => {
     const [pt, en] = await Promise.all(locales.map(getDictionary))
     const shape = ({ about }: Awaited<ReturnType<typeof getDictionary>>) => [
       about.intro.length,
-      ...Object.values(about.jobs).map((job) => job.summary.length),
+      about.languageLevels.length,
+      ...Object.values(about.jobs).map((job) => job.bullets.length),
     ]
     expect(shape(pt!)).toEqual(shape(en!))
   })
