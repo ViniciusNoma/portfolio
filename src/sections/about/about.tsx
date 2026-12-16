@@ -30,7 +30,7 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
         DOM order is the mobile order. On desktop the main column spans all rows on the
         left; the last row is 1fr so the right column stays packed at the top.
       */}
-      <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:grid-rows-[auto_auto_1fr] lg:gap-x-16 lg:gap-y-10">
+      <div className="mt-8 grid gap-8 md:mt-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:grid-rows-[auto_auto_1fr] lg:gap-x-16 lg:gap-y-10">
         <div
           data-about-profile
           className="flex items-center gap-6 lg:col-start-2 lg:row-start-1 lg:flex-col lg:items-start"
@@ -60,21 +60,35 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           data-about-main
           className="lg:col-start-1 lg:row-span-3 lg:row-start-1"
         >
-          <div data-about-intro className="max-w-[70ch] space-y-5 leading-7">
+          <div data-about-intro className="max-w-[70ch] space-y-4 leading-7">
             {about.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
 
-          <h3 className={`${subheading} mt-14`}>{about.experience}</h3>
-          <ol data-about-timeline className="mt-6 space-y-12">
+          <h3 className={`${subheading} mt-10 md:mt-14`}>{about.experience}</h3>
+          <ol data-about-timeline className="mt-6 space-y-9 md:space-y-12">
             {jobs.map((job) => (
               <JobEntry key={job.id} job={job} dict={dict} lang={lang} />
             ))}
           </ol>
         </div>
 
-        <div data-about-education className="space-y-8 lg:col-start-2">
+        <div
+          data-about-education
+          className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:col-start-2 lg:grid-cols-1"
+        >
+          <div data-about-languages className="col-span-2 md:col-span-1">
+            <h3 className={subheading}>{about.languages}</h3>
+            <ul className="mt-4 space-y-1">
+              {about.languageLevels.map(({ name, level }) => (
+                <li key={name}>
+                  <span className="font-medium">{name}</span>{' '}
+                  <span className="text-sm text-text-muted">{level}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div>
             <h3 className={subheading}>{about.education}</h3>
             <p className="mt-4 font-medium">{about.degree}</p>
@@ -136,11 +150,17 @@ function JobEntry({
           {/* The role stays in English on both pages, as in the hero. */}
           <span lang="en">{job.role}</span> · {job.company}
         </h4>
-        <div className="mt-3 max-w-[70ch] space-y-3 leading-7 text-text-muted">
-          {texts.summary.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+        {'description' in texts && (
+          <p className="mt-1 text-sm text-text-muted">{texts.description}</p>
+        )}
+        <ul
+          data-about-bullets
+          className="mt-3 max-w-[70ch] list-disc space-y-1.5 pl-5 leading-6 text-text-muted marker:text-accent"
+        >
+          {texts.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
           ))}
-        </div>
+        </ul>
         {'highlights' in texts && (
           <ul
             aria-label={about.highlightsLabel}
