@@ -86,11 +86,11 @@
     "jobs": {
       "zro": {
         "bullets": [
-          "Construí a base do serviço de transferência bancária em Node.js, NestJS e TypeScript, numa arquitetura orientada a eventos com NATS, PostgreSQL e Redis.",
+          "Construí a base do serviço de transferência bancária em Node.js, NestJS e TypeScript, orientado a eventos (NATS), com PostgreSQL e Redis.",
           "Integrei novos provedores de pagamento, evoluí integrações existentes e criei o motor de tarifas.",
-          "Implementei idempotência em webhooks e pagamentos para evitar processamento duplicado.",
-          "Construí em Nuxt um checkout white label que o cliente incorpora no próprio site, hoje usado por cerca de 20 clientes.",
-          "Na certificação PCI DSS, mascarei dados de cartão e credenciais nos logs e criei uma verificação no CI que bloqueia credenciais expostas no código. Na tokenização de cartões, criptografei os dados no tráfego entre os serviços.",
+          "Implementei idempotência em webhooks e pagamentos.",
+          "Construí em Nuxt um checkout white label que cerca de 20 clientes usam no próprio site.",
+          "Para a certificação PCI DSS, mascarei dados de cartão e credenciais nos logs e criei uma verificação no CI que bloqueia credenciais expostas. Na tokenização de cartões, criptografei os dados entre os serviços.",
           "Conduzo o onboarding de novos desenvolvedores, faço code review diário e dou mentoria técnica ao time."
         ],
         "skills": [
@@ -128,8 +128,8 @@
       "unect": {
         "description": "Empresa júnior de TI da UTFPR.",
         "bullets": [
-          "Desenvolvi um sistema de credenciamento de torcedores para estádio: painel web em React, app mobile em React Native (Expo) e backend em Node.js/Express com MongoDB.",
-          "Desenvolvi um museu online para um acervo de origem africana em WordPress (PHP), com um painel para os responsáveis gerenciarem as peças."
+          "Desenvolvi um sistema de credenciamento de torcedores para estádio, com painel web, app mobile e backend.",
+          "Desenvolvi um museu online para um acervo de origem africana, com painel para gerenciar as peças."
         ],
         "skills": ["React", "React Native", "Node.js", "MongoDB", "WordPress"]
       }

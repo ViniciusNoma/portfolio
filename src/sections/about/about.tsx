@@ -30,7 +30,7 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
         DOM order is the mobile order. On desktop the main column spans all rows on the
         left; the last row is 1fr so the right column stays packed at the top.
       */}
-      <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:grid-rows-[auto_auto_1fr] lg:gap-x-16 lg:gap-y-10">
+      <div className="mt-8 grid gap-8 md:mt-10 md:gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:grid-rows-[auto_auto_1fr] lg:gap-x-16 lg:gap-y-10">
         <div
           data-about-profile
           className="flex items-center gap-6 lg:col-start-2 lg:row-start-1 lg:flex-col lg:items-start"
@@ -60,14 +60,14 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           data-about-main
           className="lg:col-start-1 lg:row-span-3 lg:row-start-1"
         >
-          <div data-about-intro className="max-w-[70ch] space-y-5 leading-7">
+          <div data-about-intro className="max-w-[70ch] space-y-4 leading-7">
             {about.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
 
-          <h3 className={`${subheading} mt-14`}>{about.experience}</h3>
-          <ol data-about-timeline className="mt-6 space-y-12">
+          <h3 className={`${subheading} mt-10 md:mt-14`}>{about.experience}</h3>
+          <ol data-about-timeline className="mt-6 space-y-9 md:space-y-12">
             {jobs.map((job) => (
               <JobEntry key={job.id} job={job} dict={dict} lang={lang} />
             ))}
@@ -76,9 +76,9 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
 
         <div
           data-about-education
-          className="grid gap-8 sm:grid-cols-3 lg:col-start-2 lg:grid-cols-1"
+          className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:col-start-2 lg:grid-cols-1"
         >
-          <div data-about-languages>
+          <div data-about-languages className="col-span-2 md:col-span-1">
             <h3 className={subheading}>{about.languages}</h3>
             <ul className="mt-4 space-y-1">
               {about.languageLevels.map(({ name, level }) => (

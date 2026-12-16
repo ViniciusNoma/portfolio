@@ -86,11 +86,11 @@
     "jobs": {
       "zro": {
         "bullets": [
-          "Built the foundation of the bank transfer service in Node.js, NestJS, and TypeScript, in an event-driven architecture with NATS, PostgreSQL, and Redis.",
+          "Built the foundation of the event-driven bank transfer service in Node.js, NestJS, and TypeScript, with NATS, PostgreSQL, and Redis.",
           "Integrated new payment providers, extended existing integrations, and created the fee engine.",
-          "Implemented idempotency for webhooks and payments to prevent duplicate processing.",
-          "Built a white-label embeddable checkout in Nuxt, now used by around 20 clients on their own websites.",
-          "For the PCI DSS certification, masked card data and credentials in logs and added a CI check that blocks hardcoded credentials. For card tokenization, encrypted card data in transit between services.",
+          "Implemented idempotency for webhooks and payments.",
+          "Built a white-label checkout in Nuxt that around 20 clients use on their own websites.",
+          "For the PCI DSS certification, masked card data and credentials in logs and added a CI check that blocks hardcoded credentials. For card tokenization, encrypted the data between services.",
           "Onboard new developers, review pull requests daily, and mentor teammates."
         ],
         "skills": ["NestJS", "Payment Systems", "NATS", "PostgreSQL", "PCI DSS"]
@@ -122,8 +122,8 @@
       "unect": {
         "description": "Student-run software consultancy (junior enterprise) at UTFPR.",
         "bullets": [
-          "Built a fan registration system for stadium access: a React web dashboard, a React Native (Expo) mobile app, and a Node.js/Express backend with MongoDB.",
-          "Built an online museum for an African heritage collection in WordPress (PHP), with an admin panel for curators to manage the pieces."
+          "Built a fan registration system for stadium access, with a web dashboard, a mobile app, and a backend.",
+          "Built an online museum for an African heritage collection, with an admin panel to manage the pieces."
         ],
         "skills": ["React", "React Native", "Node.js", "MongoDB", "WordPress"]
       }
