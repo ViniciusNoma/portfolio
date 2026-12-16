@@ -47,6 +47,19 @@ for (const colorScheme of ['light', 'dark'] as const) {
         })
       }
 
+      for (const width of [375, 1280]) {
+        test(`no axe violations at ${width}px with Used before open`, async ({
+          page,
+        }) => {
+          await page.setViewportSize({ width, height: 800 })
+          await page.goto(`/${lang}`)
+          const usedBefore = page.locator('#stacks details')
+          await usedBefore.locator('summary').click()
+          await expect(usedBefore).toHaveAttribute('open')
+          await expectNoViolations(page)
+        })
+      }
+
       test('no axe violations with the mobile menu open', async ({ page }) => {
         await page.setViewportSize({ width: 375, height: 800 })
         await page.goto(`/${lang}`)
