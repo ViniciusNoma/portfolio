@@ -10,7 +10,7 @@ export const lineClass = 'fill-none stroke-text-muted'
 export const titleClass = 'fill-text text-[12px] font-semibold'
 export const noteClass = 'fill-text-muted text-[11px]'
 
-type Direction = 'down' | 'up' | 'left'
+type Direction = 'down' | 'up' | 'left' | 'right'
 
 /** An arrowhead whose tip is at (x, y). */
 export function Head({
@@ -26,6 +26,7 @@ export function Head({
     down: `${x - 4},${y - 7} ${x + 4},${y - 7} ${x},${y}`,
     up: `${x - 4},${y + 7} ${x + 4},${y + 7} ${x},${y}`,
     left: `${x + 7},${y - 4} ${x + 7},${y + 4} ${x},${y}`,
+    right: `${x - 7},${y - 4} ${x - 7},${y + 4} ${x},${y}`,
   }[to]
   return <polygon points={points} className="fill-text-muted" />
 }
