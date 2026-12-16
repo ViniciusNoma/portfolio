@@ -58,7 +58,7 @@ export function CaseStudyArticle({
           </h2>
           {highlight && (
             <p className="mt-3 flex items-baseline gap-2">
-              <span className="text-3xl font-semibold text-accent">
+              <span className="text-3xl font-semibold whitespace-nowrap text-accent">
                 {highlight.value}
               </span>
               <span className="text-sm text-text-muted">

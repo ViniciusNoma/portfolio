@@ -33,7 +33,7 @@ export function CaseCard({
       <div data-case-result className="text-sm">
         {highlight && (
           <p className="flex items-baseline gap-2">
-            <span className="text-2xl font-semibold text-accent">
+            <span className="text-2xl font-semibold whitespace-nowrap text-accent">
               {highlight.value}
             </span>
             <span className="text-text-muted">{highlight.label[lang]}</span>

@@ -12,9 +12,12 @@ module.exports = {
     collect: {
       // The home pages and every case page (slugs from src/content/cases.ts).
       url: ['pt', 'en'].flatMap((lang) =>
-        ['', '/cases/latam-payment-rails'].map(
-          (path) => `${baseUrl}/${lang}${path}`,
-        ),
+        [
+          '',
+          '/cases/latam-payment-rails',
+          '/cases/webhook-idempotency',
+          '/cases/certificate-issuing',
+        ].map((path) => `${baseUrl}/${lang}${path}`),
       ),
       numberOfRuns: 3,
       settings: {

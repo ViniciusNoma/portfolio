@@ -6,6 +6,10 @@ import {
   LatamPaymentRailsDiagram,
   latamPaymentRailsDescription,
 } from './diagrams/latam-payment-rails'
+import {
+  WebhookIdempotencyDiagram,
+  webhookIdempotencyDescription,
+} from './diagrams/webhook-idempotency'
 import type { Localized } from './projects'
 
 /** Paragraphs of text in each language. */
@@ -168,6 +172,240 @@ export const cases: readonly CaseStudy[] = [
     diagram: {
       Svg: LatamPaymentRailsDiagram,
       description: latamPaymentRailsDescription,
+    },
+  },
+  {
+    slug: 'webhook-idempotency',
+    title: {
+      pt: 'Idempotência de webhooks: duas barreiras para não processar o mesmo pagamento duas vezes',
+      en: 'Webhook idempotency: two barriers against processing the same payment twice',
+    },
+    company: { pt: 'Z.ro Global Payments', en: 'Z.ro Global Payments' },
+    period: { pt: '2026', en: '2026' },
+    summary: {
+      pt: 'Uma notificação de pagamento pode chegar mais de uma vez, e até ao mesmo tempo. Projetei e implementei a deduplicação na aplicação, com duas barreiras independentes: uma contra o processamento simultâneo e outra no banco de dados.',
+      en: 'A payment notification can arrive more than once, even at the same time. I designed and built the deduplication in the application, with two independent barriers: one against concurrent processing and one in the database.',
+    },
+    result: {
+      text: {
+        pt: 'Uma notificação repetida é reconhecida e registrada como duplicada, em vez de ser processada de novo.',
+        en: 'A repeated notification is recognized and recorded as a duplicate instead of being processed again.',
+      },
+    },
+    stack: [
+      {
+        name: 'Node.js · NestJS',
+        role: {
+          pt: 'o serviço que recebe as notificações',
+          en: 'the service that receives the notifications',
+        },
+      },
+      {
+        name: 'Redis',
+        role: {
+          pt: 'a barreira contra o processamento simultâneo',
+          en: 'the barrier against concurrent processing',
+        },
+      },
+      {
+        name: 'PostgreSQL',
+        role: {
+          pt: 'a barreira que recusa o registro duplicado',
+          en: 'the barrier that rejects a duplicate record',
+        },
+      },
+    ],
+    constraint: {
+      pt: [
+        'Em pagamentos, o provedor avisa por webhook quando o status de uma transação muda. A mesma notificação pode chegar mais de uma vez, e as cópias podem chegar ao mesmo tempo.',
+        'Processar uma notificação duas vezes não podia mudar o resultado.',
+      ],
+      en: [
+        'In payments, the provider sends a webhook when the status of a transaction changes. The same notification can arrive more than once, and the copies can arrive at the same time.',
+        'Processing a notification twice could not change the result.',
+      ],
+    },
+    myPart: {
+      pt: [
+        'Projetei e implementei a deduplicação: a barreira contra o processamento simultâneo, a barreira no banco de dados e o registro da notificação repetida como duplicada.',
+        'Também escrevi os testes, incluindo o cenário de concorrência, em que cópias da mesma notificação chegam juntas.',
+      ],
+      en: [
+        'I designed and built the deduplication: the barrier against concurrent processing, the barrier in the database and the recording of a repeated notification as a duplicate.',
+        'I also wrote the tests, including the concurrency scenario, where copies of the same notification arrive together.',
+      ],
+    },
+    decision: {
+      options: {
+        pt: [
+          'Uma barreira só: impedir o processamento simultâneo ou recusar a duplicata no banco de dados.',
+          'Duas barreiras independentes, uma de cada tipo.',
+        ],
+        en: [
+          'A single barrier: either stop concurrent processing or reject the duplicate in the database.',
+          'Two independent barriers, one of each kind.',
+        ],
+      },
+      choice: {
+        pt: 'Garantir a idempotência na aplicação, com as duas barreiras.',
+        en: 'Guarantee idempotency in the application, with both barriers.',
+      },
+      why: {
+        pt: [
+          'Só verificar se a notificação já existe não basta: duas cópias que chegam juntas podem fazer a verificação antes que uma delas seja registrada. A primeira barreira deixa passar uma cópia por vez: a outra espera e, na sua vez, encontra a notificação já registrada.',
+          'Mas uma trava é temporária e, sozinha, não é uma garantia permanente. A regra no banco de dados é: ela recusa a duplicata mesmo que a primeira barreira falhe.',
+          'Só o banco também não seria o ideal: toda disputa entre cópias simultâneas viraria um conflito na hora de gravar. Com a primeira barreira, esse conflito é a exceção. O custo é ter mais uma peça no fluxo e tratar a recusa do banco como cópia já recebida, não como erro.',
+        ],
+        en: [
+          'Checking whether the notification already exists is not enough: two copies that arrive together can both check before either one is recorded. The first barrier lets one copy through at a time: the other waits and, on its turn, finds the notification already recorded.',
+          'But a lock is temporary and, on its own, not a permanent guarantee. The rule in the database is: it rejects the duplicate even if the first barrier fails.',
+          'The database alone would not be ideal either: every race between simultaneous copies would become a conflict at write time. With the first barrier, that conflict is the exception. The cost is one more piece in the flow, and having to treat the rejection from the database as a copy already received, not as an error.',
+        ],
+      },
+    },
+    outcome: {
+      pt: [
+        'Uma notificação repetida é reconhecida e registrada como duplicada, em vez de ser processada de novo.',
+      ],
+      en: [
+        'A repeated notification is recognized and recorded as a duplicate instead of being processed again.',
+      ],
+    },
+    diagram: {
+      Svg: WebhookIdempotencyDiagram,
+      description: webhookIdempotencyDescription,
+    },
+  },
+  {
+    slug: 'certificate-issuing',
+    title: {
+      pt: 'Emissão de certificados: observabilidade primeiro, reescrita depois',
+      en: 'Certificate issuing: observability first, then the rewrite',
+    },
+    company: { pt: 'StartSe', en: 'StartSe' },
+    period: { pt: '2023', en: '2023' },
+    summary: {
+      pt: 'Emitir um certificado de conclusão de curso levava mais de 20 s e causava cerca de 10 incidentes por semana. Coloquei monitoramento nos pontos críticos para encontrar o gargalo e só depois reescrevi o fluxo de emissão.',
+      en: 'Issuing a course completion certificate took over 20 s and caused about 10 incidents a week. I added monitoring at the critical points to find the bottleneck, and only then rewrote the issuing flow.',
+    },
+    result: {
+      text: {
+        pt: 'Os incidentes caíram de cerca de 10 para 1 por semana (−90%).',
+        en: 'Incidents fell from about 10 to 1 a week (−90%).',
+      },
+      highlight: {
+        value: '400 ms',
+        label: {
+          pt: 'por emissão, antes mais de 20\u00a0s',
+          en: 'per certificate, down from over 20\u00a0s',
+        },
+      },
+    },
+    stack: [
+      {
+        name: 'NestJS',
+        role: {
+          pt: 'o novo fluxo de emissão',
+          en: 'the new issuing flow',
+        },
+      },
+      {
+        name: 'AWS Lambda · S3',
+        role: {
+          pt: 'a base serverless do fluxo',
+          en: 'the serverless base of the flow',
+        },
+      },
+      {
+        name: 'Redis',
+        role: { pt: 'cache', en: 'cache' },
+      },
+      {
+        name: 'PostgreSQL',
+        role: {
+          pt: 'consultas analisadas com EXPLAIN ANALYZE',
+          en: 'queries analysed with EXPLAIN ANALYZE',
+        },
+      },
+      {
+        name: 'Next.js',
+        role: {
+          pt: 'a página, renderizada no servidor (SSR)',
+          en: 'the page, rendered on the server (SSR)',
+        },
+      },
+      {
+        name: 'New Relic',
+        role: {
+          pt: 'monitoramento dos pontos críticos',
+          en: 'monitoring of the critical points',
+        },
+      },
+      {
+        name: 'Vitest',
+        role: {
+          pt: 'testes das regras de emissão',
+          en: 'tests of the issuing rules',
+        },
+      },
+    ],
+    constraint: {
+      pt: [
+        'A emissão do certificado de conclusão de curso era um fluxo legado que levava mais de 20 s e causava cerca de 10 incidentes por semana, com erro HTTP 500.',
+        'As regras de conclusão variavam por tipo de curso.',
+      ],
+      en: [
+        'Issuing a course completion certificate was a legacy flow that took over 20 s and caused about 10 incidents a week, with HTTP 500 errors.',
+        'The completion rules varied by course type.',
+      ],
+    },
+    myPart: {
+      pt: [
+        'Coloquei monitoramento nos pontos críticos, analisei as consultas ao banco e reescrevi o fluxo de emissão em NestJS serverless, com cache e a página renderizada no servidor.',
+        'Refinei as regras de conclusão com os gestores e modelei cada tipo de curso com a sua própria estratégia (Factory e Strategy).',
+        'Também criei alertas no Slack e por e-mail, testes para as regras de emissão e mensagens de erro claras, que dizem ao aluno o que falta, como aulas e provas pendentes.',
+      ],
+      en: [
+        'I added monitoring at the critical points, analysed the database queries and rewrote the issuing flow in serverless NestJS, with a cache and the page rendered on the server.',
+        'I refined the completion rules with the managers and modelled each course type with its own strategy (Factory and Strategy).',
+        'I also set up alerts on Slack and by email, tests for the issuing rules and clear error messages that tell students what is missing, such as pending lessons and exams.',
+      ],
+    },
+    decision: {
+      options: {
+        pt: [
+          'Reescrever o fluxo legado direto.',
+          'Colocar observabilidade primeiro, encontrar o gargalo e só depois reescrever.',
+        ],
+        en: [
+          'Rewrite the legacy flow straight away.',
+          'Add observability first, find the bottleneck and only then rewrite.',
+        ],
+      },
+      choice: {
+        pt: 'Observabilidade primeiro, reescrita depois.',
+        en: 'Observability first, then the rewrite.',
+      },
+      why: {
+        pt: [
+          'Sem medir, a reescrita partiria de um palpite e poderia levar o mesmo gargalo para o código novo. Com o monitoramento, ela partiu do que os dados mostravam.',
+          'Com uma estratégia por tipo de curso, uma regra nova não mexe nas outras, e cada uma pode ser testada sozinha.',
+        ],
+        en: [
+          'Without measuring, the rewrite would start from a guess and could carry the same bottleneck into the new code. With monitoring, it started from what the data showed.',
+          'With one strategy per course type, a new rule does not touch the others, and each one can be tested on its own.',
+        ],
+      },
+    },
+    outcome: {
+      pt: [
+        'A emissão passou de mais de 20 s para 400 ms, e os incidentes caíram de cerca de 10 para 1 por semana (−90%).',
+        'Os números foram acompanhados em produção por pelo menos um trimestre.',
+      ],
+      en: [
+        'Issuing went from over 20 s to 400 ms, and incidents fell from about 10 to 1 a week (−90%).',
+        'The numbers were tracked in production for at least one quarter.',
+      ],
     },
   },
 ]

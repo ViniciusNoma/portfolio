@@ -60,6 +60,11 @@ it('the fixture has at least two cases, so "next case" is covered', () => {
   expect(fixtureCases.length).toBeGreaterThanOrEqual(2)
 })
 
-it('the LATAM payment rails case comes first (issue #40)', () => {
-  expect(cases[0]?.slug).toBe('latam-payment-rails')
+// The order of the spec (issue #31).
+it('the site cases are in the order of the home page', () => {
+  expect(cases.map((study) => study.slug)).toEqual([
+    'latam-payment-rails',
+    'webhook-idempotency',
+    'certificate-issuing',
+  ])
 })
