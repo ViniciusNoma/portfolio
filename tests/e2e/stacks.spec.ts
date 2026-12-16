@@ -125,7 +125,7 @@ test.describe('Used before with the keyboard', () => {
         await expect(summary(page)).toBeFocused()
         await expect(summary(page)).toHaveCSS(
           'outline',
-          `${rgb(palette[theme].focus!)} solid 2px`,
+          `2px solid ${rgb(palette[theme].focus!)}`,
         )
         await expect(summary(page)).toHaveCSS('outline-offset', '2px')
         await page.keyboard.press('Space')
