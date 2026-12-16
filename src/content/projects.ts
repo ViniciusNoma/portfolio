@@ -52,7 +52,7 @@ export const projectExtras: Readonly<Record<string, ProjectExtra>> = {
       },
       // One suite for the in-memory fake and the real S3.
       {
-        kind: 'contractTests',
+        kind: 'storageTests',
         url: 'https://github.com/ViniciusNoma/go-s3-upload-api/blob/main/internal/storagetest/contract.go',
       },
     ],

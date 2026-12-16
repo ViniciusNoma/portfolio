@@ -173,7 +173,7 @@
     "links": {
       "run": "Como rodar",
       "openapi": "Contrato OpenAPI",
-      "contractTests": "Testes de contrato"
+      "storageTests": "Testes do storage (memória e S3)"
     },
     "stars": {
       "one": "{count} estrela",

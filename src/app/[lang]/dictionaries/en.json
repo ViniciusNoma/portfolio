@@ -167,7 +167,7 @@
     "links": {
       "run": "How to run",
       "openapi": "OpenAPI contract",
-      "contractTests": "Contract tests"
+      "storageTests": "Storage tests (in-memory and S3)"
     },
     "stars": {
       "one": "{count} star",
