@@ -162,19 +162,32 @@ test.describe('Hero layout', () => {
     expect(photo.y + photo.height).toBeLessThanOrEqual(name.y)
   })
 
-  test('1280px: photo in the right half, buttons visible without scrolling', async ({
+  test('1280px: badge on top, photo beside the name, buttons and links visible without scrolling', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 720 })
     await page.goto('/en')
     const hero = heroOf(page)
     const photo = await box(hero.getByRole('img', { name: copy.en.photo }))
-    expect(photo.x).toBeGreaterThan(640)
-    expect(photo.y + photo.height).toBeLessThanOrEqual(720)
-    for (const button of [copy.en.cases, copy.en.contact]) {
-      await expect(hero.getByRole('link', { name: button })).toBeInViewport({
-        ratio: 1,
-      })
+    const badge = await box(hero.getByText(copy.en.badge))
+    const name = await box(hero.getByRole('heading', { level: 1 }))
+    const tagline = await box(hero.getByText(copy.en.tagline, { exact: true }))
+    expect(photo.width).toBeLessThanOrEqual(96)
+    // Badge above, left-aligned with the photo.
+    expect(badge.y + badge.height).toBeLessThanOrEqual(photo.y)
+    expect(Math.abs(badge.x - photo.x)).toBeLessThanOrEqual(1)
+    // Photo on the left of the name block and centered on it.
+    expect(photo.x + photo.width).toBeLessThan(name.x)
+    const blockCenter = (name.y + tagline.y + tagline.height) / 2
+    expect(
+      Math.abs(photo.y + photo.height / 2 - blockCenter),
+    ).toBeLessThanOrEqual(4)
+    for (const link of [
+      hero.getByRole('link', { name: copy.en.cases }),
+      hero.getByRole('link', { name: copy.en.contact }),
+      hero.getByRole('link', { name: copy.en.email }),
+    ]) {
+      await expect(link).toBeInViewport({ ratio: 1 })
     }
   })
 })
