@@ -18,7 +18,7 @@ describe('homeMetadata', () => {
     const metadata = homeMetadata(await getDictionary('pt'), 'pt')
     expect(metadata.title).toBe('Portfólio de Vinicius Noma')
     expect(metadata.description).toBe(
-      'Full Stack Software Engineer. Backend e pagamentos.',
+      'Full Stack Software Engineer, backend e pagamentos. Construí um checkout white label usado por cerca de 20 clientes e reduzi a emissão de certificados de mais de 20 s para 400 ms.',
     )
     expect(metadata.alternates?.canonical).toBe('/pt')
     expect(metadata.openGraph).toMatchObject({
@@ -35,7 +35,7 @@ describe('homeMetadata', () => {
     const metadata = homeMetadata(await getDictionary('en'), 'en')
     expect(metadata.title).toBe("Vinicius Noma's portfolio")
     expect(metadata.description).toBe(
-      'Full Stack Software Engineer. Backend and payments.',
+      'Full Stack Software Engineer, backend and payments. Built a white-label checkout used by about 20 clients and cut certificate issuing from over 20 s to 400 ms.',
     )
     expect(metadata.alternates?.canonical).toBe('/en')
     expect(metadata.openGraph).toMatchObject({
