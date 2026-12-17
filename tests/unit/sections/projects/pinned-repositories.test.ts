@@ -13,11 +13,11 @@ const repositories = () => parsePinnedRepositories(fixture)
 const byName = (name: string) => repositories().find((r) => r.name === name)!
 
 describe('pinnedRepositoriesQuery', () => {
-  it('asks for up to 6 pinned repositories and 5 topics each', () => {
+  it('asks for up to 6 pinned repositories and all their topics', () => {
     expect(pinnedRepositoriesQuery).toContain(
       'pinnedItems(first: 6, types: REPOSITORY)',
     )
-    expect(pinnedRepositoriesQuery).toContain('repositoryTopics(first: 5)')
+    expect(pinnedRepositoriesQuery).toContain('repositoryTopics(first: 20)')
   })
 })
 
@@ -40,10 +40,27 @@ describe('parsePinnedRepositories', () => {
       demoUrl: 'https://sample-go-api.example.com/',
       stars: 3,
       language: { name: 'Go', color: '#00ADD8' },
-      topics: ['go', 'rest-api', 's3', 'tdd', 'clean-architecture'],
+      topics: [
+        'rest-api',
+        's3',
+        'tdd',
+        'clean-architecture',
+        'openapi',
+        'testcontainers',
+      ],
       imageUrl:
         'https://repository-images.githubusercontent.com/1/sample-go-api',
     })
+  })
+
+  it('drops the topics that only repeat the language', () => {
+    expect(byName('sample-go-api')!.topics).not.toContain('go')
+    expect(byName('go-s3-upload-api')!.topics).not.toContain('go')
+    expect(byName('go-s3-upload-api')!.topics).not.toContain('golang')
+    expect(byName('sample-web-app')!.topics).toEqual(['nextjs'])
+    expect(
+      byName('sample-with-a-rather-long-repository-name-for-wrapping')!.topics,
+    ).toEqual(['cli'])
   })
 
   it('hides zero stars, an empty homepage and the automatic image', () => {
@@ -177,6 +194,34 @@ describe('toProjectCards', () => {
       expect(noDescription!.description).toBeNull()
     },
   )
+
+  it('shows at most 5 topics, in GitHub order, for a repository without chosen topics', () => {
+    const [goApi] = toProjectCards(repositories(), extras, 'en')
+    expect(goApi!.topics).toEqual([
+      'rest-api',
+      's3',
+      'tdd',
+      'clean-architecture',
+      'openapi',
+    ])
+  })
+
+  it('shows the chosen topics first, skipping the ones GitHub does not have', () => {
+    const chosen: Record<string, ProjectExtra> = {
+      'go-s3-upload-api': {
+        ...extras['go-s3-upload-api']!,
+        topics: ['idempotency', 'not-on-github', 'concurrency'],
+      },
+    }
+    const card = toProjectCards(repositories(), chosen, 'en').at(-1)
+    expect(card!.topics).toEqual([
+      'idempotency',
+      'concurrency',
+      'aws-s3',
+      'clean-architecture',
+      'docker',
+    ])
+  })
 
   it('ignores inherited object keys as repository names', () => {
     const repo = { ...byName('sample-web-app'), name: 'constructor' }

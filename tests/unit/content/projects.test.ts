@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { locales } from '@/app/[lang]/dictionaries'
 import { projectExtras } from '@/content/projects'
+import { maxTopics } from '@/sections/projects/pinned-repositories'
 
 describe('projects content', () => {
   it.each(Object.entries(projectExtras))(
@@ -30,6 +31,16 @@ describe('projects content', () => {
         )
       }
       expect(new Set(links.map(({ kind }) => kind)).size).toBe(links.length)
+    },
+  )
+
+  it.each(Object.entries(projectExtras))(
+    '%s chooses at most 5 unique topics',
+    (_, { topics = [] }) => {
+      expect(topics.length).toBeLessThanOrEqual(maxTopics)
+      expect(new Set(topics).size).toBe(topics.length)
+      for (const topic of topics)
+        expect(topic).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
     },
   )
 
