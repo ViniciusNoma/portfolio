@@ -2,7 +2,7 @@ import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
 import { casePath } from '@/app/[lang]/seo'
 import type { CaseStudy } from '@/content/cases'
 
-/** A case on the home page: title, company, two sentences, one result and the link. */
+/** A case on the home page: title, company, two sentences, the stack, one result and the link. */
 export function CaseCard({
   study,
   dict,
@@ -29,6 +29,22 @@ export function CaseCard({
       </div>
 
       <p className="text-text-muted">{study.summary[lang]}</p>
+
+      {/* Wraps between names, never inside one, on narrow screens. */}
+      <ul
+        data-case-stack
+        aria-label={dict.cases.cardStack}
+        className="flex flex-wrap gap-2"
+      >
+        {study.stack.map(({ name }) => (
+          <li
+            key={name}
+            className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-xs whitespace-nowrap text-text-muted"
+          >
+            {name}
+          </li>
+        ))}
+      </ul>
 
       <div data-case-result className="text-sm">
         {highlight && (

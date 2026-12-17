@@ -65,7 +65,7 @@ test.describe('home page', () => {
     ).toHaveText('Cases')
   })
 
-  test('one card per case, in order, with title, company, summary and result', async ({
+  test('one card per case, in order, with title, company, summary, stack and result', async ({
     page,
   }) => {
     await page.goto('/pt')
@@ -83,6 +83,9 @@ test.describe('home page', () => {
     await expect(first.locator('[data-case-result]')).toContainText(
       '42unidades de teste',
     )
+    await expect(
+      first.getByRole('list', { name: 'Stack' }).getByRole('listitem'),
+    ).toHaveText(['Tool A', 'Tool B'])
     await expect(
       first.getByRole('link', {
         name: `${copy.pt.readCase}: ${alpha.title.pt}`,

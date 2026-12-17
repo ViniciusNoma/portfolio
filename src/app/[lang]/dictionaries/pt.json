@@ -53,6 +53,7 @@
   },
   "cases": {
     "readCase": "Ler o case",
+    "cardStack": "Stack",
     "result": "Resultado",
     "stack": "Stack e papel de cada peça",
     "constraint": "O desafio",
