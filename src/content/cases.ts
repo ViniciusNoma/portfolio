@@ -59,8 +59,8 @@ export const cases: readonly CaseStudy[] = [
   {
     slug: 'latam-payment-rails',
     title: {
-      pt: 'Transferência bancária na América Latina: lançamento em etapas e fallback entre provedores',
-      en: 'Bank transfers in Latin America: a staged launch and fallback between providers',
+      pt: 'Transferência bancária na América Latina: lançamento em etapas com fallback',
+      en: 'Bank transfers in Latin America: a staged launch with fallback',
     },
     company: { pt: 'Z.ro Global Payments', en: 'Z.ro Global Payments' },
     period: { pt: '2025', en: '2025' },
