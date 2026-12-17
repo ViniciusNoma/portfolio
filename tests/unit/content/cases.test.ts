@@ -60,12 +60,12 @@ it('the fixture has at least two cases, so "next case" is covered', () => {
   expect(fixtureCases.length).toBeGreaterThanOrEqual(2)
 })
 
-// The order of the spec (issue #31).
+// The order of the spec (issue #31), changed in #56: certificates third, fiscal fourth.
 it('the site cases are in the order of the home page', () => {
   expect(cases.map((study) => study.slug)).toEqual([
     'latam-payment-rails',
     'webhook-idempotency',
-    'fiscal-compliance-v2-api',
     'certificate-issuing',
+    'fiscal-compliance-v2-api',
   ])
 })
