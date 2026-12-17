@@ -1,4 +1,7 @@
+import Image from 'next/image'
+
 import type { Dictionary } from '@/app/[lang]/dictionaries'
+import profilePhoto from '@/assets/profile-photo.jpg'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
 import { cases } from '@/content/cases'
 import { links, openToWork } from '@/content/site'
@@ -13,28 +16,52 @@ export function Hero({ dict }: { dict: Dictionary }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="mx-auto max-w-5xl px-4 py-16 md:px-6 md:py-24 lg:py-32"
+      className="mx-auto max-w-5xl px-4 py-16 md:px-6 md:py-20"
     >
-      {openToWork && (
-        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-sm font-medium text-text-muted">
-          <span aria-hidden="true" className="size-2 rounded-full bg-success" />
-          {dict.hero.openToWork}
-        </p>
-      )}
-      <h1
-        id="hero-title"
-        className="mt-6 text-4xl font-semibold tracking-tight md:text-6xl"
-      >
-        {dict.person.name}
-      </h1>
-      {/* The role stays in English on both pages. */}
-      <p lang="en" className="mt-3 text-xl font-medium text-accent md:text-2xl">
-        {dict.person.role}
+      {/* On mobile the photo sits next to the badge, above the name; from `md` up, the badge
+          goes on top and the photo beside the name. */}
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-6 md:gap-x-6">
+        <Image
+          src={profilePhoto}
+          alt={dict.hero.photoAlt}
+          width={96}
+          height={96}
+          sizes="(min-width: 48rem) 96px, 72px"
+          loading="eager"
+          className="size-18 rounded-full border border-border object-cover md:row-start-2 md:size-24 dark:border-border-input"
+        />
+        {openToWork && (
+          <p className="inline-flex items-center gap-2 justify-self-start rounded-full border border-border bg-surface px-3 py-1 text-sm font-medium text-text-muted md:col-span-2 md:row-start-1">
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full bg-success"
+            />
+            {dict.hero.openToWork}
+          </p>
+        )}
+        <div className="col-span-2 md:col-span-1 md:col-start-2 md:row-start-2">
+          <h1
+            id="hero-title"
+            className="text-4xl font-semibold tracking-tight md:text-6xl"
+          >
+            {dict.person.name}
+          </h1>
+          {/* The role stays in English on both pages. */}
+          <p
+            lang="en"
+            className="mt-3 text-xl font-medium text-accent md:mt-2 md:text-2xl"
+          >
+            {dict.person.role}
+          </p>
+          <p className="mt-1 text-xl font-medium md:text-2xl">
+            {dict.hero.tagline}
+          </p>
+        </div>
+      </div>
+
+      <p className="mt-6 max-w-3xl text-lg text-text-muted">
+        {dict.hero.intro}
       </p>
-      <p className="mt-1 text-xl font-medium md:text-2xl">
-        {dict.hero.tagline}
-      </p>
-      <p className="mt-4 max-w-xl text-lg text-text-muted">{dict.hero.intro}</p>
 
       <div className="mt-8 flex flex-wrap gap-3">
         {/* With several cases, the visitor picks one: the strongest comes first in the list. */}

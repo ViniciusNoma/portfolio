@@ -36,30 +36,6 @@ async function box(locator: Locator) {
   return rect!
 }
 
-/** Waits until the photo has loaded, then returns the page's cumulative layout shift. */
-async function photoLoadedCls(page: Page, photo: Locator) {
-  await photo.scrollIntoViewIfNeeded()
-  await expect
-    .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
-    .toBeGreaterThan(0)
-  return page.evaluate(
-    () =>
-      new Promise<number>((resolve) => {
-        let cls = 0
-        new PerformanceObserver((list) => {
-          for (const entry of list.getEntries() as (PerformanceEntry & {
-            value: number
-            hadRecentInput: boolean
-          })[]) {
-            if (!entry.hadRecentInput) cls += entry.value
-          }
-        }).observe({ type: 'layout-shift', buffered: true })
-        // Buffered entries are delivered on the next task.
-        setTimeout(() => resolve(cls), 100)
-      }),
-  )
-}
-
 for (const lang of ['pt', 'en'] as const) {
   const dict = dictionaries[lang]
 
@@ -184,21 +160,11 @@ for (const lang of ['pt', 'en'] as const) {
       await expect(education).toContainText(dict.about.jlpt)
       await expect(education).not.toContainText('AWS')
     })
-
-    test('the photo has a translated alt and causes no layout shift', async ({
-      page,
-    }) => {
-      await page.goto(`/${lang}`)
-      const photo = about(page).getByRole('img', { name: dict.about.photoAlt })
-      await expect(photo).toHaveAttribute('width', '160')
-      await expect(photo).toHaveAttribute('height', '160')
-      expect(await photoLoadedCls(page, photo)).toBe(0)
-    })
   })
 }
 
 test.describe('About layout', () => {
-  test('375px: one column, photo and years first', async ({ page }) => {
+  test('375px: one column, years and location first', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 })
     await page.goto('/en')
     const section = about(page)
@@ -209,7 +175,6 @@ test.describe('About layout', () => {
     expect(profile.y + profile.height).toBeLessThanOrEqual(intro.y)
     expect(intro.y + intro.height).toBeLessThanOrEqual(timeline.y)
     expect(timeline.y + timeline.height).toBeLessThanOrEqual(education.y)
-    expect((await box(section.getByRole('img'))).width).toBeLessThanOrEqual(96)
     // Each period sits above its job title.
     const job = section.locator('[data-about-job="zro"]')
     const period = await box(job.locator('[data-about-period]'))
@@ -222,19 +187,14 @@ test.describe('About layout', () => {
     expect(scrollWidth).toBeLessThanOrEqual(375)
   })
 
-  test('768px: photo and years side by side, full-width text', async ({
-    page,
-  }) => {
+  test('768px: years first, full-width text', async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 })
     await page.goto('/en')
     const section = about(page)
-    const photo = await box(section.getByRole('img'))
-    const years = await box(section.locator('[data-about-years]'))
+    const profile = await box(section.locator('[data-about-profile]'))
     const intro = await box(section.locator('[data-about-intro]'))
-    expect(years.x).toBeGreaterThanOrEqual(photo.x + photo.width)
-    expect(years.y).toBeLessThan(photo.y + photo.height)
-    expect(intro.y).toBeGreaterThanOrEqual(photo.y + photo.height)
-    expect(intro.x).toBe(photo.x)
+    expect(intro.y).toBeGreaterThanOrEqual(profile.y + profile.height)
+    expect(intro.x).toBe(profile.x)
     expect(intro.width).toBeGreaterThan(600)
     // The period sits left of the job, on the same line as its title.
     const job = section.locator('[data-about-job="zro"]')
@@ -244,7 +204,7 @@ test.describe('About layout', () => {
     expect(Math.abs(title.y - period.y)).toBeLessThan(12)
   })
 
-  test('1280px: text and experience left; photo and education right', async ({
+  test('1280px: text and experience left; years and education right', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
@@ -279,16 +239,11 @@ test.describe('About layout', () => {
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
-  test('the About section and photo still show', async ({ page }) => {
+  test('the About section still shows', async ({ page }) => {
     await page.goto('/pt')
     const section = about(page)
     await expect(section.locator('[data-about-intro] p').first()).toHaveText(
       pt.about.intro[0]!,
     )
-    const photo = section.getByRole('img', { name: pt.about.photoAlt })
-    await photo.scrollIntoViewIfNeeded()
-    await expect
-      .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
-      .toBeGreaterThan(0)
   })
 })
