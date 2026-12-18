@@ -7,13 +7,15 @@ const pages = [
   {
     lang: 'pt',
     title: 'Portfólio de Vinicius Noma',
-    description: 'Full Stack Software Engineer. Backend e pagamentos.',
+    description:
+      'Full Stack Software Engineer, backend e pagamentos. Construí um checkout white label usado por cerca de 20 clientes e reduzi a emissão de certificados de mais de 20 s para 400 ms.',
     ogLocale: 'pt_BR',
   },
   {
     lang: 'en',
     title: "Vinicius Noma's portfolio",
-    description: 'Full Stack Software Engineer. Backend and payments.',
+    description:
+      'Full Stack Software Engineer, backend and payments. Built a white-label checkout used by about 20 clients and cut certificate issuing from over 20 s to 400 ms.',
     ogLocale: 'en_US',
   },
 ] as const

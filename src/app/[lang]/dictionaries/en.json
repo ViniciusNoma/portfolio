@@ -1,6 +1,7 @@
 {
   "home": {
-    "title": "Vinicius Noma's portfolio"
+    "title": "Vinicius Noma's portfolio",
+    "description": "Full Stack Software Engineer, backend and payments. Built a white-label checkout used by about 20 clients and cut certificate issuing from over 20 s to 400 ms."
   },
   "person": {
     "name": "Vinicius Noma",
@@ -53,6 +54,7 @@
   },
   "cases": {
     "readCase": "Read the case",
+    "cardStack": "Stack",
     "result": "Result",
     "stack": "Stack and the role of each part",
     "constraint": "The challenge",

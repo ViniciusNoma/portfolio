@@ -87,7 +87,7 @@ for (const lang of ['pt', 'en'] as const) {
         go
           .getByRole('list', { name: dict.projects.topics })
           .getByRole('listitem'),
-      ).toHaveText(['go', 'rest-api', 's3', 'tdd', 'clean-architecture'])
+      ).toHaveText(['rest-api', 's3', 'tdd', 'clean-architecture', 'openapi'])
       await expect(go.locator('[data-project-stars]')).toHaveText(stars(3))
       const code = go.getByRole('link', {
         name: `${dict.projects.code} sample-go-api`,
@@ -160,6 +160,12 @@ for (const lang of ['pt', 'en'] as const) {
       await expect(go).not.toContainText('GitHub description')
       await expect(go).toContainText(extra.problemSolution!.problem[lang])
       await expect(go).toContainText(extra.problemSolution!.solution[lang])
+      // The chosen topics, not the ones that repeat the language.
+      await expect(
+        go
+          .getByRole('list', { name: dict.projects.topics })
+          .getByRole('listitem'),
+      ).toHaveText([...extra.topics!])
 
       const links = go
         .getByRole('list', { name: dict.projects.inspect })

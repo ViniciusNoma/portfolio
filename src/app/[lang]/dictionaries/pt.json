@@ -1,6 +1,7 @@
 {
   "home": {
-    "title": "Portfólio de Vinicius Noma"
+    "title": "Portfólio de Vinicius Noma",
+    "description": "Full Stack Software Engineer, backend e pagamentos. Construí um checkout white label usado por cerca de 20 clientes e reduzi a emissão de certificados de mais de 20 s para 400 ms."
   },
   "person": {
     "name": "Vinicius Noma",
@@ -53,6 +54,7 @@
   },
   "cases": {
     "readCase": "Ler o case",
+    "cardStack": "Stack",
     "result": "Resultado",
     "stack": "Stack e papel de cada peça",
     "constraint": "O desafio",

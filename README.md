@@ -10,8 +10,8 @@ Each case says what the constraint was, what I led, why I chose that path and wh
 
 - [Bank transfers in Latin America](https://portfolio-beige-one-20.vercel.app/en/cases/latam-payment-rails): a staged launch and fallback between providers
 - [Webhook idempotency](https://portfolio-beige-one-20.vercel.app/en/cases/webhook-idempotency): two barriers against processing the same payment twice
-- [Fiscal compliance](https://portfolio-beige-one-20.vercel.app/en/cases/fiscal-compliance-v2-api): a v2 API to evolve without breaking integrated clients
 - [Certificate issuing](https://portfolio-beige-one-20.vercel.app/en/cases/certificate-issuing): observability first, then the rewrite
+- [Fiscal compliance](https://portfolio-beige-one-20.vercel.app/en/cases/fiscal-compliance-v2-api): a v2 API to evolve without breaking integrated clients
 
 ## Engineering decisions
 

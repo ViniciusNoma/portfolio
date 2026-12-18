@@ -17,6 +17,11 @@ export type ProjectExtra = {
   highlight?: { value: string; label: Localized }
   /** Where a reviewer can inspect the project, in display order. */
   links?: readonly ProjectLink[]
+  /**
+   * GitHub topics to show first, in this order. A topic the repository does not have is
+   * skipped, so the card never shows one that is not on GitHub.
+   */
+  topics?: readonly string[]
 }
 
 /**
@@ -55,6 +60,14 @@ export const projectExtras: Readonly<Record<string, ProjectExtra>> = {
         kind: 'storageTests',
         url: 'https://github.com/ViniciusNoma/go-s3-upload-api/blob/main/internal/storagetest/contract.go',
       },
+    ],
+    // What the description does not say already.
+    topics: [
+      'idempotency',
+      'concurrency',
+      'presigned-urls',
+      'multipart-upload',
+      'contract-testing',
     ],
   },
   portfolio: {

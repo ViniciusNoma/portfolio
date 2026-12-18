@@ -78,7 +78,19 @@
                 { "topic": { "name": "aws-s3" } },
                 { "topic": { "name": "clean-architecture" } },
                 { "topic": { "name": "docker" } },
-                { "topic": { "name": "go" } }
+                { "topic": { "name": "go" } },
+                { "topic": { "name": "golang" } },
+                { "topic": { "name": "openapi" } },
+                { "topic": { "name": "rest-api" } },
+                { "topic": { "name": "tdd" } },
+                { "topic": { "name": "testcontainers" } },
+                { "topic": { "name": "concurrency" } },
+                { "topic": { "name": "contract-testing" } },
+                { "topic": { "name": "hexagonal-architecture" } },
+                { "topic": { "name": "idempotency" } },
+                { "topic": { "name": "multipart-upload" } },
+                { "topic": { "name": "newman" } },
+                { "topic": { "name": "presigned-urls" } }
               ]
             }
           }

@@ -42,10 +42,6 @@ export const homeLanguages = languagesOf(homePath)
 export const caseLanguages = (slug: string) =>
   languagesOf((lang) => casePath(lang, slug))
 
-/** Meta description: the role and the hero line, as on the page. */
-export const homeDescription = (dict: Dictionary) =>
-  `${dict.person.role}. ${dict.hero.tagline}.`
-
 /**
  * Metadata of a page in its language. The Open Graph image comes from the route's
  * `opengraph-image.tsx`; the Twitter card falls back to it.
@@ -85,7 +81,8 @@ function pageMetadata(
 export const homeMetadata = (dict: Dictionary, lang: Locale): Metadata =>
   pageMetadata(dict, lang, {
     title: dict.home.title,
-    description: homeDescription(dict),
+    // The role, the focus and two results from the cases and the hero.
+    description: dict.home.description,
     path: homePath(lang),
     languages: homeLanguages,
     type: 'website',
