@@ -2,8 +2,8 @@ import Image from 'next/image'
 
 import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
 import { ExternalLinkIcon, GitHubIcon, StarIcon } from '@/components/ui/icons'
+import { formatCount } from '@/lib/format-count'
 
-import { formatStars } from './format-stars'
 import type { ProjectCard as Card } from './pinned-repositories'
 
 const buttonClass =
@@ -96,7 +96,7 @@ export function ProjectCard({
             {card.stars && (
               <p data-project-stars className="flex items-center gap-1">
                 <StarIcon className="size-4" />
-                {formatStars(card.stars, lang, dict.projects.stars)}
+                {formatCount(card.stars, lang, dict.projects.stars)}
               </p>
             )}
           </div>

@@ -56,18 +56,19 @@ describe.each([
   })
 })
 
-it('the fixture has at least two cases, so "next case" is covered', () => {
-  expect(fixtureCases.length).toBeGreaterThanOrEqual(2)
+it('the fixture has more than four cases, so "see more" is covered', () => {
+  expect(fixtureCases.length).toBeGreaterThan(4)
 })
 
-// The order of the spec (issue #31), changed in #56: certificates third, fiscal fourth;
-// card data protection added last (#60).
+// The first four are visible on the home page, the others sit behind "see more" (#62):
+// backend and payments first.
 it('the site cases are in the order of the home page', () => {
   expect(cases.map((study) => study.slug)).toEqual([
     'latam-payment-rails',
     'webhook-idempotency',
-    'certificate-issuing',
-    'fiscal-compliance-v2-api',
     'card-data-protection',
+    'certificate-issuing',
+    'articles-page-static',
+    'fiscal-compliance-v2-api',
   ])
 })
