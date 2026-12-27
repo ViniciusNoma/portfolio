@@ -1,10 +1,10 @@
-import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
+import type { Locale } from '@/app/[lang]/dictionaries'
 
 /** "1 star", "12 stars", "1.234 estrelas": the plural form and digits of the locale. */
-export function formatStars(
+export function formatCount(
   count: number,
   lang: Locale,
-  texts: Dictionary['projects']['stars'],
+  texts: { one: string; other: string },
 ): string {
   const form =
     new Intl.PluralRules(lang).select(count) === 'one' ? 'one' : 'other'
