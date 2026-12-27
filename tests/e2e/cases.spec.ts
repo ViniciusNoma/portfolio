@@ -6,6 +6,7 @@ const alpha = {
   slug: 'fixture-alpha',
   title: { pt: 'Caso de teste Alfa', en: 'Fixture case Alpha' },
 }
+const alphaStack = ['Tool A', 'Tool B', 'Tool B2', 'Tool B3', 'Tool B4']
 const beta = {
   slug: 'fixture-beta',
   title: { pt: 'Caso de teste Beta', en: 'Fixture case Beta' },
@@ -85,13 +86,38 @@ test.describe('home page', () => {
     )
     await expect(
       first.getByRole('list', { name: 'Stack' }).getByRole('listitem'),
-    ).toHaveText(['Tool A', 'Tool B'])
+    ).toHaveText(alphaStack)
     await expect(
       first.getByRole('link', {
         name: `${copy.pt.readCase}: ${alpha.title.pt}`,
       }),
     ).toHaveAttribute('href', `/pt/cases/${alpha.slug}`)
   })
+
+  for (const [width, compact] of [
+    [375, true],
+    [767, true],
+    [768, false],
+  ] as const) {
+    test(`the card is ${compact ? 'compact' : 'complete'} at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/en')
+      const card = page.locator('#cases article').first()
+      const summary = card.getByText('First sentence of the fixture summary.')
+      await expect(summary).toBeVisible({ visible: !compact })
+      await expect(
+        card.getByRole('list', { name: 'Stack' }).getByRole('listitem'),
+      ).toHaveText(compact ? [...alphaStack.slice(0, 3), '+2'] : alphaStack)
+      // Both keep the title, the company, the result and the link.
+      await expect(card.getByText(alpha.title.en)).toBeVisible()
+      await expect(card.getByText('Example Company')).toBeVisible()
+      await expect(card.getByText('One-line fixture result.')).toBeVisible()
+      await expect(card.getByText('42')).toBeVisible()
+      await expect(card.getByRole('link')).toBeVisible()
+    })
+  }
 
   for (const [width, columns] of [
     [375, 1],
@@ -152,7 +178,7 @@ test.describe('case page', () => {
         await expect(headings.filter({ hasText: section })).toHaveCount(1)
       }
       await expect(page.locator('[data-case-result]')).toContainText('42')
-      await expect(page.locator('dl dt')).toHaveText(['Tool A', 'Tool B'])
+      await expect(page.locator('dl dt')).toHaveText(alphaStack)
       await expect(page.locator('figure figcaption')).toContainText(
         lang === 'pt' ? 'a entrada vai para a saída' : 'the input goes to',
       )

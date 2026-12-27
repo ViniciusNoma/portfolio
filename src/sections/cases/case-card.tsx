@@ -2,7 +2,16 @@ import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
 import { casePath } from '@/app/[lang]/seo'
 import type { CaseStudy } from '@/content/cases'
 
-/** A case on the home page: title, company, two sentences, the stack, one result and the link. */
+/** Tags shown below `md`; a "+N" tag stands for the rest. */
+const compactStackSize = 3
+
+const stackTag =
+  'rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-xs whitespace-nowrap text-text-muted'
+
+/**
+ * A case on the home page: title, company, two sentences, the stack, one result and the link.
+ * Below `md` the card is compact: no sentences (they are on the case page) and a short stack.
+ */
 export function CaseCard({
   study,
   dict,
@@ -14,6 +23,7 @@ export function CaseCard({
 }) {
   const titleId = `case-${study.slug}`
   const { highlight } = study.result
+  const compactRest = study.stack.length - compactStackSize
 
   return (
     <article
@@ -28,7 +38,7 @@ export function CaseCard({
         <p className="mt-1 text-sm text-text-muted">{study.company[lang]}</p>
       </div>
 
-      <p className="text-text-muted">{study.summary[lang]}</p>
+      <p className="text-text-muted max-md:hidden">{study.summary[lang]}</p>
 
       {/* Wraps between names, never inside one, on narrow screens. */}
       <ul
@@ -36,14 +46,19 @@ export function CaseCard({
         aria-label={dict.cases.cardStack}
         className="flex flex-wrap gap-2"
       >
-        {study.stack.map(({ name }) => (
+        {study.stack.map(({ name }, index) => (
           <li
             key={name}
-            className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-xs whitespace-nowrap text-text-muted"
+            className={
+              index < compactStackSize ? stackTag : `${stackTag} max-md:hidden`
+            }
           >
             {name}
           </li>
         ))}
+        {compactRest > 0 && (
+          <li className={`${stackTag} md:hidden`}>+{compactRest}</li>
+        )}
       </ul>
 
       <div data-case-result className="text-sm">

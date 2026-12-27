@@ -74,6 +74,11 @@ export const cases: readonly CaseStudy[] = [
           en: 'fixture role of tool B',
         },
       },
+      // More than three, so the compact card has a "+N" tag.
+      ...['Tool B2', 'Tool B3', 'Tool B4'].map((name) => ({
+        name,
+        role: { pt: 'papel de teste', en: 'fixture role' },
+      })),
     ],
     constraint: paragraphs('Restrição de teste.', 'Fixture constraint.'),
     myPart: paragraphs('Minha parte de teste.', 'Fixture part.'),
