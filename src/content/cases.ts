@@ -287,6 +287,118 @@ export const cases: readonly CaseStudy[] = [
     },
   },
   {
+    slug: 'card-data-protection',
+    title: {
+      pt: 'Proteção de dados de cartão: um ponto central e uma regra no CI para a certificação PCI DSS',
+      en: 'Card data protection: one central point and a CI rule for the PCI DSS certification',
+    },
+    company: { pt: 'Z.ro Global Payments', en: 'Z.ro Global Payments' },
+    period: { pt: '2026', en: '2026' },
+    summary: {
+      pt: 'A empresa ia começar a processar pagamentos com cartão e precisava da certificação PCI DSS num prazo curto, mas dados de cartão e credenciais podiam chegar aos logs. Mascarei esses dados num ponto central e criei uma regra no CI que barra credencial com valor real nos arquivos de deploy.',
+      en: 'The company was about to process card payments and needed the PCI DSS certification on a short deadline, but card data and credentials could reach the logs. I masked that data in one central place and added a CI rule that blocks credentials with a real value in deployment files.',
+    },
+    result: {
+      text: {
+        pt: 'A empresa obteve a certificação PCI DSS.',
+        en: 'The company obtained the PCI DSS certification.',
+      },
+    },
+    stack: [
+      {
+        name: 'Node.js · NestJS',
+        role: {
+          pt: 'o logger central e as integrações com os provedores',
+          en: 'the central logger and the provider integrations',
+        },
+      },
+      {
+        name: 'Gitleaks',
+        role: {
+          pt: 'a regra de CI contra credencial com valor real',
+          en: 'the CI rule against credentials with a real value',
+        },
+      },
+      {
+        name: 'Grafana',
+        role: {
+          pt: 'conferência dos logs nos testes',
+          en: 'checking the logs during the tests',
+        },
+      },
+    ],
+    constraint: {
+      pt: [
+        'A empresa ia começar a processar pagamentos com cartão e precisava da certificação PCI DSS num prazo curto. Uma consultoria mapeou os requisitos de código, e o time de desenvolvimento fez uma força-tarefa para cumpri-los.',
+        'Dados de cartão e credenciais podiam chegar aos logs: os erros das integrações com provedores, por exemplo, iam inteiros para o log, com o cabeçalho de autorização e o corpo da requisição. E credenciais podiam ser commitadas nos arquivos de deploy.',
+      ],
+      en: [
+        'The company was about to process card payments and needed the PCI DSS certification on a short deadline. A consultancy mapped the code requirements, and the development team ran a task force to meet them.',
+        'Card data and credentials could reach the logs: errors from the provider integrations, for example, were logged in full, with the authorization header and the request body. And credentials could be committed in deployment files.',
+      ],
+    },
+    myPart: {
+      pt: [
+        'Fiquei com a parte de logs e segredos: escrevi os tickets desses requisitos e implementei os três.',
+        'Mascarei os dados de cartão (número, CVV, validade e nome do portador) e as credenciais no logger central, com testes. Também passei a sanitizar os erros das integrações com provedores antes de irem para o log.',
+        'No CI, criei uma regra que faz o pull request falhar quando uma variável com nome de credencial tem valor real nos arquivos de deploy. Ela exige um placeholder no lugar, entrou no checklist do pull request e ficou documentada: credencial real já commitada é caso de troca da credencial, não só do valor no arquivo.',
+        'Antes, na tokenização de cartão, eu já tinha aplicado o mesmo princípio. O rascunho era de outro dev, que foi para outra demanda, e eu assumi e terminei. Seguindo o caminho dos dados do cartão, percebi que eles passavam abertos entre os serviços e iam inteiros para o log. Passei a criptografá-los entre os serviços e a logar só IDs e os 4 últimos dígitos; o número do cartão nunca é guardado.',
+        'Outros devs do time fizeram verificações de CI contra vazamento pelo log e mascararam outros dados sensíveis em outros serviços.',
+      ],
+      en: [
+        'I took the logs and secrets part: I wrote the tickets for these requirements and built all three.',
+        'I masked card data (number, CVV, expiry date and cardholder name) and credentials in the central logger, with tests. I also made the errors from the provider integrations get sanitized before they are logged.',
+        'In CI, I added a rule that fails a pull request when a credential-like variable has a real value in deployment files. It requires a placeholder instead, went into the pull request checklist and was documented: a real credential that was already committed calls for replacing the credential, not just the value in the file.',
+        'Earlier, in card tokenization, I had already applied the same principle. The draft was written by another developer, who moved to other work, and I took it over and finished it. Following the path of the card data, I noticed it travelled in plain text between services and was logged in full. I made it travel encrypted between services, with logs holding only IDs and the last four digits; the card number is never stored.',
+        'Other developers on the team added CI checks against leaks through the logs and masked other sensitive data in other services.',
+      ],
+    },
+    decision: {
+      options: {
+        pt: [
+          'Corrigir cada chamada de log, uma por uma.',
+          'Contar com o code review para barrar dado sensível no log e credencial nos arquivos.',
+          'Mascarar num ponto central e garantir a regra no CI.',
+        ],
+        en: [
+          'Fix each log call, one by one.',
+          'Rely on code review to stop sensitive data in the logs and credentials in the files.',
+          'Mask in one central place and enforce the rule in CI.',
+        ],
+      },
+      choice: {
+        pt: 'Mascarar no logger central, sanitizar os erros das integrações antes do log e barrar credencial com valor real no CI.',
+        en: 'Mask in the central logger, sanitize the integration errors before they are logged and block credentials with a real value in CI.',
+      },
+      why: {
+        pt: [
+          'Corrigir log por log seria lento num prazo curto.',
+          'Depender só do code review falha por erro humano, não alcança o dev novo que ainda não conhece a regra e torna a manutenção mais difícil.',
+          'Num ponto central, a proteção vale para todo log que passa por ali; no CI, a regra é verificada em todo pull request, sem depender de quem revisa.',
+        ],
+        en: [
+          'Fixing each log call would be slow on a short deadline.',
+          'Relying on code review alone fails through human error, does not reach a new developer who does not know the rule yet and makes maintenance harder.',
+          'In one central place, the protection covers every log that goes through it; in CI, the rule is checked on every pull request, whoever reviews it.',
+        ],
+      },
+    },
+    outcome: {
+      pt: [
+        'A empresa obteve a certificação PCI DSS.',
+        'Nenhum dado real de cartão apareceu nos logs de produção. A verificação foi feita com testes em ambiente local, em desenvolvimento e com o QA, conferindo os logs no Grafana.',
+      ],
+      en: [
+        'The company obtained the PCI DSS certification.',
+        'No real card data appeared in the production logs. We checked it with tests run locally, in development and with QA, looking at the logs in Grafana.',
+      ],
+    },
+    diagram: {
+      Svg: CardDataProtectionDiagram,
+      description: cardDataProtectionDescription,
+    },
+  },
+  {
     slug: 'certificate-issuing',
     title: {
       pt: 'Emissão de certificados: observabilidade primeiro, reescrita depois',
@@ -418,217 +530,6 @@ export const cases: readonly CaseStudy[] = [
         'Issuing went from over 20 s to 400 ms, and incidents fell from about 10 to 1 a week (−90%).',
         'The numbers were tracked in production for at least one quarter.',
       ],
-    },
-  },
-  {
-    slug: 'fiscal-compliance-v2-api',
-    title: {
-      pt: 'Compliance fiscal: uma API v2 para evoluir sem quebrar quem já estava integrado',
-      en: 'Fiscal compliance: a v2 API to evolve without breaking integrated clients',
-    },
-    company: { pt: 'Z.ro Global Payments', en: 'Z.ro Global Payments' },
-    period: { pt: '2026', en: '2026' },
-    summary: {
-      pt: 'Uma nova opção de cálculo precisava chegar a um produto de compliance fiscal para um mercado regulado sem quebrar os clientes já integrados à API. Propus publicar uma segunda versão e manter a primeira no ar, para cada cliente migrar no próprio ritmo.',
-      en: 'A new calculation option had to reach a fiscal compliance product for a regulated market without breaking the clients already integrated with the API. I proposed releasing a second version and keeping the first one running, so each client could migrate at its own pace.',
-    },
-    result: {
-      text: {
-        pt: 'A v2 rodou sem erros em produção, e o time então decidiu desativar a v1.',
-        en: 'v2 ran without errors in production, and the team then decided to retire v1.',
-      },
-    },
-    stack: [
-      {
-        name: 'Node.js · NestJS',
-        role: {
-          pt: 'a API e o recálculo',
-          en: 'the API and the recalculation',
-        },
-      },
-      {
-        name: 'Vue.js · Nuxt',
-        role: {
-          pt: 'o portal do cliente',
-          en: 'the client portal',
-        },
-      },
-    ],
-    constraint: {
-      pt: [
-        'O produto atende empresas de um mercado regulado: elas calculam o valor devido e geram a cobrança para pagar, pelo portal ou por uma API integrada aos próprios sistemas.',
-        'Uma nova opção de cálculo precisava entrar nesse fluxo. Os clientes já integrados dependiam da API como ela era, e a mudança não podia quebrar essas integrações.',
-      ],
-      en: [
-        'The product serves companies in a regulated market: they calculate the amount due and generate the charge to pay it, through the portal or through an API integrated with their own systems.',
-        'A new calculation option had to enter that flow. The clients already integrated depended on the API as it was, and the change could not break those integrations.',
-      ],
-    },
-    myPart: {
-      pt: [
-        'Propus a v2 e implementei a nova opção de cálculo na API e no portal do cliente.',
-        'Também implementei o recálculo automático: quando a opção de cálculo muda, ele desconta o que já foi pago e substitui a cobrança anterior por uma nova, só com o restante. A cobrança antiga é invalidada, para o cliente não pagar o valor errado.',
-        'No backoffice, criei a página de pagamentos realizados e melhorei a de status dos pagamentos.',
-        'O cálculo principal já existia quando entrei, e parte do trabalho de pagamento da v2 foi feita em conjunto com o time.',
-      ],
-      en: [
-        'I proposed v2 and built the new calculation option in the API and in the client portal.',
-        'I also built the automatic recalculation: when the calculation option changes, it deducts what was already paid and replaces the previous charge with a new one for the remainder only. The old charge is invalidated, so the client does not pay the wrong amount.',
-        'In the back office, I created the page of completed payments and improved the payment status page.',
-        'The main calculation already existed when I joined, and part of the v2 payment work was done together with the team.',
-      ],
-    },
-    decision: {
-      options: {
-        pt: [
-          'Alterar a API existente, com todos os clientes integrados recebendo a mudança ao mesmo tempo.',
-          'Publicar uma segunda versão com a nova opção e manter a primeira no ar.',
-        ],
-        en: [
-          'Change the existing API, with every integrated client getting the change at the same time.',
-          'Release a second version with the new option and keep the first one running.',
-        ],
-      },
-      choice: {
-        pt: 'Publicar a v2 e manter a v1 no ar durante a migração. A proposta foi minha, e o time adotou.',
-        en: 'Release v2 and keep v1 running during the migration. The proposal was mine, and the team adopted it.',
-      },
-      why: {
-        pt: [
-          'Quem já estava integrado não precisava mudar nada no dia do lançamento: podia migrar aos poucos, no próprio ritmo.',
-          'A v2 também pôde ser acompanhada em produção enquanto a v1 continuava no ar. Desativar a v1 virou uma decisão separada, tomada só depois de ver a v2 rodar sem erros.',
-          'O custo é manter duas versões por um tempo. Por isso, desativar a v1 faz parte da migração.',
-        ],
-        en: [
-          'Clients already integrated did not have to change anything on launch day: they could migrate gradually, at their own pace.',
-          'v2 could also be followed in production while v1 kept running. Retiring v1 became a separate decision, made only after seeing v2 run without errors.',
-          'The cost is maintaining two versions for a while. That is why retiring v1 is part of the migration.',
-        ],
-      },
-    },
-    outcome: {
-      pt: [
-        'A v2 foi acompanhada em produção e rodou sem erros. Com isso, o time decidiu desativar a v1.',
-      ],
-      en: [
-        'v2 was followed in production and ran without errors. With that, the team decided to retire v1.',
-      ],
-    },
-    diagram: {
-      Svg: FiscalComplianceV2ApiDiagram,
-      description: fiscalComplianceV2ApiDescription,
-    },
-  },
-  {
-    slug: 'card-data-protection',
-    title: {
-      pt: 'Proteção de dados de cartão: um ponto central e uma regra no CI para a certificação PCI DSS',
-      en: 'Card data protection: one central point and a CI rule for the PCI DSS certification',
-    },
-    company: { pt: 'Z.ro Global Payments', en: 'Z.ro Global Payments' },
-    period: { pt: '2026', en: '2026' },
-    summary: {
-      pt: 'A empresa ia começar a processar pagamentos com cartão e precisava da certificação PCI DSS num prazo curto, mas dados de cartão e credenciais podiam chegar aos logs. Mascarei esses dados num ponto central e criei uma regra no CI que barra credencial com valor real nos arquivos de deploy.',
-      en: 'The company was about to process card payments and needed the PCI DSS certification on a short deadline, but card data and credentials could reach the logs. I masked that data in one central place and added a CI rule that blocks credentials with a real value in deployment files.',
-    },
-    result: {
-      text: {
-        pt: 'A empresa obteve a certificação PCI DSS.',
-        en: 'The company obtained the PCI DSS certification.',
-      },
-    },
-    stack: [
-      {
-        name: 'Node.js · NestJS',
-        role: {
-          pt: 'o logger central e as integrações com os provedores',
-          en: 'the central logger and the provider integrations',
-        },
-      },
-      {
-        name: 'Gitleaks',
-        role: {
-          pt: 'a regra de CI contra credencial com valor real',
-          en: 'the CI rule against credentials with a real value',
-        },
-      },
-      {
-        name: 'Grafana',
-        role: {
-          pt: 'conferência dos logs nos testes',
-          en: 'checking the logs during the tests',
-        },
-      },
-    ],
-    constraint: {
-      pt: [
-        'A empresa ia começar a processar pagamentos com cartão e precisava da certificação PCI DSS num prazo curto. Uma consultoria mapeou os requisitos de código, e o time de desenvolvimento fez uma força-tarefa para cumpri-los.',
-        'Dados de cartão e credenciais podiam chegar aos logs: os erros das integrações com provedores, por exemplo, iam inteiros para o log, com o cabeçalho de autorização e o corpo da requisição. E credenciais podiam ser commitadas nos arquivos de deploy.',
-      ],
-      en: [
-        'The company was about to process card payments and needed the PCI DSS certification on a short deadline. A consultancy mapped the code requirements, and the development team ran a task force to meet them.',
-        'Card data and credentials could reach the logs: errors from the provider integrations, for example, were logged in full, with the authorization header and the request body. And credentials could be committed in deployment files.',
-      ],
-    },
-    myPart: {
-      pt: [
-        'Fiquei com a parte de logs e segredos: escrevi os tickets desses requisitos e implementei os três.',
-        'Mascarei os dados de cartão (número, CVV, validade e nome do portador) e as credenciais no logger central, com testes. Também passei a sanitizar os erros das integrações com provedores antes de irem para o log.',
-        'No CI, criei uma regra que faz o pull request falhar quando uma variável com nome de credencial tem valor real nos arquivos de deploy. Ela exige um placeholder no lugar, entrou no checklist do pull request e ficou documentada: credencial real já commitada é caso de troca da credencial, não só do valor no arquivo.',
-        'Antes, na tokenização de cartão, eu já tinha aplicado o mesmo princípio. O rascunho era de outro dev, que foi para outra demanda, e eu assumi e terminei. Seguindo o caminho dos dados do cartão, percebi que eles passavam abertos entre os serviços e iam inteiros para o log. Passei a criptografá-los entre os serviços e a logar só IDs e os 4 últimos dígitos; o número do cartão nunca é guardado.',
-        'Outros devs do time fizeram verificações de CI contra vazamento pelo log e mascararam outros dados sensíveis em outros serviços.',
-      ],
-      en: [
-        'I took the logs and secrets part: I wrote the tickets for these requirements and built all three.',
-        'I masked card data (number, CVV, expiry date and cardholder name) and credentials in the central logger, with tests. I also made the errors from the provider integrations get sanitized before they are logged.',
-        'In CI, I added a rule that fails a pull request when a credential-like variable has a real value in deployment files. It requires a placeholder instead, went into the pull request checklist and was documented: a real credential that was already committed calls for replacing the credential, not just the value in the file.',
-        'Earlier, in card tokenization, I had already applied the same principle. The draft was written by another developer, who moved to other work, and I took it over and finished it. Following the path of the card data, I noticed it travelled in plain text between services and was logged in full. I made it travel encrypted between services, with logs holding only IDs and the last four digits; the card number is never stored.',
-        'Other developers on the team added CI checks against leaks through the logs and masked other sensitive data in other services.',
-      ],
-    },
-    decision: {
-      options: {
-        pt: [
-          'Corrigir cada chamada de log, uma por uma.',
-          'Contar com o code review para barrar dado sensível no log e credencial nos arquivos.',
-          'Mascarar num ponto central e garantir a regra no CI.',
-        ],
-        en: [
-          'Fix each log call, one by one.',
-          'Rely on code review to stop sensitive data in the logs and credentials in the files.',
-          'Mask in one central place and enforce the rule in CI.',
-        ],
-      },
-      choice: {
-        pt: 'Mascarar no logger central, sanitizar os erros das integrações antes do log e barrar credencial com valor real no CI.',
-        en: 'Mask in the central logger, sanitize the integration errors before they are logged and block credentials with a real value in CI.',
-      },
-      why: {
-        pt: [
-          'Corrigir log por log seria lento num prazo curto.',
-          'Depender só do code review falha por erro humano, não alcança o dev novo que ainda não conhece a regra e torna a manutenção mais difícil.',
-          'Num ponto central, a proteção vale para todo log que passa por ali; no CI, a regra é verificada em todo pull request, sem depender de quem revisa.',
-        ],
-        en: [
-          'Fixing each log call would be slow on a short deadline.',
-          'Relying on code review alone fails through human error, does not reach a new developer who does not know the rule yet and makes maintenance harder.',
-          'In one central place, the protection covers every log that goes through it; in CI, the rule is checked on every pull request, whoever reviews it.',
-        ],
-      },
-    },
-    outcome: {
-      pt: [
-        'A empresa obteve a certificação PCI DSS.',
-        'Nenhum dado real de cartão apareceu nos logs de produção. A verificação foi feita com testes em ambiente local, em desenvolvimento e com o QA, conferindo os logs no Grafana.',
-      ],
-      en: [
-        'The company obtained the PCI DSS certification.',
-        'No real card data appeared in the production logs. We checked it with tests run locally, in development and with QA, looking at the logs in Grafana.',
-      ],
-    },
-    diagram: {
-      Svg: CardDataProtectionDiagram,
-      description: cardDataProtectionDescription,
     },
   },
   {
@@ -777,6 +678,105 @@ export const cases: readonly CaseStudy[] = [
         'The webhook revalidated only the article page. The listing and category pages picked up changes only through the time-based revalidation, so a new or edited article could take a while to show up there.',
         'The Redis cache expired only by time. A page revalidated right after an edit could still get the previous version of the article from the API, until the cache expired.',
       ],
+    },
+  },
+  {
+    slug: 'fiscal-compliance-v2-api',
+    title: {
+      pt: 'Compliance fiscal: uma API v2 para evoluir sem quebrar quem já estava integrado',
+      en: 'Fiscal compliance: a v2 API to evolve without breaking integrated clients',
+    },
+    company: { pt: 'Z.ro Global Payments', en: 'Z.ro Global Payments' },
+    period: { pt: '2026', en: '2026' },
+    summary: {
+      pt: 'Uma nova opção de cálculo precisava chegar a um produto de compliance fiscal para um mercado regulado sem quebrar os clientes já integrados à API. Propus publicar uma segunda versão e manter a primeira no ar, para cada cliente migrar no próprio ritmo.',
+      en: 'A new calculation option had to reach a fiscal compliance product for a regulated market without breaking the clients already integrated with the API. I proposed releasing a second version and keeping the first one running, so each client could migrate at its own pace.',
+    },
+    result: {
+      text: {
+        pt: 'A v2 rodou sem erros em produção, e o time então decidiu desativar a v1.',
+        en: 'v2 ran without errors in production, and the team then decided to retire v1.',
+      },
+    },
+    stack: [
+      {
+        name: 'Node.js · NestJS',
+        role: {
+          pt: 'a API e o recálculo',
+          en: 'the API and the recalculation',
+        },
+      },
+      {
+        name: 'Vue.js · Nuxt',
+        role: {
+          pt: 'o portal do cliente',
+          en: 'the client portal',
+        },
+      },
+    ],
+    constraint: {
+      pt: [
+        'O produto atende empresas de um mercado regulado: elas calculam o valor devido e geram a cobrança para pagar, pelo portal ou por uma API integrada aos próprios sistemas.',
+        'Uma nova opção de cálculo precisava entrar nesse fluxo. Os clientes já integrados dependiam da API como ela era, e a mudança não podia quebrar essas integrações.',
+      ],
+      en: [
+        'The product serves companies in a regulated market: they calculate the amount due and generate the charge to pay it, through the portal or through an API integrated with their own systems.',
+        'A new calculation option had to enter that flow. The clients already integrated depended on the API as it was, and the change could not break those integrations.',
+      ],
+    },
+    myPart: {
+      pt: [
+        'Propus a v2 e implementei a nova opção de cálculo na API e no portal do cliente.',
+        'Também implementei o recálculo automático: quando a opção de cálculo muda, ele desconta o que já foi pago e substitui a cobrança anterior por uma nova, só com o restante. A cobrança antiga é invalidada, para o cliente não pagar o valor errado.',
+        'No backoffice, criei a página de pagamentos realizados e melhorei a de status dos pagamentos.',
+        'O cálculo principal já existia quando entrei, e parte do trabalho de pagamento da v2 foi feita em conjunto com o time.',
+      ],
+      en: [
+        'I proposed v2 and built the new calculation option in the API and in the client portal.',
+        'I also built the automatic recalculation: when the calculation option changes, it deducts what was already paid and replaces the previous charge with a new one for the remainder only. The old charge is invalidated, so the client does not pay the wrong amount.',
+        'In the back office, I created the page of completed payments and improved the payment status page.',
+        'The main calculation already existed when I joined, and part of the v2 payment work was done together with the team.',
+      ],
+    },
+    decision: {
+      options: {
+        pt: [
+          'Alterar a API existente, com todos os clientes integrados recebendo a mudança ao mesmo tempo.',
+          'Publicar uma segunda versão com a nova opção e manter a primeira no ar.',
+        ],
+        en: [
+          'Change the existing API, with every integrated client getting the change at the same time.',
+          'Release a second version with the new option and keep the first one running.',
+        ],
+      },
+      choice: {
+        pt: 'Publicar a v2 e manter a v1 no ar durante a migração. A proposta foi minha, e o time adotou.',
+        en: 'Release v2 and keep v1 running during the migration. The proposal was mine, and the team adopted it.',
+      },
+      why: {
+        pt: [
+          'Quem já estava integrado não precisava mudar nada no dia do lançamento: podia migrar aos poucos, no próprio ritmo.',
+          'A v2 também pôde ser acompanhada em produção enquanto a v1 continuava no ar. Desativar a v1 virou uma decisão separada, tomada só depois de ver a v2 rodar sem erros.',
+          'O custo é manter duas versões por um tempo. Por isso, desativar a v1 faz parte da migração.',
+        ],
+        en: [
+          'Clients already integrated did not have to change anything on launch day: they could migrate gradually, at their own pace.',
+          'v2 could also be followed in production while v1 kept running. Retiring v1 became a separate decision, made only after seeing v2 run without errors.',
+          'The cost is maintaining two versions for a while. That is why retiring v1 is part of the migration.',
+        ],
+      },
+    },
+    outcome: {
+      pt: [
+        'A v2 foi acompanhada em produção e rodou sem erros. Com isso, o time decidiu desativar a v1.',
+      ],
+      en: [
+        'v2 was followed in production and ran without errors. With that, the team decided to retire v1.',
+      ],
+    },
+    diagram: {
+      Svg: FiscalComplianceV2ApiDiagram,
+      description: fiscalComplianceV2ApiDescription,
     },
   },
 ]
