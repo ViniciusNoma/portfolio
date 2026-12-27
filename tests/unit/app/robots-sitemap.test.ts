@@ -4,6 +4,8 @@ import robots from '@/app/robots'
 import sitemap from '@/app/sitemap'
 import { cases } from '@/content/cases'
 
+import { cases as fixtureCases } from '../../support/cases-fixture'
+
 // No SITE_URL or Vercel variables in the test environment: the origin is localhost.
 const origin = `http://localhost:${process.env.PORT ?? 3000}`
 
@@ -58,7 +60,7 @@ describe('sitemap', () => {
         'x-default': page('en', slug),
       })
       expect(sitemapWithCases().slice(2)).toEqual(
-        ['fixture-alpha', 'fixture-beta'].flatMap((slug) => [
+        fixtureCases.flatMap(({ slug }) => [
           { url: page('pt', slug), alternates: { languages: languages(slug) } },
           { url: page('en', slug), alternates: { languages: languages(slug) } },
         ]),

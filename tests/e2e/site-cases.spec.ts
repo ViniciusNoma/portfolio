@@ -34,6 +34,11 @@ for (const lang of ['pt', 'en'] as const) {
     page,
   }) => {
     await page.goto(`/${lang}`)
+    // The cases after the fourth sit behind "see more".
+    const visible = page.locator('#cases article').filter({ visible: true })
+    await expect(visible).toHaveCount(Math.min(cases.length, 4))
+    if (cases.length > 4) await page.locator('#cases summary').click()
+    await expect(visible).toHaveCount(cases.length)
     const cards = page.locator('#cases article')
     await expect(cards.getByRole('heading', { level: 3 })).toHaveText(
       cases.map((study) => study.title[lang]),

@@ -56,8 +56,8 @@ describe.each([
   })
 })
 
-it('the fixture has at least two cases, so "next case" is covered', () => {
-  expect(fixtureCases.length).toBeGreaterThanOrEqual(2)
+it('the fixture has more than four cases, so "see more" is covered', () => {
+  expect(fixtureCases.length).toBeGreaterThan(4)
 })
 
 // The order of the spec (issue #31), changed in #56: certificates third, fiscal fourth;
