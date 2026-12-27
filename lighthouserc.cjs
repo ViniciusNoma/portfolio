@@ -16,6 +16,7 @@ module.exports = {
           '',
           '/cases/latam-payment-rails',
           '/cases/webhook-idempotency',
+          '/cases/card-data-protection',
           '/cases/fiscal-compliance-v2-api',
           '/cases/certificate-issuing',
           '/cases/articles-page-static',

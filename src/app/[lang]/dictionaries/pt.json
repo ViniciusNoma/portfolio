@@ -55,6 +55,11 @@
   "cases": {
     "readCase": "Ler o case",
     "cardStack": "Stack",
+    "seeMore": {
+      "one": "Ver mais {count} case",
+      "other": "Ver mais {count} cases"
+    },
+    "seeLess": "Ver menos",
     "result": "Resultado",
     "stack": "Stack e papel de cada peça",
     "constraint": "O desafio",

@@ -1,11 +1,14 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
+import { cases } from '../support/cases-fixture'
+
 // The e2e build renders tests/support/cases-fixture.tsx (E2E_CASES_FIXTURE).
 const alpha = {
   slug: 'fixture-alpha',
   title: { pt: 'Caso de teste Alfa', en: 'Fixture case Alpha' },
 }
+const alphaStack = ['Tool A', 'Tool B', 'Tool B2', 'Tool B3', 'Tool B4']
 const beta = {
   slug: 'fixture-beta',
   title: { pt: 'Caso de teste Beta', en: 'Fixture case Beta' },
@@ -70,11 +73,10 @@ test.describe('home page', () => {
   }) => {
     await page.goto('/pt')
     const cards = page.locator('#cases article')
-    await expect(cards).toHaveCount(2)
-    await expect(cards.getByRole('heading', { level: 3 })).toHaveText([
-      alpha.title.pt,
-      beta.title.pt,
-    ])
+    await expect(cards).toHaveCount(cases.length)
+    await expect(cards.locator('h3')).toHaveText(
+      cases.map((study) => study.title.pt),
+    )
     const first = cards.first()
     await expect(first).toContainText('Empresa Exemplo')
     await expect(first).toContainText(
@@ -85,13 +87,38 @@ test.describe('home page', () => {
     )
     await expect(
       first.getByRole('list', { name: 'Stack' }).getByRole('listitem'),
-    ).toHaveText(['Tool A', 'Tool B'])
+    ).toHaveText(alphaStack)
     await expect(
       first.getByRole('link', {
         name: `${copy.pt.readCase}: ${alpha.title.pt}`,
       }),
     ).toHaveAttribute('href', `/pt/cases/${alpha.slug}`)
   })
+
+  for (const [width, compact] of [
+    [375, true],
+    [767, true],
+    [768, false],
+  ] as const) {
+    test(`the card is ${compact ? 'compact' : 'complete'} at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/en')
+      const card = page.locator('#cases article').first()
+      const summary = card.getByText('First sentence of the fixture summary.')
+      await expect(summary).toBeVisible({ visible: !compact })
+      await expect(
+        card.getByRole('list', { name: 'Stack' }).getByRole('listitem'),
+      ).toHaveText(compact ? [...alphaStack.slice(0, 3), '+2'] : alphaStack)
+      // Both keep the title, the company, the result and the link.
+      await expect(card.getByText(alpha.title.en)).toBeVisible()
+      await expect(card.getByText('Example Company')).toBeVisible()
+      await expect(card.getByText('One-line fixture result.')).toBeVisible()
+      await expect(card.getByText('42')).toBeVisible()
+      await expect(card.getByRole('link')).toBeVisible()
+    })
+  }
 
   for (const [width, columns] of [
     [375, 1],
@@ -109,6 +136,170 @@ test.describe('home page', () => {
       expect(new Set(lefts).size).toBe(columns)
     })
   }
+})
+
+const seeMore = {
+  pt: { closed: 'Ver mais 2 cases', open: 'Ver menos' },
+  en: { closed: 'See 2 more cases', open: 'See less' },
+} as const
+
+test.describe('see more', () => {
+  const visibleCards = (page: Page) =>
+    page.locator('#cases article').filter({ visible: true })
+  const control = (page: Page) => page.locator('#cases summary')
+
+  for (const lang of ['pt', 'en'] as const) {
+    for (const width of [375, 1280]) {
+      test(`${lang}: shows four cases, then all of them, at ${width}px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 800 })
+        await page.goto(`/${lang}`)
+        const summary = control(page)
+        await expect(visibleCards(page)).toHaveCount(4)
+        await expect(summary).toHaveText(seeMore[lang].closed, {
+          useInnerText: true,
+        })
+        await expect(summary).toHaveAccessibleName(seeMore[lang].closed)
+        await expect(summary.locator('svg')).toBeVisible()
+        expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+
+        await summary.click()
+        await expect(visibleCards(page)).toHaveCount(6)
+        await expect(summary).toHaveText(seeMore[lang].open, {
+          useInnerText: true,
+        })
+        await expect(summary).toHaveAccessibleName(seeMore[lang].open)
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        )
+        expect(overflow).toBeLessThanOrEqual(0)
+
+        await summary.click()
+        await expect(visibleCards(page)).toHaveCount(4)
+        await expect(summary).toHaveAccessibleName(seeMore[lang].closed)
+      })
+    }
+  }
+
+  for (const width of [375, 1280]) {
+    test(`the control ends the open list and stays in view on closing, at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/en')
+      const top = async (target: Locator) => (await target.boundingBox())!.y
+      const summary = control(page)
+      const cards = page.locator('#cases article')
+      expect(await top(summary)).toBeGreaterThan(await top(cards.nth(3)))
+
+      await summary.click()
+      const last = (await cards.last().boundingBox())!
+      expect(await top(summary)).toBeGreaterThan(last.y + last.height)
+
+      // Closing from the end of the list leaves the reader at the control, not further down.
+      await summary.evaluate((element) =>
+        element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+      )
+      await summary.click()
+      await expect(visibleCards(page)).toHaveCount(4)
+      await expect(summary).toBeInViewport({ ratio: 1 })
+    })
+  }
+
+  test('every list holds only list items', async ({ page }) => {
+    await page.goto('/en')
+    await control(page).click()
+    const lists = page.locator('#cases ul:has(> li > article)')
+    await expect(lists).toHaveCount(2)
+    await expect(lists.locator('> li')).toHaveCount(6)
+    await expect(lists.locator('> :not(li)')).toHaveCount(0)
+  })
+
+  test('a hidden case opens from its own page and from the open list', async ({
+    page,
+  }) => {
+    const last = cases.at(-1)!
+    const response = await page.goto(`/en/cases/${last.slug}`)
+    expect(response?.status()).toBe(200)
+    await page.goto('/en')
+    await control(page).click()
+    await page
+      .getByRole('link', { name: `${copy.en.readCase}: ${last.title.en}` })
+      .click()
+    await expect(page).toHaveURL(`/en/cases/${last.slug}`)
+  })
+
+  test('works by touch', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      baseURL,
+      hasTouch: true,
+      viewport: { width: 375, height: 800 },
+    })
+    const page = await context.newPage()
+    await page.goto('/en')
+    await control(page).tap()
+    await expect(visibleCards(page)).toHaveCount(6)
+    await control(page).tap()
+    await expect(visibleCards(page)).toHaveCount(4)
+    await context.close()
+  })
+
+  test.describe('keyboard', () => {
+    test.use({ reducedMotion: 'reduce' })
+
+    test('Enter and Space toggle it, with the focus ring; Tab then reaches the fifth case', async ({
+      page,
+    }) => {
+      await page.goto('/en')
+      const summary = control(page)
+      await tabTo(page, summary)
+      await expect(summary).toHaveCSS('outline-style', 'solid')
+      await expect(summary).toHaveCSS('outline-width', '2px')
+      await expect(summary).toHaveCSS('outline-offset', '2px')
+      await page.keyboard.press('Enter')
+      await expect(visibleCards(page)).toHaveCount(6)
+      await page.keyboard.press('Space')
+      await expect(visibleCards(page)).toHaveCount(4)
+      await page.keyboard.press('Space')
+      await expect(summary).toBeFocused()
+      await page.keyboard.press('Tab')
+      await expect(
+        page.getByRole('link', {
+          name: `${copy.en.readCase}: ${cases[4]!.title.en}`,
+        }),
+      ).toBeFocused()
+    })
+
+    test('the chevron turns without a transition', async ({ page }) => {
+      await page.goto('/en')
+      await expect(control(page).locator('svg')).toHaveCSS(
+        'transition-duration',
+        '0s',
+      )
+    })
+  })
+
+  test('the chevron turns in 150 ms', async ({ page }) => {
+    await page.goto('/en')
+    const icon = control(page).locator('svg')
+    await expect(icon).toHaveCSS('transition-duration', '0.15s')
+    await expect(icon).toHaveCSS('rotate', 'none')
+    await control(page).click()
+    await expect(icon).toHaveCSS('rotate', '180deg')
+  })
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false })
+
+    test('opens, and its label changes', async ({ page }) => {
+      await page.goto('/pt')
+      await expect(visibleCards(page)).toHaveCount(4)
+      await control(page).click()
+      await expect(visibleCards(page)).toHaveCount(6)
+      await expect(control(page)).toHaveAccessibleName(seeMore.pt.open)
+    })
+  })
 })
 
 test.describe('keyboard only', () => {
@@ -152,7 +343,7 @@ test.describe('case page', () => {
         await expect(headings.filter({ hasText: section })).toHaveCount(1)
       }
       await expect(page.locator('[data-case-result]')).toContainText('42')
-      await expect(page.locator('dl dt')).toHaveText(['Tool A', 'Tool B'])
+      await expect(page.locator('dl dt')).toHaveText(alphaStack)
       await expect(page.locator('figure figcaption')).toContainText(
         lang === 'pt' ? 'a entrada vai para a saída' : 'the input goes to',
       )
@@ -180,6 +371,7 @@ test.describe('case page', () => {
       .getByRole('link', { name: `${copy.en.next}: ${beta.title.en}` })
       .click()
     await expect(page).toHaveURL(`/en/cases/${beta.slug}`)
+    await page.goto(`/en/cases/${cases.at(-1)!.slug}`)
     await page
       .getByRole('link', { name: `${copy.en.next}: ${alpha.title.en}` })
       .click()
@@ -338,7 +530,7 @@ test.describe('metadata', () => {
     baseURL,
   }) => {
     const body = await (await request.get('/sitemap.xml')).text()
-    for (const slug of [alpha.slug, beta.slug]) {
+    for (const { slug } of cases) {
       for (const lang of ['pt', 'en']) {
         expect(body).toContain(`<loc>${baseURL}/${lang}/cases/${slug}</loc>`)
       }

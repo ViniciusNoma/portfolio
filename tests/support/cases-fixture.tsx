@@ -39,7 +39,7 @@ function FixtureDiagram({ lang }: { lang: Locale }) {
   )
 }
 
-export const cases: readonly CaseStudy[] = [
+const written: readonly CaseStudy[] = [
   {
     slug: 'fixture-alpha',
     title: { pt: 'Caso de teste Alfa', en: 'Fixture case Alpha' },
@@ -74,6 +74,11 @@ export const cases: readonly CaseStudy[] = [
           en: 'fixture role of tool B',
         },
       },
+      // More than three, so the compact card has a "+N" tag.
+      ...['Tool B2', 'Tool B3', 'Tool B4'].map((name) => ({
+        name,
+        role: { pt: 'papel de teste', en: 'fixture role' },
+      })),
     ],
     constraint: paragraphs('Restrição de teste.', 'Fixture constraint.'),
     myPart: paragraphs('Minha parte de teste.', 'Fixture part.'),
@@ -140,4 +145,16 @@ export const cases: readonly CaseStudy[] = [
     ),
     limits: paragraphs('Limite de teste do Beta.', 'Fixture limit of Beta.'),
   },
+]
+
+/** Beta under another name: more than four cases, so the home page has its "see more". */
+const extra = (name: string): CaseStudy => ({
+  ...written[1]!,
+  slug: `fixture-${name.toLowerCase()}`,
+  title: { pt: `Caso de teste ${name}`, en: `Fixture case ${name}` },
+})
+
+export const cases: readonly CaseStudy[] = [
+  ...written,
+  ...['Gamma', 'Delta', 'Epsilon', 'Zeta'].map(extra),
 ]

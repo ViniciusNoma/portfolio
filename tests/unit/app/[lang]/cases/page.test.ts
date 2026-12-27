@@ -12,10 +12,11 @@ describe('case page generateStaticParams', () => {
       generateStaticParams().map((params) => `/${lang}/cases/${params.slug}`),
     )
     expect(pages).toEqual([
-      '/pt/cases/fixture-alpha',
-      '/pt/cases/fixture-beta',
-      '/en/cases/fixture-alpha',
-      '/en/cases/fixture-beta',
+      ...['pt', 'en'].flatMap((lang) =>
+        ['alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta'].map(
+          (name) => `/${lang}/cases/fixture-${name}`,
+        ),
+      ),
     ])
     expect(pages).toHaveLength(locales.length * cases.length)
   })
