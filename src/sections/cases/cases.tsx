@@ -12,6 +12,10 @@ const visibleCount = 4
  * Case studies, in the order of `content/cases.ts`. Not rendered while there is none.
  * "See more" is a native `<details>`: it works without JavaScript, and the hidden cases
  * stay in the HTML for search engines and find-in-page.
+ *
+ * The control is first in the HTML, as `<details>` requires, and `order-last` draws it after
+ * the cases it reveals. Browsers without `::details-content` cannot reorder it: there it
+ * stays above them.
  */
 export function Cases({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   if (cases.length === 0) return null
@@ -35,8 +39,8 @@ export function Cases({ dict, lang }: { dict: Dictionary; lang: Locale }) {
       </div>
 
       {hidden.length > 0 && (
-        <details className="group/more-cases mt-6">
-          <summary className="mx-auto flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-md border border-border-input px-5 font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150 md:w-fit [&::-webkit-details-marker]:hidden">
+        <details className="group/more-cases mt-6 flex flex-col">
+          <summary className="order-last mx-auto flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-md border border-border-input px-5 font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150 md:w-fit [&::-webkit-details-marker]:hidden">
             {/* One of the two is always `display: none`, so the accessible name follows the visible text. */}
             <span className="group-open/more-cases:hidden">
               {formatCount(hidden.length, lang, dict.cases.seeMore)}
@@ -46,7 +50,7 @@ export function Cases({ dict, lang }: { dict: Dictionary; lang: Locale }) {
             </span>
             <ChevronDownIcon className="size-5 shrink-0 group-open/more-cases:rotate-180 motion-safe:transition-transform motion-safe:duration-150" />
           </summary>
-          <div className="mt-6">
+          <div className="mt-6 supports-[selector(::details-content)]:mt-0 supports-[selector(::details-content)]:mb-6">
             <CaseGrid studies={hidden} dict={dict} lang={lang} />
           </div>
         </details>

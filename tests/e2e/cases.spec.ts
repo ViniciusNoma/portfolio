@@ -182,6 +182,31 @@ test.describe('see more', () => {
     }
   }
 
+  for (const width of [375, 1280]) {
+    test(`the control ends the open list and stays in view on closing, at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/en')
+      const top = async (target: Locator) => (await target.boundingBox())!.y
+      const summary = control(page)
+      const cards = page.locator('#cases article')
+      expect(await top(summary)).toBeGreaterThan(await top(cards.nth(3)))
+
+      await summary.click()
+      const last = (await cards.last().boundingBox())!
+      expect(await top(summary)).toBeGreaterThan(last.y + last.height)
+
+      // Closing from the end of the list leaves the reader at the control, not further down.
+      await summary.evaluate((element) =>
+        element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+      )
+      await summary.click()
+      await expect(visibleCards(page)).toHaveCount(4)
+      await expect(summary).toBeInViewport({ ratio: 1 })
+    })
+  }
+
   test('every list holds only list items', async ({ page }) => {
     await page.goto('/en')
     await control(page).click()
