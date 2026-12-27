@@ -61,7 +61,7 @@ it('the fixture has at least two cases, so "next case" is covered', () => {
 })
 
 // The order of the spec (issue #31), changed in #56: certificates third, fiscal fourth;
-// card data protection added last (#60).
+// card data protection (#60) and the articles page (#61) added last.
 it('the site cases are in the order of the home page', () => {
   expect(cases.map((study) => study.slug)).toEqual([
     'latam-payment-rails',
@@ -69,5 +69,6 @@ it('the site cases are in the order of the home page', () => {
     'certificate-issuing',
     'fiscal-compliance-v2-api',
     'card-data-protection',
+    'articles-page-static',
   ])
 })
