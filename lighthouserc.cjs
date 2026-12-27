@@ -18,6 +18,7 @@ module.exports = {
           '/cases/webhook-idempotency',
           '/cases/fiscal-compliance-v2-api',
           '/cases/certificate-issuing',
+          '/cases/articles-page-static',
         ].map((path) => `${baseUrl}/${lang}${path}`),
       ),
       numberOfRuns: 3,
