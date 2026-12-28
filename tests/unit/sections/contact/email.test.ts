@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const send = vi.fn()
 const constructed: unknown[][] = []
@@ -25,18 +25,22 @@ beforeEach(() => {
   send.mockReset()
   constructed.length = 0
 })
+afterEach(() => vi.restoreAllMocks())
 
 describe('sendContactEmail', () => {
   it('e-mails the owner with the visitor as reply-to', async () => {
     send.mockResolvedValue({ data: { id: '1' }, error: null })
     await sendContactEmail(input, config)
-    expect(send).toHaveBeenCalledWith({
-      from: defaultFrom,
-      to: 'owner@example.com',
-      replyTo: 'ada@example.com',
-      subject: '[Site] Ada Lovelace',
-      text: expect.stringContaining(input.message),
-    })
+    expect(send).toHaveBeenCalledWith(
+      {
+        from: defaultFrom,
+        to: 'owner@example.com',
+        replyTo: 'ada@example.com',
+        subject: '[Site] Ada Lovelace',
+        text: expect.stringContaining(input.message),
+      },
+      { signal: expect.any(AbortSignal) },
+    )
     expect(constructed[0]).toEqual(['re_test', undefined])
   })
 
@@ -60,6 +64,13 @@ describe('sendContactEmail', () => {
       error: { name: 'validation_error', message: 'bad from' },
     })
     await expect(sendContactEmail(input, config)).rejects.toThrow(/bad from/)
+  })
+
+  it('waits 10 seconds for Resend', async () => {
+    const timeout = vi.spyOn(AbortSignal, 'timeout')
+    send.mockResolvedValue({ data: { id: '1' }, error: null })
+    await sendContactEmail(input, config)
+    expect(timeout).toHaveBeenCalledWith(10_000)
   })
 
   it('throws without the API key or the recipient', async () => {
