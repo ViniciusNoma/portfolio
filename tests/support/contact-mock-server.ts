@@ -1,5 +1,5 @@
 /**
- * Stand-in for Resend, Cloudflare's siteverify and Upstash Redis, so the e2e tests never
+ * Stand-in for Resend, Cloudflare's siteverify, Upstash Redis and Sentry, so the e2e tests never
  * send an e-mail or touch a real service. Run with
  * `E2E_CONTACT_MOCK='<json>' node tests/support/contact-mock-server.ts`, the JSON being
  * `contactMockConfig` from `contact-mock.ts`. See `playwright.config.ts`.
@@ -7,7 +7,8 @@
  * - `POST /resend/emails` records the e-mail; a subject with `resendFailureName` fails.
  * - `POST /siteverify` accepts only `passToken` with the e2e secret key.
  * - `POST /upstash` runs the two rate limit scripts on in-memory counters.
- * - `/__…` routes let the tests read e-mails and steer the Upstash mock.
+ * - `POST /api/1/envelope/` records what is sent to Sentry.
+ * - `/__…` routes let the tests read e-mails and reports, and steer the Upstash mock.
  */
 import { createServer, type IncomingMessage } from 'node:http'
 
@@ -25,6 +26,8 @@ const {
 } = config
 
 const emails: SentEmail[] = []
+/** Raw Sentry envelopes. */
+const reports: string[] = []
 const counters = new Map<string, number>()
 /** Per-IP keys for which Upstash answers 500 ("Upstash down"). */
 const downKeys = new Set<string>()
@@ -103,6 +106,11 @@ createServer(async (request, response) => {
     } else {
       answer = upstash(JSON.parse(body) as (string | number)[])
     }
+  } else if (url.pathname === '/api/1/envelope/') {
+    reports.push(body)
+    answer = json(200, {})
+  } else if (url.pathname === '/__reports') {
+    answer = json(200, reports)
   } else if (url.pathname === '/__emails') {
     answer = json(200, emails)
   } else if (url.pathname === '/__upstash/down') {

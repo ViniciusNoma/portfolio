@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto'
 
-/** Port of the contact mock (`contact-mock-server.ts`): Resend, siteverify and Upstash. */
+/** Port of the contact mock (`contact-mock-server.ts`): Resend, siteverify, Upstash, Sentry. */
 export const contactMockPort = 3102
 export const contactMock = `http://localhost:${contactMockPort}`
 
@@ -9,6 +9,7 @@ export const e2eContactSecrets = {
   RESEND_API_KEY: 'e2e-resend-key-must-stay-on-the-server',
   TURNSTILE_SECRET_KEY: 'e2e-turnstile-secret-must-stay-on-the-server',
   UPSTASH_REDIS_REST_TOKEN: 'e2e-upstash-token-must-stay-on-the-server',
+  SENTRY_DSN: `http://e2e_sentry_key@localhost:${contactMockPort}/1`,
 } as const
 
 export const e2eContactTo = 'owner@example.com'
