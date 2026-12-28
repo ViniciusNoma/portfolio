@@ -14,6 +14,7 @@ const secrets = [
   'TURNSTILE_SECRET_KEY',
   'UPSTASH_REDIS_REST_URL',
   'UPSTASH_REDIS_REST_TOKEN',
+  'SENTRY_DSN',
 ]
 
 describe('Contact section', () => {
@@ -37,10 +38,21 @@ describe('Contact section', () => {
         secrets.some((name) => source.includes(name))
       )
     })
-    expect(users.sort()).toEqual(['email.ts', 'rate-limit.ts', 'turnstile.ts'])
+    expect(users.sort()).toEqual([
+      'email.ts',
+      'notify-error.ts',
+      'rate-limit.ts',
+      'turnstile.ts',
+    ])
     for (const file of [...users, 'submit.ts']) {
       expect(read(file), file).toMatch(/^import 'server-only'$/m)
     }
+  })
+
+  it('knows Sentry in one file only', () => {
+    expect(files.filter((file) => read(file).includes('@sentry/'))).toEqual([
+      'notify-error.ts',
+    ])
   })
 
   it('reaches the client only through the public Turnstile site key', () => {

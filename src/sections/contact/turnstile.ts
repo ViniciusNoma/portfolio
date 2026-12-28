@@ -12,8 +12,9 @@ type Options = {
 }
 
 /**
- * Checks a Turnstile token with Cloudflare's `siteverify`. Without the secret key every
- * token is refused (decided with the owner: no message goes out unverified).
+ * Checks a Turnstile token with Cloudflare's `siteverify`. Throws when the check itself
+ * fails, as without the secret key: the caller refuses the message (decided with the
+ * owner: no message goes out unverified).
  */
 export async function verifyTurnstile(
   token: string,
@@ -24,12 +25,7 @@ export async function verifyTurnstile(
     fetch: fetchImpl = fetch,
   }: Options = {},
 ): Promise<boolean> {
-  if (!secret) {
-    console.error(
-      '[contact] TURNSTILE_SECRET_KEY is not set: refusing the message.',
-    )
-    return false
-  }
+  if (!secret) throw new Error('TURNSTILE_SECRET_KEY is not set')
   const body = new URLSearchParams({ secret, response: token })
   if (ip) body.set('remoteip', ip)
   const response = await fetchImpl(endpoint, {
@@ -45,10 +41,12 @@ export async function verifyTurnstile(
     'error-codes'?: string[]
   }
   if (result.success !== true) {
-    console.warn(
-      '[contact] Turnstile refused the token:',
-      result['error-codes'],
-    )
+    const codes = result['error-codes'] ?? []
+    // The key is wrong, not the token: every message would be refused.
+    if (codes.includes('invalid-input-secret')) {
+      throw new Error('Cloudflare refused TURNSTILE_SECRET_KEY')
+    }
+    console.warn('[contact] Turnstile refused the token:', codes)
     return false
   }
   return true

@@ -50,16 +50,29 @@ describe('verifyTurnstile', () => {
     ).toBe(false)
   })
 
-  it('refuses every token without the secret key, without calling Cloudflare', async () => {
+  it('throws without the secret key, without calling Cloudflare', async () => {
     const fetch = fakeFetch({ success: true })
-    expect(
-      await verifyTurnstile('token', undefined, {
+    await expect(
+      verifyTurnstile('token', undefined, {
         secret: undefined,
         endpoint,
         fetch,
       }),
-    ).toBe(false)
+    ).rejects.toThrow(/TURNSTILE_SECRET_KEY/)
     expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('throws when Cloudflare refuses the secret key', async () => {
+    await expect(
+      verifyTurnstile('token', undefined, {
+        secret: 'wrong',
+        endpoint,
+        fetch: fakeFetch({
+          success: false,
+          'error-codes': ['invalid-input-secret'],
+        }),
+      }),
+    ).rejects.toThrow(/TURNSTILE_SECRET_KEY/)
   })
 
   it('throws when siteverify answers with an HTTP error', async () => {

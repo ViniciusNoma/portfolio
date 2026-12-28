@@ -57,6 +57,12 @@ describe('parseEnv', () => {
     ).toMatchObject({ UPSTASH_REDIS_REST_URL: 'https://kv.example.dev' })
   })
 
+  it('accepts the Sentry DSN and rejects a malformed one', () => {
+    const sentry = { SENTRY_DSN: 'https://key@o1.ingest.sentry.io/2' }
+    expect(parseEnv(sentry)).toEqual(sentry)
+    expect(() => parseEnv({ SENTRY_DSN: 'nope' })).toThrow(/SENTRY_DSN/)
+  })
+
   it('rejects malformed values', () => {
     expect(() => parseEnv({ UPSTASH_REDIS_REST_URL: 'not-a-url' })).toThrow(
       /UPSTASH_REDIS_REST_URL/,

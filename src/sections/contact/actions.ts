@@ -3,6 +3,7 @@
 import { headers } from 'next/headers'
 
 import { sendContactEmail } from './email'
+import { notifyError } from './notify-error'
 import { createRateLimit } from './rate-limit'
 import type { ContactState } from './state'
 import { submitContact } from './submit'
@@ -26,5 +27,6 @@ export async function sendContactMessage(
     verifyTurnstile,
     rateLimit: createRateLimit(),
     sendEmail: sendContactEmail,
+    notifyError,
   })
 }
