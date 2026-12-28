@@ -18,7 +18,7 @@ type Options = {
 /**
  * 3 messages per hour per IP (sliding window) and 50 per day site-wide, in Upstash
  * Redis. Returns `null` without the Upstash variables: the limit is off (development).
- * Errors (Upstash down) reach the caller, which sends the message anyway.
+ * Errors (Upstash down or too slow) reach the caller, which sends the message anyway.
  */
 export function createRateLimit({
   url = env.UPSTASH_REDIS_REST_URL,
@@ -42,8 +42,15 @@ export function createRateLimit({
   return async (ip) => {
     // The IP is stored only as a keyed hash.
     const ipKey = createHmac('sha256', token).update(ip).digest('hex')
-    if (!(await perIp.limit(ipKey)).success) return 'ip-limit'
-    if (!(await siteWide.limit('all')).success) return 'daily-cap'
+    if (!(await isAllowed(perIp, ipKey))) return 'ip-limit'
+    if (!(await isAllowed(siteWide, 'all'))) return 'daily-cap'
     return 'ok'
   }
+}
+
+/** Upstash answers a timeout as a success, which would hide that the limit is not working. */
+async function isAllowed(limiter: Ratelimit, key: string): Promise<boolean> {
+  const { success, reason } = await limiter.limit(key)
+  if (reason === 'timeout') throw new Error('Upstash did not answer in time')
+  return success
 }
