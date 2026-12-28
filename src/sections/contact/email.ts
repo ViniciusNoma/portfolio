@@ -29,6 +29,10 @@ export async function sendContactEmail(
   if (!apiKey || !to) {
     throw new Error('RESEND_API_KEY or CONTACT_TO_EMAIL is not set')
   }
+  // Resend accepts and "delivers" to its test domain, but nobody reads that inbox.
+  if (to.toLowerCase().endsWith('@resend.dev')) {
+    throw new Error('CONTACT_TO_EMAIL is a @resend.dev address nobody reads')
+  }
   const resend = new Resend(apiKey, baseUrl ? { baseUrl } : undefined)
   const { error } = await resend.emails.send({
     from,

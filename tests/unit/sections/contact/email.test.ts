@@ -71,4 +71,19 @@ describe('sendContactEmail', () => {
     ).rejects.toThrow(/CONTACT_TO_EMAIL/)
     expect(send).not.toHaveBeenCalled()
   })
+
+  it('refuses a @resend.dev recipient, which nobody reads', async () => {
+    for (const to of ['delivered@resend.dev', 'Onboarding@Resend.dev']) {
+      await expect(sendContactEmail(input, { ...config, to })).rejects.toThrow(
+        /CONTACT_TO_EMAIL/,
+      )
+    }
+    expect(send).not.toHaveBeenCalled()
+  })
+
+  it('still accepts onboarding@resend.dev as the sender', async () => {
+    send.mockResolvedValue({ data: { id: '1' }, error: null })
+    await sendContactEmail(input, { ...config, from: 'onboarding@resend.dev' })
+    expect(send.mock.calls[0]![0].from).toBe('onboarding@resend.dev')
+  })
 })
