@@ -2,6 +2,7 @@ import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
 import { CvLinks, cvLinksFor } from '@/components/layout/cv-menu'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
 import { Section } from '@/components/ui/section'
+import { Subheading } from '@/components/ui/subheading'
 import { links } from '@/content/site'
 
 import { ContactForm } from './contact-form'
@@ -11,8 +12,6 @@ import { EmailMessage } from './email-message'
 /** Turnstile's language code for each page. */
 const turnstileLanguage: Record<Locale, string> = { pt: 'pt-br', en: 'en' }
 
-const subheading =
-  'text-sm font-semibold tracking-wide text-text-muted uppercase'
 // No `display` here: the button and its no-JS link each set their own.
 const outlineButton =
   'h-10 items-center rounded-md border border-border-input px-3 text-sm font-medium hover:bg-bg motion-safe:transition-colors motion-safe:duration-150'
@@ -73,7 +72,7 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
         </div>
 
         <div data-contact-links className="md:col-start-1 md:row-start-2">
-          <h3 className={subheading}>{contact.email}</h3>
+          <Subheading>{contact.email}</Subheading>
           <p className="mt-3 flex items-center gap-2 font-medium">
             <MailIcon className="size-5 shrink-0 text-text-muted" />
             <a
@@ -124,7 +123,7 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
             </li>
           </ul>
 
-          <h3 className={`mt-8 ${subheading}`}>{dict.cv.button}</h3>
+          <Subheading className="mt-8">{dict.cv.button}</Subheading>
           <CvLinks
             label={dict.cv.button}
             links={cvLinksFor(dict, lang)}

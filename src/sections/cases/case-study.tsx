@@ -1,4 +1,5 @@
 import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
+import { Subheading } from '@/components/ui/subheading'
 import type { CaseStudy } from '@/content/cases'
 import type { LocalizedParagraphs } from '@/content/localized'
 
@@ -14,8 +15,6 @@ function Paragraphs({
 
 const sectionTitle = 'text-xl font-semibold text-text md:text-2xl'
 const subTitle = 'font-semibold text-text'
-const sideTitle =
-  'text-sm font-semibold tracking-wide text-text-muted uppercase'
 
 /**
  * A case study: title, company and period, result, the four sections, the limits if any and the stack. On
@@ -54,9 +53,9 @@ export function CaseStudyArticle({
           data-case-result
           className="rounded-lg border border-border bg-surface p-5 lg:col-start-2 lg:row-start-1"
         >
-          <h2 id="case-result" className={sideTitle}>
+          <Subheading as="h2" id="case-result">
             {dict.cases.result}
-          </h2>
+          </Subheading>
           {highlight && (
             <p className="mt-3 flex items-baseline gap-2">
               <span className="text-3xl font-semibold whitespace-nowrap text-accent">
@@ -137,9 +136,9 @@ export function CaseStudyArticle({
           aria-labelledby="case-stack"
           className="self-start lg:col-start-2 lg:row-start-2"
         >
-          <h2 id="case-stack" className={sideTitle}>
+          <Subheading as="h2" id="case-stack">
             {dict.cases.stack}
-          </h2>
+          </Subheading>
           <dl className="mt-3 space-y-3 text-sm">
             {study.stack.map((item) => (
               <div key={item.name}>

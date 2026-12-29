@@ -4,12 +4,10 @@ import {
   type Locale,
 } from '@/app/[lang]/dictionaries'
 import { Section, SectionTitle } from '@/components/ui/section'
+import { Subheading } from '@/components/ui/subheading'
 import { certifications, education, jobs, type Job } from '@/content/timeline'
 
 import { formatMonth } from './format-month'
-
-const subheading =
-  'text-sm font-semibold tracking-wide text-text-muted uppercase'
 
 export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const { about } = dict
@@ -46,7 +44,7 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
             ))}
           </div>
 
-          <h3 className={`${subheading} mt-10 md:mt-14`}>{about.experience}</h3>
+          <Subheading className="mt-10 md:mt-14">{about.experience}</Subheading>
           <ol data-about-timeline className="mt-6 space-y-9 md:space-y-12">
             {jobs.map((job) => (
               <JobEntry key={job.id} job={job} dict={dict} lang={lang} />
@@ -59,7 +57,7 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:col-start-2 lg:grid-cols-1"
         >
           <div data-about-languages className="col-span-2 md:col-span-1">
-            <h3 className={subheading}>{about.languages}</h3>
+            <Subheading>{about.languages}</Subheading>
             <ul className="mt-4 space-y-1">
               {about.languageLevels.map(({ name, level }) => (
                 <li key={name}>
@@ -70,14 +68,14 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
             </ul>
           </div>
           <div>
-            <h3 className={subheading}>{about.education}</h3>
+            <Subheading>{about.education}</Subheading>
             <p className="mt-4 font-medium">{about.degree}</p>
             <p className="text-sm text-text-muted">
               {education.institution} · {education.start}–{education.end}
             </p>
           </div>
           <div>
-            <h3 className={subheading}>{about.certifications}</h3>
+            <Subheading>{about.certifications}</Subheading>
             <ul className="mt-4 space-y-3">
               {certifications.map((certification) => (
                 <li key={certification.name}>
