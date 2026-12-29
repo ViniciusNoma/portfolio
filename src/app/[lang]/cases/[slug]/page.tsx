@@ -10,7 +10,7 @@ import { CaseStudyArticle } from '@/sections/cases/case-study'
 import { getDictionary, hasLocale } from '../../dictionaries'
 import { caseMetadata, casePath, caseSubpath, homePath } from '../../seo'
 
-// Only the cases in `content/cases.ts` exist. An unknown slug never gets here: `proxy.ts`
+// Only the cases in `content/cases/` exist. An unknown slug never gets here: `proxy.ts`
 // rewrites it to the localized 404 page.
 export const dynamicParams = false
 

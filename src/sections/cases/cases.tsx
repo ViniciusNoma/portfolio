@@ -9,7 +9,7 @@ import { CaseCard } from './case-card'
 const visibleCount = 4
 
 /**
- * Case studies, in the order of `content/cases.ts`. Not rendered while there is none.
+ * Case studies, in the order of `content/cases/index.ts`. Not rendered while there is none.
  * "See more" is a native `<details>`: it works without JavaScript, and the hidden cases
  * stay in the HTML for search engines and find-in-page.
  *

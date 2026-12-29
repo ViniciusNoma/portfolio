@@ -23,7 +23,7 @@ export const cvPaths: Record<Locale, string> = {
 
 /**
  * Page sections, in order. The ids are the same in both languages (`/en#projects`). `cases`
- * is hidden while `content/cases.ts` is empty: use `visibleSectionIds`.
+ * is hidden while the list in `content/cases/` is empty: use `visibleSectionIds`.
  */
 export const sectionIds = [
   'cases',
