@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 
+import { Button } from '@/components/ui/button'
+
 type Props = {
   message: string
   sendAnotherLabel: string
@@ -28,13 +30,15 @@ export function ContactSuccess({
       <p role="status" className="font-medium text-success">
         {message}
       </p>
-      <button
+      <Button
         type="button"
         onClick={onSendAnother}
-        className="mt-4 inline-flex h-10 items-center rounded-md border border-border-input px-4 text-sm font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150"
+        variant="outline"
+        size="medium"
+        className="mt-4"
       >
         {sendAnotherLabel}
-      </button>
+      </Button>
     </div>
   )
 }

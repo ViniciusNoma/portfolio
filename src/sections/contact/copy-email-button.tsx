@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
+import { Button } from '@/components/ui/button'
+
 const copiedForMs = 2000
 
 /**
@@ -13,12 +15,10 @@ export function CopyEmailButton({
   email,
   label,
   copiedLabel,
-  className = '',
 }: {
   email: string
   label: string
   copiedLabel: string
-  className?: string
 }) {
   const [copied, setCopied] = useState(false)
 
@@ -39,14 +39,16 @@ export function CopyEmailButton({
 
   return (
     <>
-      <button
+      <Button
         type="button"
         onClick={copy}
         data-copied={copied || undefined}
-        className={`${className} data-copied:text-success`}
+        variant="outlineOnSurface"
+        size="small"
+        className="data-copied:text-success"
       >
         {copied ? copiedLabel : label}
-      </button>
+      </Button>
       <span role="status" className="sr-only">
         {copied ? copiedLabel : ''}
       </span>

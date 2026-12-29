@@ -1,5 +1,6 @@
 import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
 import { CvLinks, cvLinksFor } from '@/components/layout/cv-menu'
+import { Button } from '@/components/ui/button'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
 import { Section } from '@/components/ui/section'
 import { Subheading } from '@/components/ui/subheading'
@@ -12,9 +13,6 @@ import { EmailMessage } from './email-message'
 /** Turnstile's language code for each page. */
 const turnstileLanguage: Record<Locale, string> = { pt: 'pt-br', en: 'en' }
 
-// No `display` here: the button and its no-JS link each set their own.
-const outlineButton =
-  'h-10 items-center rounded-md border border-border-input px-3 text-sm font-medium hover:bg-bg motion-safe:transition-colors motion-safe:duration-150'
 const profileLink =
   'inline-flex h-11 items-center gap-2 font-medium underline-offset-4 hover:text-accent hover:underline'
 
@@ -83,19 +81,23 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
             </a>
           </p>
           <div className="mt-3">
-            <CopyEmailButton
-              email={links.email}
-              label={contact.copyEmail}
-              copiedLabel={contact.copied}
-              className={`${outlineButton} inline-flex noscript:hidden`}
-            />
+            <div className="noscript:hidden">
+              <CopyEmailButton
+                email={links.email}
+                label={contact.copyEmail}
+                copiedLabel={contact.copied}
+              />
+            </div>
             {/* Without JavaScript the clipboard is out of reach: open the mail app. */}
-            <a
-              href={`mailto:${links.email}`}
-              className={`${outlineButton} hidden noscript:inline-flex`}
-            >
-              {contact.copyEmail}
-            </a>
+            <div className="hidden noscript:block">
+              <Button
+                href={`mailto:${links.email}`}
+                variant="outlineOnSurface"
+                size="small"
+              >
+                {contact.copyEmail}
+              </Button>
+            </div>
           </div>
 
           <ul aria-label={dict.hero.socialLabel} className="mt-8 space-y-1">

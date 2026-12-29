@@ -10,6 +10,7 @@ import {
 } from 'react'
 
 import type { Dictionary } from '@/app/[lang]/dictionaries'
+import { Button } from '@/components/ui/button'
 
 import { sendContactMessage } from './actions'
 import { ContactFormField } from './contact-field'
@@ -202,13 +203,15 @@ function FormRound({
         </p>
       )}
 
-      <button
+      <Button
         type="submit"
         disabled={pending}
-        className="inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-accent-fg underline-offset-4 hover:underline disabled:cursor-wait disabled:opacity-70"
+        variant="filled"
+        size="large"
+        className="disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? texts.sending : texts.submit}
-      </button>
+      </Button>
     </form>
   )
 }
