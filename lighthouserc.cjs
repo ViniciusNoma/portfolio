@@ -10,7 +10,7 @@ const minScore = { minScore: 0.95, aggregationMethod: 'median-run' }
 module.exports = {
   ci: {
     collect: {
-      // The home pages and every case page (slugs from src/content/cases.ts).
+      // The home pages and every case page (slugs from src/content/cases/).
       url: ['pt', 'en'].flatMap((lang) =>
         [
           '',

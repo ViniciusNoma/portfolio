@@ -1,5 +1,6 @@
 import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
-import type { CaseStudy, LocalizedParagraphs } from '@/content/cases'
+import type { CaseStudy } from '@/content/cases'
+import type { LocalizedParagraphs } from '@/content/localized'
 
 function Paragraphs({
   text,
