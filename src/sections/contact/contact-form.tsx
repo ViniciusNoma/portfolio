@@ -12,6 +12,7 @@ import {
 import type { Dictionary } from '@/app/[lang]/dictionaries'
 
 import { sendContactMessage } from './actions'
+import { ContactSuccess } from './contact-success'
 import { EmailMessage } from './email-message'
 import {
   contactFields,
@@ -78,7 +79,6 @@ function FormRound({
   })
   const [invalid, setInvalid] = useState<ContactField[]>([])
   const formRef = useRef<HTMLFormElement>(null)
-  const successRef = useRef<HTMLDivElement>(null)
   const { containerRef, loadWidget, resetWidget } = useTurnstile({
     siteKey,
     language: turnstileLanguage,
@@ -94,14 +94,10 @@ function FormRound({
     if (focusOnMount) focusField(formRef.current, 'name')
   }, [focusOnMount])
 
-  // After each answer: focus the success message or the first invalid field, and get a
-  // fresh Turnstile token.
+  // After an answer that is not a success: focus the first invalid field, and get a fresh
+  // Turnstile token.
   useEffect(() => {
-    if (state.status === 'idle') return
-    if (state.status === 'success') {
-      successRef.current?.focus()
-      return
-    }
+    if (state.status === 'idle' || state.status === 'success') return
     if (state.status === 'invalid')
       focusField(formRef.current, state.invalid[0])
     resetWidget()
@@ -142,23 +138,11 @@ function FormRound({
 
   if (state.status === 'success') {
     return (
-      <div
-        ref={successRef}
-        tabIndex={-1}
-        data-contact-success
-        className="rounded-lg border border-border bg-bg p-4 md:p-6"
-      >
-        <p role="status" className="font-medium text-success">
-          {texts.success}
-        </p>
-        <button
-          type="button"
-          onClick={onSendAnother}
-          className="mt-4 inline-flex h-10 items-center rounded-md border border-border-input px-4 text-sm font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150"
-        >
-          {texts.sendAnother}
-        </button>
-      </div>
+      <ContactSuccess
+        message={texts.success}
+        sendAnotherLabel={texts.sendAnother}
+        onSendAnother={onSendAnother}
+      />
     )
   }
 
