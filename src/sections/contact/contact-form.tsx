@@ -21,7 +21,7 @@ import {
   validateContact,
   type ContactField,
 } from './schema'
-import { honeypotField, initialContactState } from './state'
+import { honeypotField, initialContactState, type ContactState } from './state'
 import { useTurnstile } from './use-turnstile'
 
 export type ContactFormTexts = Dictionary['contact']['form']
@@ -32,6 +32,15 @@ type Props = {
   siteKey: string
   /** Turnstile's language code for the page. */
   turnstileLanguage: string
+}
+
+/** The answers that show a message above the button, and its key in `texts.errors`. */
+const formErrorKeys: Partial<
+  Record<ContactState['status'], keyof ContactFormTexts['errors']>
+> = {
+  'send-failed': 'sendFailed',
+  'rate-limited': 'rateLimited',
+  'verify-failed': 'verifyFailed',
 }
 
 function focusField(
@@ -144,14 +153,7 @@ function FormRound({
     )
   }
 
-  const formError =
-    state.status === 'send-failed'
-      ? texts.errors.sendFailed
-      : state.status === 'rate-limited'
-        ? texts.errors.rateLimited
-        : state.status === 'verify-failed'
-          ? texts.errors.verifyFailed
-          : undefined
+  const errorKey = formErrorKeys[state.status]
 
   // Below `md` the form sits straight on the card: the Turnstile widget needs 300 px.
   return (
@@ -194,9 +196,9 @@ function FormRound({
 
       <div ref={containerRef} data-turnstile className="empty:hidden" />
 
-      {formError && (
+      {errorKey && (
         <p role="alert" data-contact-error className="text-sm text-error">
-          <EmailMessage text={formError} email={email} />
+          <EmailMessage text={texts.errors[errorKey]} email={email} />
         </p>
       )}
 
