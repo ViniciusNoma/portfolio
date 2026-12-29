@@ -62,6 +62,10 @@ pnpm test:e2e
 
 The e2e tests run against a production build, with local mocks of the external services.
 
+## Change the code
+
+The [code guide](docs/code-guide.md) says where things are, how to make common changes and how to check them.
+
 ## License
 
 The code is released under the [MIT License](LICENSE). Texts, photos and résumé files are © Vinicius Noma, all rights reserved. Technology logos are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
