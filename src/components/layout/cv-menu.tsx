@@ -4,6 +4,7 @@ import {
   type Dictionary,
   type Locale,
 } from '@/app/[lang]/dictionaries'
+import { Button, buttonClass } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,9 +31,6 @@ export function cvLinksFor(dict: Dictionary, lang: Locale): CvLink[] {
   )
 }
 
-const buttonClass =
-  'inline-flex h-10 items-center gap-1.5 rounded-md bg-accent px-3 text-sm font-medium text-accent-fg underline-offset-4 hover:underline'
-
 /**
  * Résumé button with a menu of the PDFs, the page's language first.
  * A Server Component: the client part is the Radix wrapper in `ui/dropdown-menu`.
@@ -43,7 +41,9 @@ export function CvMenu({ label, links }: { label: string; links: CvLink[] }) {
     <>
       <div className="noscript:hidden">
         <DropdownMenu>
-          <DropdownMenuTrigger className={buttonClass}>
+          <DropdownMenuTrigger
+            className={buttonClass({ variant: 'filled', size: 'small' })}
+          >
             {label}
             <ChevronDownIcon className="size-4" />
           </DropdownMenuTrigger>
@@ -77,14 +77,15 @@ export function CvLinks({
     <ul aria-label={label} className={`flex-wrap gap-2 ${className}`}>
       {links.map((link) => (
         <li key={link.href}>
-          <a
+          <Button
             href={link.href}
             hrefLang={link.hrefLang}
             download
-            className="inline-flex h-10 items-center rounded-md border border-border-input px-3 text-sm font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150"
+            variant="outline"
+            size="small"
           >
             {link.label}
-          </a>
+          </Button>
         </li>
       ))}
     </ul>
