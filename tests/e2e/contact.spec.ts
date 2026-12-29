@@ -270,6 +270,25 @@ for (const lang of langs) {
       )
     })
 
+    test('send error: tells the owner, without visitor data', async ({
+      page,
+    }) => {
+      const reports = async () =>
+        (await (await fetch(`${contactMock}/__reports`)).json()) as string[]
+      const before = (await reports()).length
+      await openContact(page, lang)
+      const values = await fillForm(page, lang, { name: resendFailureName })
+      await submit(page, lang)
+      await expect(form(page).getByRole('alert')).toBeVisible()
+      await expect
+        .poll(async () => (await reports()).slice(before).join('\n'))
+        .toContain('"kind":"send-failed"')
+      const sent = (await reports()).join('\n')
+      for (const value of Object.values(values)) {
+        expect(sent).not.toContain(value)
+      }
+    })
+
     test('with Upstash down, the message still arrives', async ({ page }) => {
       const ip = await openContact(page, lang)
       await fetch(`${contactMock}/__upstash/down?ipKey=${ipKey(ip)}`)
@@ -486,9 +505,11 @@ test.describe('Contact keys', () => {
         const path = join(dir, name)
         return statSync(path).isDirectory() ? files(path) : [path]
       })
+    // Sentry runs on the server only: neither its key nor its code.
+    const serverOnly = [...secrets, '__SENTRY__', 'sentry.javascript']
     const leaks = files('.next/static').filter((path) => {
       const content = readFileSync(path)
-      return secrets.some((secret) => content.includes(secret))
+      return serverOnly.some((text) => content.includes(text))
     })
     expect(leaks).toEqual([])
   })

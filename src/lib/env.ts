@@ -39,10 +39,14 @@ const schema = z.object({
   TURNSTILE_VERIFY_URL: optionalUrl,
   UPSTASH_REDIS_REST_URL: optionalUrl,
   UPSTASH_REDIS_REST_TOKEN: optional,
+  /** Where contact form failures are reported; see `contact/notify-error.ts`. */
+  SENTRY_DSN: optionalHttpUrl,
   /** Public origin of the site (`https://<domain>`); see `lib/site-url.ts`. */
   SITE_URL: optionalHttpUrl,
   /** Set by Vercel: the production domain, without protocol. */
   VERCEL_PROJECT_PRODUCTION_URL: optional,
+  /** Set by Vercel: `production`, `preview` or `development`. */
+  VERCEL_ENV: optional,
 })
 
 export type Env = z.infer<typeof schema>

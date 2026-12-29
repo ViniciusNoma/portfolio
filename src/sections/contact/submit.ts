@@ -1,5 +1,6 @@
 import 'server-only'
 
+import type { NotifyError } from './notify-error'
 import type { RateLimit } from './rate-limit'
 import { validateContact, type ContactInput } from './schema'
 import { honeypotField, turnstileField, type ContactState } from './state'
@@ -9,6 +10,8 @@ export type ContactDeps = {
   /** `null` when the limit is off (no Upstash variables). */
   rateLimit: RateLimit | null
   sendEmail: (input: ContactInput) => Promise<void>
+  /** Tells the owner. Not called for the visitor's mistakes, the per-IP limit or bots. */
+  notifyError: NotifyError
 }
 
 const text = (form: FormData, name: string) => {
@@ -24,7 +27,7 @@ const text = (form: FormData, name: string) => {
 export async function submitContact(
   form: FormData,
   ip: string | undefined,
-  { verifyTurnstile, rateLimit, sendEmail }: ContactDeps,
+  { verifyTurnstile, rateLimit, sendEmail, notifyError }: ContactDeps,
 ): Promise<ContactState> {
   // 1. A filled honeypot is a bot: answer "success" and send nothing.
   if (text(form, honeypotField) !== '') return { status: 'success' }
@@ -47,6 +50,7 @@ export async function submitContact(
     }
   } catch (error) {
     console.error('[contact] Could not verify the Turnstile token:', error)
+    notifyError('turnstile-error', error)
     return { status: 'verify-failed' }
   }
 
@@ -57,10 +61,12 @@ export async function submitContact(
       if (limit === 'ip-limit') return { status: 'rate-limited' }
       if (limit === 'daily-cap') {
         console.warn('[contact] Daily cap reached: message refused.')
+        notifyError('daily-cap')
         return { status: 'send-failed' }
       }
     } catch (error) {
       console.error('[contact] Rate limit unavailable, sending anyway:', error)
+      notifyError('rate-limit-unavailable', error)
     }
   }
 
@@ -70,6 +76,7 @@ export async function submitContact(
     return { status: 'success' }
   } catch (error) {
     console.error('[contact] Could not send the message:', error)
+    notifyError('send-failed', error)
     return { status: 'send-failed' }
   }
 }

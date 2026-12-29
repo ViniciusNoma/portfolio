@@ -39,12 +39,21 @@ function deps(
     calls.push('resend')
     if (overrides.send) await overrides.send()
   })
+  const notifyError = vi.fn<ContactDeps['notifyError']>()
   const value: ContactDeps = {
     verifyTurnstile,
     rateLimit: overrides.limitOff ? null : rateLimit,
     sendEmail,
+    notifyError,
   }
-  return { calls, verifyTurnstile, rateLimit, sendEmail, deps: value }
+  return {
+    calls,
+    verifyTurnstile,
+    rateLimit,
+    sendEmail,
+    notifyError,
+    deps: value,
+  }
 }
 
 beforeEach(() => {
@@ -185,5 +194,40 @@ describe('submitContact', () => {
     })
     expect(mock.calls).toEqual(['turnstile', 'limit', 'resend'])
     expect(console.error).toHaveBeenCalled()
+  })
+})
+
+describe('submitContact tells the owner', () => {
+  const failure = new Error('down')
+  const fail = async () => {
+    throw failure
+  }
+
+  it.each([
+    ['send-failed', { send: fail }, [failure]],
+    ['turnstile-error', { verify: fail }, [failure]],
+    ['rate-limit-unavailable', { limit: fail }, [failure]],
+    ['daily-cap', { limit: async () => 'daily-cap' as const }, []],
+  ])('%s', async (kind, overrides, error) => {
+    const mock = deps(overrides)
+    await submitContact(validForm(), '203.0.113.7', mock.deps)
+    expect(mock.notifyError.mock.calls).toEqual([[kind, ...error]])
+  })
+
+  it.each([
+    ['a sent message', validForm(), {}],
+    ['a filled honeypot', validForm({ website: 'x' }), {}],
+    ['invalid fields', validForm({ name: 'A' }), {}],
+    ['a missing token', validForm({ 'cf-turnstile-response': '' }), {}],
+    ['a refused token', validForm(), { verify: async () => false }],
+    [
+      'the per-IP limit',
+      validForm(),
+      { limit: async () => 'ip-limit' as const },
+    ],
+  ])('but not about %s', async (_case, data, overrides) => {
+    const mock = deps(overrides)
+    await submitContact(data, '203.0.113.7', mock.deps)
+    expect(mock.notifyError).not.toHaveBeenCalled()
   })
 })
