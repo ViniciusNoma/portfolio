@@ -18,10 +18,7 @@ import {
   WebhookIdempotencyDiagram,
   webhookIdempotencyDescription,
 } from './diagrams/webhook-idempotency'
-import type { Localized } from './projects'
-
-/** Paragraphs of text in each language. */
-export type LocalizedParagraphs = Record<Locale, readonly string[]>
+import type { Localized, LocalizedParagraphs } from './localized'
 
 /** A technical case study: a card on the home page and a page of its own. */
 export type CaseStudy = {
