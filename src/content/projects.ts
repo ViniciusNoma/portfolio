@@ -1,6 +1,6 @@
-import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
+import type { Dictionary } from '@/app/[lang]/dictionaries'
 
-export type Localized = Record<Locale, string>
+import type { Localized } from './localized'
 
 /** A page of the repository worth opening first; the label is in the dictionaries. */
 export type ProjectLink = {

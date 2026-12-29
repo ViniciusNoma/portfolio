@@ -1,6 +1,6 @@
 import type { Locale } from '@/app/[lang]/dictionaries'
 
-import type { Localized } from '../projects'
+import type { Localized } from '../localized'
 
 import {
   Arrow,

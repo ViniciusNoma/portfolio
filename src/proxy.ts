@@ -39,7 +39,7 @@ export const notFoundPath = (locale: Locale) => `/${locale}/page-not-found`
 /** `/<locale>/cases/<slug>` and the files below it, such as its Open Graph image. */
 const casePage = /^\/(?:pt|en)\/cases\/([^/]+)(?:\/opengraph-image\/[^/]+)?$/
 
-/** A page of a case in `content/cases.ts`, or one of its Open Graph images. */
+/** A page of a case in `content/cases/`, or one of its Open Graph images. */
 export function isCasePage(pathname: string): boolean {
   const slug = casePage.exec(pathname)?.[1]
   return slug !== undefined && cases.some((study) => study.slug === slug)
