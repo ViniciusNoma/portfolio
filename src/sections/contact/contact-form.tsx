@@ -20,7 +20,7 @@ import {
   type ContactField,
 } from './schema'
 import { honeypotField, initialContactState } from './state'
-import { loadTurnstile } from './turnstile-widget'
+import { useTurnstile } from './use-turnstile'
 
 export type ContactFormTexts = Dictionary['contact']['form']
 
@@ -79,8 +79,11 @@ function FormRound({
   const [invalid, setInvalid] = useState<ContactField[]>([])
   const formRef = useRef<HTMLFormElement>(null)
   const successRef = useRef<HTMLDivElement>(null)
-  const widgetRef = useRef<HTMLDivElement>(null)
-  const widgetId = useRef<string | undefined>(undefined)
+  const { containerRef, loadWidget, resetWidget } = useTurnstile({
+    siteKey,
+    language: turnstileLanguage,
+    loadOnMount: focusOnMount,
+  })
 
   // Fields the server found invalid (normally the client already caught them).
   const serverInvalid = state.status === 'invalid' ? state.invalid : []
@@ -91,45 +94,8 @@ function FormRound({
     if (focusOnMount) focusField(formRef.current, 'name')
   }, [focusOnMount])
 
-  // Turnstile loads on the first focus inside the form, so visitors who never use it
-  // never call Cloudflare (and the page loads no third-party script).
-  const [turnstileWanted, setTurnstileWanted] = useState(focusOnMount)
-
-  // Turnstile widget, in the page's language and theme; re-rendered when the theme changes.
-  useEffect(() => {
-    const container = widgetRef.current
-    if (!container || !turnstileWanted) return
-    let cancelled = false
-    const root = document.documentElement
-    const render = async () => {
-      const turnstile = await loadTurnstile()
-      if (cancelled) return
-      if (widgetId.current) turnstile.remove(widgetId.current)
-      widgetId.current = turnstile.render(container, {
-        sitekey: siteKey,
-        language: turnstileLanguage,
-        theme: root.classList.contains('dark') ? 'dark' : 'light',
-        size: 'flexible',
-      })
-    }
-    render().catch((error: unknown) => console.error(error))
-    let dark = root.classList.contains('dark')
-    const observer = new MutationObserver(() => {
-      if (root.classList.contains('dark') === dark) return
-      dark = !dark
-      render().catch((error: unknown) => console.error(error))
-    })
-    observer.observe(root, { attributes: true, attributeFilter: ['class'] })
-    return () => {
-      cancelled = true
-      observer.disconnect()
-      if (widgetId.current) window.turnstile?.remove(widgetId.current)
-      widgetId.current = undefined
-    }
-  }, [siteKey, turnstileLanguage, turnstileWanted])
-
   // After each answer: focus the success message or the first invalid field, and get a
-  // fresh Turnstile token (a token is good for one check only).
+  // fresh Turnstile token.
   useEffect(() => {
     if (state.status === 'idle') return
     if (state.status === 'success') {
@@ -138,8 +104,8 @@ function FormRound({
     }
     if (state.status === 'invalid')
       focusField(formRef.current, state.invalid[0])
-    if (widgetId.current) window.turnstile?.reset(widgetId.current)
-  }, [state])
+    resetWidget()
+  }, [state, resetWidget])
 
   function onBlur(field: ContactField) {
     const valid = isFieldValid(field, values[field])
@@ -255,7 +221,7 @@ function FormRound({
       aria-label={texts.label}
       noValidate
       onSubmit={onSubmit}
-      onFocus={() => setTurnstileWanted(true)}
+      onFocus={loadWidget}
       className="relative space-y-5 md:rounded-lg md:border md:border-border md:bg-bg md:p-6"
     >
       {contactFields.map((name) => (
@@ -287,7 +253,7 @@ function FormRound({
         />
       </div>
 
-      <div ref={widgetRef} data-turnstile className="empty:hidden" />
+      <div ref={containerRef} data-turnstile className="empty:hidden" />
 
       {formError && (
         <p role="alert" data-contact-error className="text-sm text-error">
