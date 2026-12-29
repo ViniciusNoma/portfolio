@@ -1,4 +1,5 @@
 import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
+import { buttonVariants } from '@/components/ui/button'
 import { ChevronDownIcon } from '@/components/ui/icons'
 import { Section, SectionTitle } from '@/components/ui/section'
 import { cases, type CaseStudy } from '@/content/cases'
@@ -35,7 +36,10 @@ export function Cases({ dict, lang }: { dict: Dictionary; lang: Locale }) {
 
       {hidden.length > 0 && (
         <details className="group/more-cases mt-6 flex flex-col">
-          <summary className="order-last mx-auto flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-md border border-border-input px-5 font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150 md:w-fit [&::-webkit-details-marker]:hidden">
+          {/* Not a `Button`: on a phone it takes the whole width, and its text can wrap. */}
+          <summary
+            className={`order-last mx-auto flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-md px-5 font-medium md:w-fit [&::-webkit-details-marker]:hidden ${buttonVariants.outline}`}
+          >
             {/* One of the two is always `display: none`, so the accessible name follows the visible text. */}
             <span className="group-open/more-cases:hidden">
               {formatCount(hidden.length, lang, dict.cases.seeMore)}
