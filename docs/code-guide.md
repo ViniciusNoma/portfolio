@@ -254,6 +254,21 @@ Two places cannot use `Button`, so they take only its classes: the résumé menu
 pnpm test:e2e
 ```
 
+## Before you add code
+
+- **Look for an existing component before you write classes.** The shared looks are in `src/components/ui/`, and [this table](#change-the-look-of-a-section-a-title-or-a-button) says when to use each one.
+- **One file, one job.** If you need "and" to say what a file does, split it. `src/sections/contact/` is an example: the form, one field, the success message and the Turnstile widget have a file each.
+- **Comments say why.** The code already says what it does.
+- **Repeat something twice before you make it shared.** A shared piece with a single use is only one more file to read.
+- **Update this guide when a file it names moves.** To find the mentions, run `git grep -n "<file name>" -- docs`.
+
+`pnpm lint` checks two limits, and a pull request does not pass without them. They do not apply to `src/content/` and `tests/`.
+
+| Message                           | What to do                                                                              |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| `File has too many lines`         | The file passed 250 lines. Move one of its jobs to a new file in the same folder        |
+| `Do not nest ternary expressions` | There is a `? :` inside another `? :`. Use an `if` with `return` for the first question |
+
 ## The hard parts
 
 You rarely need to change these. This is enough to not be afraid of them.
