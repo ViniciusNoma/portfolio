@@ -12,6 +12,7 @@ import {
 import type { Dictionary } from '@/app/[lang]/dictionaries'
 
 import { sendContactMessage } from './actions'
+import { ContactFormField } from './contact-field'
 import { ContactSuccess } from './contact-success'
 import { EmailMessage } from './email-message'
 import {
@@ -40,9 +41,6 @@ function focusField(
   const element = field && form?.elements.namedItem(field)
   if (element instanceof HTMLElement) element.focus()
 }
-
-const inputClass =
-  'mt-1.5 block w-full rounded-md border border-border-input bg-bg px-3 md:bg-surface py-2 text-text placeholder:text-text-muted aria-invalid:border-error'
 
 /**
  * The contact form. A new round (after "Send another message") remounts the inner form,
@@ -155,49 +153,6 @@ function FormRound({
           ? texts.errors.verifyFailed
           : undefined
 
-  const field = (name: ContactField, type: 'text' | 'email' | 'textarea') => {
-    const id = `contact-${name}`
-    const errorId = `${id}-error`
-    const shared = {
-      id,
-      name,
-      value: values[name],
-      required: true,
-      'aria-invalid': isInvalid(name) || undefined,
-      'aria-describedby': isInvalid(name) ? errorId : undefined,
-      placeholder: texts.placeholders[name],
-      onBlur: () => onBlur(name),
-      className: inputClass,
-    }
-    return (
-      <div>
-        <label htmlFor={id} className="text-sm font-medium">
-          {texts[name]}
-        </label>
-        {type === 'textarea' ? (
-          <textarea
-            {...shared}
-            rows={6}
-            onChange={(event) => onChange(name, event.target.value)}
-            className={`${inputClass} resize-y`}
-          />
-        ) : (
-          <input
-            {...shared}
-            type={type}
-            autoComplete={name}
-            onChange={(event) => onChange(name, event.target.value)}
-          />
-        )}
-        {isInvalid(name) && (
-          <p id={errorId} className="mt-1.5 text-sm text-error">
-            {texts.errors[name]}
-          </p>
-        )}
-      </div>
-    )
-  }
-
   // Below `md` the form sits straight on the card: the Turnstile widget needs 300 px.
   return (
     <form
@@ -209,16 +164,16 @@ function FormRound({
       className="relative space-y-5 md:rounded-lg md:border md:border-border md:bg-bg md:p-6"
     >
       {contactFields.map((name) => (
-        <div key={name}>
-          {field(
-            name,
-            name === 'message'
-              ? 'textarea'
-              : name === 'email'
-                ? 'email'
-                : 'text',
-          )}
-        </div>
+        <ContactFormField
+          key={name}
+          name={name}
+          label={texts[name]}
+          placeholder={texts.placeholders[name]}
+          value={values[name]}
+          error={isInvalid(name) ? texts.errors[name] : undefined}
+          onChange={(value) => onChange(name, value)}
+          onBlur={() => onBlur(name)}
+        />
       ))}
 
       {/* Honeypot: off-screen and out of the tab order and the accessibility tree. */}
