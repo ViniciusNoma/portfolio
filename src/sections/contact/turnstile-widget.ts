@@ -1,6 +1,6 @@
 /**
  * Loads Cloudflare Turnstile's script once and renders widgets explicitly, so each widget
- * gets the page's language and theme. Browser-only; used by `contact-form`.
+ * gets the page's language and theme. Browser-only; used by `use-turnstile`.
  */
 
 type RenderOptions = {
