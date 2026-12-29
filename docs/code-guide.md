@@ -55,6 +55,7 @@ pnpm test
 | `src/components/layout/`         | Parts around the content: header, footer, menus, language and theme buttons                             |
 | `src/components/ui/`             | Small generic pieces: dialog, dropdown menu, icons                                                      |
 | `src/content/`                   | The content as data: cases, pinned repositories, technologies, jobs, links                              |
+| `src/content/cases/`             | The case studies: one file for each, and their order in `index.ts`                                      |
 | `src/content/diagrams/`          | The drawings of the case studies                                                                        |
 | `src/lib/`                       | Small helpers: environment variables, site address, language cookie, number format                      |
 | `src/sections/`                  | One folder for each section of the home page: `hero`, `cases`, `projects`, `about`, `stacks`, `contact` |
@@ -123,22 +124,23 @@ A new number in the About section fails a test on purpose. If the number is true
 
 ### Edit, reorder or add a case study
 
-All cases are in `src/content/cases.ts`. Each one starts with its `slug`, the name in the address.
+Each case has its own file in `src/content/cases/`. The file has the name of its `slug`, the name in the address: `/pt/cases/certificate-issuing` comes from `certificate-issuing.ts`.
 
-**Edit:** search for the text, then change `pt` and `en`.
+**Edit:** open the file of the case, then change `pt` and `en`.
 
 **Reorder:**
 
-1. Move the whole block, from its `{` to its `},`. The order in the file is the order on the site. The first four are visible, and the others are behind "See more".
+1. Open `src/content/cases/index.ts`. In the `cases` list, at the end, move the line of the case. The order of the list is the order on the site. The first four are visible, and the others are behind "See more".
 2. Put the slugs in the same order in `tests/unit/content/cases.test.ts`.
 
 **Add:**
 
-1. Copy a whole block and paste it where the new case should appear. `certificate-issuing` is a good model, because it has no diagram.
-2. Change the `slug`: small letters, numbers and hyphens only. Then change every text.
-3. Add the slug to the list in `tests/unit/content/cases.test.ts`, in the same position.
-4. Add its address to `lighthouserc.cjs`, so the speed check covers it.
-5. Add it to the list in `README.md`.
+1. Copy a file in `src/content/cases/` and give the copy the name of the new slug: small letters, numbers and hyphens only. `certificate-issuing.ts` is a good model, because it has no diagram.
+2. In the new file, change the `slug`, the name after `export const` and every text. For the slug `my-new-case`, the name is `myNewCase`.
+3. Open `src/content/cases/index.ts`. Copy an `import` line and change it, then add the name to the `cases` list, where the new case should appear.
+4. Add the slug to the list in `tests/unit/content/cases.test.ts`, in the same position.
+5. Add its address to `lighthouserc.cjs`, so the speed check covers it.
+6. Add it to the list in `README.md`.
 
 The page, the card, the sitemap and the "Next case" link appear on their own. `limits`, `diagram` and `result.highlight` are optional.
 
@@ -234,7 +236,7 @@ You rarely need to change these. This is enough to not be afraid of them.
 It runs before some pages and answers one question: where should this visitor go?
 
 - `/` redirects to a language: the one the visitor chose before, then the browser's, then English.
-- The address of a real case continues to its page. It checks the list in `src/content/cases.ts`, so a new case needs no change here.
+- The address of a real case continues to its page. It checks the list in `src/content/cases/index.ts`, so a new case needs no change here.
 - Any other address shows the 404 page in the right language.
 
 The strange line at the end, `matcher`, lists the addresses that go through this file. `/pt` and `/en` skip it, so they stay fast. **Only a new kind of page needs a change here**, for example `/pt/blog`. Without it, that page would show the 404.
@@ -257,7 +259,7 @@ The e2e tests do not show your real cases. They use invented ones, such as "Fixt
 
 The swap happens in `next.config.ts`, only when `E2E_CASES_FIXTURE` is `1`. `playwright.config.ts` sets it. The live site never does.
 
-If you add a required field to the type of a case, add it to the sample cases too. `pnpm typecheck` reminds you.
+If you add a required field to the type of a case (`src/content/cases/types.ts`), add it to the sample cases too. `pnpm typecheck` reminds you.
 
 `tests/e2e/site-cases.spec.ts` is the exception: it checks the real cases. It needs a running site, given in `BASE_URL`. Without it, its tests appear as "skipped", which is normal.
 
