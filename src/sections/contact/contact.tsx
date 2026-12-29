@@ -1,6 +1,7 @@
 import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
 import { CvLinks, cvLinksFor } from '@/components/layout/cv-menu'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
+import { Section } from '@/components/ui/section'
 import { links } from '@/content/site'
 
 import { ContactForm } from './contact-form'
@@ -32,11 +33,7 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   )
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className="mx-auto max-w-5xl scroll-mt-16 border-t border-border px-4 py-16 md:px-6 lg:py-24"
-    >
+    <Section id="contact">
       {/*
         One bordered card. DOM order is the mobile order: the title, the form, then the
         links. From `md` the title and the links take the left column and the form the
@@ -135,6 +132,6 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           />
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

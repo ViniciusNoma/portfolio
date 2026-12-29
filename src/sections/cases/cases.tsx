@@ -1,5 +1,6 @@
 import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
 import { ChevronDownIcon } from '@/components/ui/icons'
+import { Section, SectionTitle } from '@/components/ui/section'
 import { cases, type CaseStudy } from '@/content/cases'
 import { formatCount } from '@/lib/format-count'
 
@@ -22,14 +23,8 @@ export function Cases({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const hidden = cases.slice(visibleCount)
 
   return (
-    <section
-      id="cases"
-      aria-labelledby="cases-title"
-      className="mx-auto max-w-5xl scroll-mt-16 border-t border-border px-4 py-16 md:px-6 lg:py-24"
-    >
-      <h2 id="cases-title" className="text-2xl font-semibold md:text-3xl">
-        {dict.nav.cases}
-      </h2>
+    <Section id="cases">
+      <SectionTitle id="cases-title">{dict.nav.cases}</SectionTitle>
       <div className="mt-8">
         <CaseGrid
           studies={cases.slice(0, visibleCount)}
@@ -55,7 +50,7 @@ export function Cases({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           </div>
         </details>
       )}
-    </section>
+    </Section>
   )
 }
 

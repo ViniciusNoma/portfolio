@@ -3,6 +3,7 @@ import {
   type Dictionary,
   type Locale,
 } from '@/app/[lang]/dictionaries'
+import { Section, SectionTitle } from '@/components/ui/section'
 import { certifications, education, jobs, type Job } from '@/content/timeline'
 
 import { formatMonth } from './format-month'
@@ -14,14 +15,8 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const { about } = dict
 
   return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="mx-auto max-w-5xl scroll-mt-16 border-t border-border px-4 py-16 md:px-6 lg:py-24"
-    >
-      <h2 id="about-title" className="text-2xl font-semibold md:text-3xl">
-        {dict.nav.about}
-      </h2>
+    <Section id="about">
+      <SectionTitle id="about-title">{dict.nav.about}</SectionTitle>
 
       {/*
         DOM order is the mobile order. On desktop the main column spans all rows on the
@@ -96,7 +91,7 @@ export function About({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }
 
