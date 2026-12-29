@@ -1,6 +1,9 @@
 import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
 import { CvLinks, cvLinksFor } from '@/components/layout/cv-menu'
+import { Button } from '@/components/ui/button'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
+import { Section } from '@/components/ui/section'
+import { Subheading } from '@/components/ui/subheading'
 import { links } from '@/content/site'
 
 import { ContactForm } from './contact-form'
@@ -10,11 +13,6 @@ import { EmailMessage } from './email-message'
 /** Turnstile's language code for each page. */
 const turnstileLanguage: Record<Locale, string> = { pt: 'pt-br', en: 'en' }
 
-const subheading =
-  'text-sm font-semibold tracking-wide text-text-muted uppercase'
-// No `display` here: the button and its no-JS link each set their own.
-const outlineButton =
-  'h-10 items-center rounded-md border border-border-input px-3 text-sm font-medium hover:bg-bg motion-safe:transition-colors motion-safe:duration-150'
 const profileLink =
   'inline-flex h-11 items-center gap-2 font-medium underline-offset-4 hover:text-accent hover:underline'
 
@@ -32,11 +30,7 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   )
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className="mx-auto max-w-5xl scroll-mt-16 border-t border-border px-4 py-16 md:px-6 lg:py-24"
-    >
+    <Section id="contact">
       {/*
         One bordered card. DOM order is the mobile order: the title, the form, then the
         links. From `md` the title and the links take the left column and the form the
@@ -76,7 +70,7 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
         </div>
 
         <div data-contact-links className="md:col-start-1 md:row-start-2">
-          <h3 className={subheading}>{contact.email}</h3>
+          <Subheading>{contact.email}</Subheading>
           <p className="mt-3 flex items-center gap-2 font-medium">
             <MailIcon className="size-5 shrink-0 text-text-muted" />
             <a
@@ -87,19 +81,23 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
             </a>
           </p>
           <div className="mt-3">
-            <CopyEmailButton
-              email={links.email}
-              label={contact.copyEmail}
-              copiedLabel={contact.copied}
-              className={`${outlineButton} inline-flex noscript:hidden`}
-            />
+            <div className="noscript:hidden">
+              <CopyEmailButton
+                email={links.email}
+                label={contact.copyEmail}
+                copiedLabel={contact.copied}
+              />
+            </div>
             {/* Without JavaScript the clipboard is out of reach: open the mail app. */}
-            <a
-              href={`mailto:${links.email}`}
-              className={`${outlineButton} hidden noscript:inline-flex`}
-            >
-              {contact.copyEmail}
-            </a>
+            <div className="hidden noscript:block">
+              <Button
+                href={`mailto:${links.email}`}
+                variant="outlineOnSurface"
+                size="small"
+              >
+                {contact.copyEmail}
+              </Button>
+            </div>
           </div>
 
           <ul aria-label={dict.hero.socialLabel} className="mt-8 space-y-1">
@@ -127,7 +125,7 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
             </li>
           </ul>
 
-          <h3 className={`mt-8 ${subheading}`}>{dict.cv.button}</h3>
+          <Subheading className="mt-8">{dict.cv.button}</Subheading>
           <CvLinks
             label={dict.cv.button}
             links={cvLinksFor(dict, lang)}
@@ -135,6 +133,6 @@ export function Contact({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           />
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

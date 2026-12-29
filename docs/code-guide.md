@@ -53,7 +53,7 @@ pnpm test
 | `src/app/[lang]/page-not-found/` | The 404 page                                                                                            |
 | `src/assets/`                    | The profile photo                                                                                       |
 | `src/components/layout/`         | Parts around the content: header, footer, menus, language and theme buttons                             |
-| `src/components/ui/`             | Small generic pieces: dialog, dropdown menu, icons                                                      |
+| `src/components/ui/`             | Small shared pieces: section, titles, buttons, dialog, dropdown menu, icons                             |
 | `src/content/`                   | The content as data: cases, pinned repositories, technologies, jobs, links                              |
 | `src/content/cases/`             | The case studies: one file for each, and their order in `index.ts`                                      |
 | `src/content/diagrams/`          | The drawings of the case studies                                                                        |
@@ -226,6 +226,33 @@ The repository is public, and so is every old version of the file. Check for pri
 The second command matters most: it finds text that is hard to read. The unit tests alone let a bad `--accent` pass.
 
 Components never use a colour value. They use its name, as in `text-accent` or `bg-surface`. So one change here reaches the whole site.
+
+### Change the look of a section, a title or a button
+
+These looks are shared. Change one in `src/components/ui/`, and it changes everywhere on the site.
+
+| To draw                                                 | Use            | File             |
+| ------------------------------------------------------- | -------------- | ---------------- |
+| A section of the home page, with its width and top line | `Section`      | `section.tsx`    |
+| The title of that section                               | `SectionTitle` | `section.tsx`    |
+| A small uppercase heading, such as "Experience"         | `Subheading`   | `subheading.tsx` |
+| A button, or a link that looks like one                 | `Button`       | `button.tsx`     |
+
+- **`Section`** takes an `id`, such as `about`. The title inside needs the same name with `-title`: `about-title`. The hero and the title of Contact look different on purpose, so they have their own classes.
+- **`Subheading`** is an `<h3>`. For an `<h2>`, add `as="h2"`.
+- **`Button`** is a link when it has an `href`, and a button when it does not. It always needs two choices:
+  - `variant`: `filled` for the main action, `outline` for the others. On a grey background (`bg-surface`), use `outlineOnSurface`, or the hover does not show.
+  - `size`: `large` for the main buttons of a page, `medium` inside a card, `small` in the header and next to a text.
+
+Use `className` only for margins, as in `className="mt-8"`. A colour or a size there may not win over the shared one.
+
+Two places cannot use `Button`, so they take only its classes: the résumé menu (`buttonClass`) and "See more" in Cases (`buttonVariants`). Both follow a change in `button.tsx`.
+
+**Check:** look at the home page, a case and an unknown address such as `/en/nope`, in both themes and on a narrow window. Then run:
+
+```bash
+pnpm test:e2e
+```
 
 ## The hard parts
 

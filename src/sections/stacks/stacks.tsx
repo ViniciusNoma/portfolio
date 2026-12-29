@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from 'react'
 
 import type { Dictionary } from '@/app/[lang]/dictionaries'
 import { ChevronDownIcon } from '@/components/ui/icons'
+import { Section, SectionTitle } from '@/components/ui/section'
 import {
   stacks,
   usedBeforePreview,
@@ -20,14 +21,8 @@ import { icons } from './icons'
  */
 export function Stacks({ dict }: { dict: Dictionary }) {
   return (
-    <section
-      id="stacks"
-      aria-labelledby="stacks-title"
-      className="mx-auto max-w-5xl scroll-mt-16 border-t border-border px-4 py-16 md:px-6 lg:py-24"
-    >
-      <h2 id="stacks-title" className="text-2xl font-semibold md:text-3xl">
-        {dict.nav.stacks}
-      </h2>
+    <Section id="stacks">
+      <SectionTitle id="stacks-title">{dict.nav.stacks}</SectionTitle>
 
       <h3 className="mt-6 mb-4 text-lg font-semibold">{dict.stacks.daily}</h3>
       <StackRows level="daily" dict={dict} className="text-text" />
@@ -49,7 +44,7 @@ export function Stacks({ dict }: { dict: Dictionary }) {
         </summary>
         <StackRows level="usedBefore" dict={dict} className="text-text-muted" />
       </details>
-    </section>
+    </Section>
   )
 }
 

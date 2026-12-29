@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
 import { SkipLink } from '@/components/layout/skip-link'
+import { Button } from '@/components/ui/button'
 
 import { getDictionary, hasLocale } from '../dictionaries'
 
@@ -47,12 +48,9 @@ export default async function PageNotFound({
         <p className="mt-4 text-lg text-text-muted">
           {dict.notFound.description}
         </p>
-        <a
-          href={home}
-          className="mt-8 inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-accent-fg underline-offset-4 hover:underline"
-        >
+        <Button href={home} variant="filled" size="large" className="mt-8">
           {dict.notFound.backHome}
-        </a>
+        </Button>
       </main>
       <Footer dict={dict} />
     </div>

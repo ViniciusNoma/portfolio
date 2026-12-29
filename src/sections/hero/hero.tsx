@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import type { Dictionary } from '@/app/[lang]/dictionaries'
 import profilePhoto from '@/assets/profile-photo.jpg'
+import { Button } from '@/components/ui/button'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/ui/icons'
 import { cases } from '@/content/cases'
 import { links, openToWork } from '@/content/site'
@@ -66,19 +67,13 @@ export function Hero({ dict }: { dict: Dictionary }) {
       <div className="mt-8 flex flex-wrap gap-3">
         {/* With several cases, the visitor picks one: the strongest comes first in the list. */}
         {cases.length > 0 && (
-          <a
-            href="#cases"
-            className="inline-flex h-11 items-center rounded-md bg-accent px-5 font-medium text-accent-fg underline-offset-4 hover:underline"
-          >
+          <Button href="#cases" variant="filled" size="large">
             {dict.hero.seeCases}
-          </a>
+          </Button>
         )}
-        <a
-          href="#contact"
-          className="inline-flex h-11 items-center rounded-md border border-border-input px-5 font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150"
-        >
+        <Button href="#contact" variant="outline" size="large">
           {dict.hero.getInTouch}
-        </a>
+        </Button>
       </div>
 
       <ul aria-label={dict.hero.socialLabel} className="mt-8 flex gap-2">

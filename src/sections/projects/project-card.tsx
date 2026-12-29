@@ -1,13 +1,11 @@
 import Image from 'next/image'
 
 import type { Dictionary, Locale } from '@/app/[lang]/dictionaries'
+import { Button } from '@/components/ui/button'
 import { ExternalLinkIcon, GitHubIcon, StarIcon } from '@/components/ui/icons'
 import { formatCount } from '@/lib/format-count'
 
 import type { ProjectCard as Card } from './pinned-repositories'
-
-const buttonClass =
-  'inline-flex h-10 items-center gap-2 rounded-md border border-border-input px-4 text-sm font-medium hover:bg-surface motion-safe:transition-colors motion-safe:duration-150'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const
 
@@ -146,17 +144,22 @@ export function ProjectCard({
 
         {/* The buttons sit at the bottom, so cards in a row line them up. */}
         <div className="mt-auto flex flex-wrap gap-3 pt-2">
-          <a href={card.url} {...external} className={buttonClass}>
+          <Button href={card.url} {...external} variant="outline" size="medium">
             <GitHubIcon className="size-4" />
             {dict.projects.code}
             <span className="sr-only"> {card.name}</span>
-          </a>
+          </Button>
           {card.demoUrl && (
-            <a href={card.demoUrl} {...external} className={buttonClass}>
+            <Button
+              href={card.demoUrl}
+              {...external}
+              variant="outline"
+              size="medium"
+            >
               <ExternalLinkIcon className="size-4" />
               {dict.projects.demo}
               <span className="sr-only"> {card.name}</span>
-            </a>
+            </Button>
           )}
         </div>
       </div>
