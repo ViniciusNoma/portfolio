@@ -113,13 +113,10 @@ function FormRound({
 
   function onBlur(field: ContactField) {
     const valid = isFieldValid(field, values[field])
-    setInvalid((current) =>
-      valid
-        ? current.filter((item) => item !== field)
-        : current.includes(field)
-          ? current
-          : [...current, field],
-    )
+    setInvalid((current) => {
+      if (valid) return current.filter((item) => item !== field)
+      return current.includes(field) ? current : [...current, field]
+    })
   }
 
   function onChange(field: ContactField, value: string) {
